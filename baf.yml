@@ -10,7 +10,6 @@ urls:
   opensource: "https://gitlab.com/soft.at.home/plugins/tr181-device"
 
 licenses:
-- name: "SAH"
 - name: "BSD-2-Clause-Patent"
 
 configs:
@@ -73,6 +72,3 @@ dependencies:
   - name: "libsahtrace"
   - name: "libamxo"
   - name: "mod-dmext"
-  
-copybara:
-

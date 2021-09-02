@@ -21,14 +21,6 @@ static const char* odl_defs = "tr181-device_test.odl";
 static amxd_dm_t dm;
 static amxo_parser_t parser;
 
-static void handle_events(void) {
-    printf("Handling events ");
-    while(amxp_signal_read() == 0) {
-        printf(".");
-    }
-    printf("\n");
-}
-
 int test_setup(UNUSED void** state) {
     amxd_object_t* root_obj = NULL;
 
@@ -37,10 +29,8 @@ int test_setup(UNUSED void** state) {
 
     root_obj = amxd_dm_get_root(&dm);
     assert_non_null(root_obj);
-    
-    assert_int_equal(amxo_parser_parse_file(&parser, odl_defs, root_obj), 0);
 
-    handle_events();
+    assert_int_equal(amxo_parser_parse_file(&parser, odl_defs, root_obj), 0);
 
     return 0;
 }

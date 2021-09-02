@@ -91,8 +91,8 @@ typedef struct _device_app {
 const char* device_get_device_object(void);
 
 int _device_main(int reason,
-                   amxd_dm_t* dm,
-                   amxo_parser_t* parser);
+                 amxd_dm_t* dm,
+                 amxo_parser_t* parser);
 
 #ifdef __cplusplus
 }

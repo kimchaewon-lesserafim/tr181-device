@@ -1,0 +1,14 @@
+ 
+%config {
+    import-dirs = [
+         ".",
+         "/usr/lib/amx/modules"
+    ];
+
+    include-dirs = [
+        ".",
+        "../../odl"
+    ];
+}
+
+include "../../odl/tr181-device_definition.odl";

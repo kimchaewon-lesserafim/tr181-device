@@ -64,7 +64,6 @@ dependencies:
     min: "*"
     
   runtime:
-  - name: "gmap-server"
   - name: "libamxc"
   - name: "libamxp"
   - name: "libamxd"

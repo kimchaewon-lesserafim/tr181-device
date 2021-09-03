@@ -11,6 +11,7 @@ define install_to
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT).odl $(1)/etc/amx/$(COMPONENT)/$(COMPONENT).odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_definition.odl $(1)/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT).sh $(1)$(INITDIR)/$(COMPONENT)
+	$(INSTALL) -d -m 0755 $(1)$(BINDIR)
 endef
 
 define create_changelog
@@ -36,6 +37,7 @@ clean:
 
 install: all
 	$(call install_to,$(DEST))
+	ln -sfr $(DEST)$(BINDIR)/amxrt $(DEST)$(BINDIR)/$(COMPONENT)
 
 package: all
 	$(call install_to,$(PKGDIR))

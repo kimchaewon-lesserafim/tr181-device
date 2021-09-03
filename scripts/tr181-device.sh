@@ -4,7 +4,7 @@ name="tr181-device"
 
 case $1 in
     start|boot)
-        amxrt -D ${name}
+        ${name} -D
         ;;
     stop|shutdown)
         if [ -f "/var/run/${name}.pid" ]; then

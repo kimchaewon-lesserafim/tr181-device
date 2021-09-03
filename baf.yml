@@ -45,7 +45,10 @@ artifacts:
 - source: "scripts/$(COMPONENT).sh"
   destination: "$(INITDIR)/$(COMPONENT)"
   permissions: "0755"
-  
+- source: "$(BINDIR)/amxrt"
+  destination: "$(BINDIR)/$(COMPONENT)"
+  symbolic: "True"
+    
 dependencies:
   compile:
   - name: "libamxc"

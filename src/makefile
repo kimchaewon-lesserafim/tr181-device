@@ -1,8 +1,7 @@
 include ../makefile.inc
 
 # build destination directories
-OUTPUTDIR = ../output/$(MACHINE)
-OBJDIR = $(OUTPUTDIR)/object
+OBJDIR = ../output/$(MACHINE)
 
 # TARGETS
 TARGET_SO = $(OBJDIR)/tr181-device.so

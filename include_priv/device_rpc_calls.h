@@ -68,11 +68,11 @@ extern "C"
 {
 #endif
 
-amxd_status_t _Reboot(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret);
-amxd_status_t _FactoryReset(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret);
-amxd_status_t _SelfTestDiagnostics(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret);
-amxd_status_t _PacketCaptureDiagnostics(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret);
-amxd_status_t _ScheduleTimer(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret);
+amxd_status_t _Reboot(amxd_object_t* object, amxd_function_t* func, amxc_var_t* args, amxc_var_t* ret);
+amxd_status_t _FactoryReset(amxd_object_t* object, amxd_function_t* func, amxc_var_t* args, amxc_var_t* ret);
+amxd_status_t _SelfTestDiagnostics(amxd_object_t* object, amxd_function_t* func, amxc_var_t* args, amxc_var_t* ret);
+amxd_status_t _PacketCaptureDiagnostics(amxd_object_t* object, amxd_function_t* func, amxc_var_t* args, amxc_var_t* ret);
+amxd_status_t _ScheduleTimer(amxd_object_t* object, amxd_function_t* func, amxc_var_t* args, amxc_var_t* ret);
 
 #ifdef __cplusplus
 }

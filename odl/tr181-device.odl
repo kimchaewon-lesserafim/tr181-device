@@ -72,31 +72,16 @@
     // amxo parser config-options
     import-dbg = true;
 
-    // Application specific settings
-    // persistent storage location
-    rw_data_path = "${prefix}/etc/config";
-
     // main files
     definition_file = "${name}_definition.odl";
-    save_file = "${rw_data_path}/${name}/${name}.odl";
-    defaults_file = "${name}_defaults.odl";
-
-    import-dirs = [
-    	".",
-    	"${prefix}${plugin-dir}/${name}",
-    	"${prefix}${plugin-dir}/modules",
-    	"${prefix}/usr/lib/amx/${name}",
-    	"${prefix}/usr/local/lib/amx/modules"
-    ];
 
     // Other options
     sahtrace = {
         type = "syslog",
         level = 200
     };
-    trace-zones = ["device"];
+    trace-zones = { device = 200 };
 }
-
 
 import "${name}.so" as "tr181-device";
 

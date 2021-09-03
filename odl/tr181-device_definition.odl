@@ -59,7 +59,7 @@ import "mod-dmext.so";
 	    * At most one entry in this table can exist with the same values for HigherLayer and LowerLayer, or with a given value for Alias. The non-functional key parameter Alias is immutable and therefore MUST NOT change once it's been assigned.
         * @version V1.0
         */        
-        object InterfaceStack[] {
+        %read-only object InterfaceStack[] {
         
             /**
             * The number of entries in the InterfaceStack table.	

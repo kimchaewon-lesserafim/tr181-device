@@ -1,3 +1,9 @@
+tr181-device (0.0.2) unstable; urgency=medium
+
+  * [tr181-device]develop the base of the tr181-device plugin
+
+ -- SAH bot <support.opensource@softathome.com>  Tue, 07 Sep 2021 15:50:32 +0000
+
 tr181-device (0.0.1) unstable; urgency=medium
 
   * add startup order

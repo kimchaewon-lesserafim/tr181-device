@@ -20,7 +20,7 @@ configs:
     description: "Build a tr181 compatible device plugin"
   CONFIG_SAH_AMX_TR181_DEVICE_ORDER:
     depends: CONFIG_SAH_AMX_TR181_DEVICE
-    default: 10
+    default: 41
     type: int
     description: "Start up order for the tr181 device plugin"
     

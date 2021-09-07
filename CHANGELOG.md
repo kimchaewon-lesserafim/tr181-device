@@ -7,3 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
+## Release v0.0.2 - 2021-09-07(15:50:32 +0000)
+
+### Fixes
+
+- Issue: PCF-273 [tr181-device]develop the base of the tr181-device plugin
+

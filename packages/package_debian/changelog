@@ -1,3 +1,15 @@
-deviceinfo-manager (0.0.1) unstable; urgency=medium
+tr181-device (0.0.1) unstable; urgency=medium
+
+  * add startup order
+  * add softlink
+  * output fix
+  * add start stop test
+  * add gitlab-ci file
+
+ -- Ruben Janssens <ruben.janssens_ext@softathome.com>  wen, 7 Sep 2021 14:42:01 +0000
+ 
+tr181-device (0.0.0) unstable; urgency=medium
+
+  * Initial version
 
  -- Ruben Janssens <ruben.janssens_ext@softathome.com>  wen, 2 Sep 2021 14:42:01 +0000

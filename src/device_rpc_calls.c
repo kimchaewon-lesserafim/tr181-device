@@ -76,13 +76,11 @@
 #include "device_rpc_calls.h"
 
 #include <amxd/amxd_object_event.h>
+#include <debug/sahtrace.h>
 
 /**********************************************************
 * Macro definitions
 **********************************************************/
-
-#define DM_PROXY_EVENT_BOOT "Boot"
-#define DM_PROXY_COMMAND_FACTORY_RESET "firstboot"
 
 /**********************************************************
 * Type definitions
@@ -101,14 +99,48 @@
 **********************************************************/
 
 amxd_status_t _Reboot(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret) {
-    return amxd_status_ok;
+    int status = -1;
+    amxd_status_t ret_status = amxd_status_unknown_error;
+
+    status = reboot(RB_AUTOBOOT);
+    if(status == -1) {
+        SAH_TRACEZ_ERROR(ME, "Failed to reboot, with error code: (%i)", status);
+    } else {
+        SAH_TRACEZ_INFO(ME, "Successfull reboot");
+        ret_status = amxd_status_ok;
+    }
+
+    return ret_status;
 }
 
 amxd_status_t _FactoryReset(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret) {
-    return amxd_status_ok;
+    amxd_status_t ret_status = amxd_status_unknown_error;
+    amxp_subproc_t* proc = NULL;
+    int status = -1;
+
+    amxp_subproc_new(&proc);
+
+    amxp_subproc_start_wait(proc, 2000, (char*) "firstboot", "-y", NULL);
+
+    //check if the command inside the amxp was succesfully executed
+    status = amxp_subproc_get_exitstatus(proc);
+    if(status != 0) {
+        SAH_TRACEZ_ERROR(ME, "Failed to execute factory reset command, with error code: (%i)", status);
+    } else {
+        SAH_TRACEZ_INFO(ME, "Successfully executed factory reset");
+        ret_status = _Reboot(object, NULL, NULL, NULL);
+        if(ret_status != amxd_status_ok) {
+            SAH_TRACEZ_ERROR(ME, "Failed to reboot after succesfull factory reset. Try rebooting manually");
+        }
+        ret_status = amxd_status_ok;
+    }
+    amxp_subproc_delete(&proc);
+
+    return ret_status;
 }
 
 amxd_status_t _SelfTestDiagnostics(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret) {
+
     return amxd_status_ok;
 }
 
@@ -117,5 +149,6 @@ amxd_status_t _PacketCaptureDiagnostics(UNUSED amxd_object_t* object, UNUSED amx
 }
 
 amxd_status_t _ScheduleTimer(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret) {
+
     return amxd_status_ok;
 }

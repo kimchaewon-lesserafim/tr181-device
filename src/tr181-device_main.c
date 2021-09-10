@@ -67,6 +67,9 @@
 #include <stdio.h>
 
 #include "device.h"
+#include "device_proxy_methods.h"
+
+#include <debug/sahtrace.h>
 
 /**********************************************************
 * Macro definitions
@@ -86,15 +89,37 @@ static device_app_t app;
 * Function Prototypes
 **********************************************************/
 
+static int isdot(int c);
 static int device_init(amxd_dm_t* dm, amxo_parser_t* parser);
 
 /**********************************************************
 * Functions
 **********************************************************/
 
+static int isdot(int c) {
+    return (c == '.') ? 1 : 0;
+}
+
 static int device_init(amxd_dm_t* dm, amxo_parser_t* parser) {
+    const char* config_po = GET_CHAR(&parser->config, "device-object");
+    amxd_object_t* device_obj = NULL;
+
     app.dm = dm;
     app.parser = parser;
+    amxc_string_init(&app.device_object, 0);
+    amxc_string_setf(&app.device_object, "%s", config_po == NULL ? "Device" : config_po);
+    amxc_string_trimr(&app.device_object, isdot);
+    amxc_string_append(&app.device_object, ".", 1);
+
+    device_obj = amxd_dm_findf(dm, "%s", device_get_device_object());
+
+    amxd_object_change_function(device_obj, "_get", device_proxy_rpc_transl_path);
+    amxd_object_change_function(device_obj, "_set", device_proxy_rpc_transl_path);
+    amxd_object_change_function(device_obj, "_add", device_proxy_rpc_transl_data);
+    amxd_object_change_function(device_obj, "_del", device_proxy_rpc_transl_path);
+    amxd_object_change_function(device_obj, "_list", device_proxy_rpc);
+    amxd_object_change_function(device_obj, "_describe", device_proxy_rpc_transl_data);
+    amxd_object_change_function(device_obj, "_exec", device_proxy_rpc);
 
     return 0;
 }
@@ -109,11 +134,17 @@ int _device_main(int reason,
     int retval = 0;
     switch(reason) {
     case 0:     // START
+        SAH_TRACEZ_INFO(ME, "**************************************");
+        SAH_TRACEZ_INFO(ME, "*        tr181-device started        *");
+        SAH_TRACEZ_INFO(ME, "**************************************");
         retval = device_init(dm, parser);
         break;
     case 1:     // STOP
         app.dm = NULL;
         app.parser = NULL;
+        SAH_TRACEZ_INFO(ME, "**************************************");
+        SAH_TRACEZ_INFO(ME, "*        tr181-device stopped        *");
+        SAH_TRACEZ_INFO(ME, "**************************************");
         break;
     }
 

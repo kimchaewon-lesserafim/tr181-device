@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.1.0 - 2021-09-10(12:53:13 +0000)
+
+### New
+
+- [GMAP-CLIENT] implement proxy, reboot, factoryreset functions
+
 ## Release v0.0.2 - 2021-09-07(15:50:32 +0000)
 
 ### Fixes

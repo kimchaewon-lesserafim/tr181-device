@@ -232,7 +232,6 @@ static amxd_status_t device_proxy_rpc_local(amxd_object_t* object,
                                             amxc_var_t* ret) {
     amxd_status_t retval = amxd_status_object_not_found;
     const char* rel_path = GET_CHAR(args, "rel_path");
-
     if((rel_path == NULL) || (*rel_path == 0)) {
         retval = amxd_function_call_base(func, object, args, ret);
         // TODO: when recursive (get & gsdm) it must be forwarded to all
@@ -278,7 +277,6 @@ amxd_status_t device_proxy_rpc_transl_path(amxd_object_t* object,
                                            amxc_var_t* args,
                                            amxc_var_t* ret) {
     amxd_status_t retval = amxd_status_object_not_found;
-
     retval = device_proxy_rpc_impl(object, func, args, ret, device_proxy_rpc_done_transl_path);
 
     return retval;

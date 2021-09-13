@@ -227,14 +227,11 @@ exit:
 static void device_handle_interface_stack_event_link(UNUSED const char* const sig_name,
                                                      const amxc_var_t* const data,
                                                      UNUSED void* const priv) {
-    const amxc_llist_t* interface_stack_list = NULL;
     when_null(data, exit);
 
     //handle the link events
-    interface_stack_list = amxc_var_constcast(amxc_llist_t, GET_ARG(data, DEVICE_LINK_EVENT));
-    amxc_llist_for_each(it, interface_stack_list) {
-        amxc_var_t* interface_stack = amxc_var_from_llist_it(it);
-        device_add_interface_stack(interface_stack);
+    amxc_var_for_each(it, GET_ARG(data, DEVICE_LINK_EVENT)) {
+        device_add_interface_stack(it);
     }
 exit:
     return;
@@ -243,14 +240,11 @@ exit:
 static void device_handle_interface_stack_event_unlink(UNUSED const char* const sig_name,
                                                        const amxc_var_t* const data,
                                                        UNUSED void* const priv) {
-    const amxc_llist_t* interface_stack_list = NULL;
     when_null(data, exit);
 
     //handle the unlink events
-    interface_stack_list = amxc_var_constcast(amxc_llist_t, GET_ARG(data, DEVICE_UNLINK_EVENT));
-    amxc_llist_for_each(it, interface_stack_list) {
-        amxc_var_t* interface_stack = amxc_var_from_llist_it(it);
-        device_remove_interface_stack(interface_stack);
+    amxc_var_for_each(it, GET_ARG(data, DEVICE_UNLINK_EVENT)) {
+        device_remove_interface_stack(it);
     }
 exit:
     return;

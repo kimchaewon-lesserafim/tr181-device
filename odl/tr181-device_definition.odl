@@ -39,15 +39,28 @@ import "mod-dmext.so";
 
         /**
         * [ASYNC] This diagnostic command is used to record packet capture data on a valid (layer 2 or above) interface in libpcap or pcapng format.
+        * @param Interface The value MUST be the Path Name of a table row. A reference to a (layer 2 or above) interface object that will be the target of this packet capture diagnostic.	
+        * @param Format This indicates whether the network trace will be recorded in libpcap [LIBPCAP] or pcapng format, and is dependent on the underlying method of performing a network trace. Enumeration of: 
+        * libpcap (The packet data is recorded in libpcap [LIBPCAP] format) 
+        * pcapng (The packet data is recorded in pcapng format)
+        * @param Duration The duration in seconds to copy packets to the file target. The diagnostic completes when either the Duration, PacketCount, or ByteCount conditions are met.	
+        * @param PacketCount The maximum number of packets to record to the file target. A value of zero (0) indicates no limit. The diagnostic completes when the Duration, ByteCount, or PacketCount conditions are met.	
+        * @param ByteCount The maximum number of bytes to record to the file target. A value of zero (0) indicates no limit. The diagnostic completes when Duration, PacketCount or ByteCount conditions are met.	
+        * @param FileTarget The [URL] specifying the destination file location. HTTP and HTTPS transports MUST be supported. Other transports MAY be supported.	
+        * @param FilterExpression A ([BPF]) formatted expression used to restrict the types of network packets that are recorded to FileTarget.	
+        * @param Username Username to be used by the Agent to authenticate with the file location. This string is set to an empty string if no authentication is required.	
+        * @param Password Password to be used by the Agent to authenticate with the file location. This string is set to an empty string if no authentication is required. 
+        * When read, this parameter returns an empty string, regardless of the actual value. When read, this parameter returns an empty string, regardless of the actual value.
         * @version V1.0
         */              
-        string PacketCaptureDiagnostics(string Interface, string Format, uint32 Duration,
+        htable PacketCaptureDiagnostics(string Interface, string Format, uint32 Duration,
                                         uint32 PacketCount, uint32 ByteCount, string FileTarget,
                                         string FilterExpression, string UserName, string Password);
 
         /**
         * [ASYNC] Schedule an async timer operation. A scheduled timer MUST persist across reboots.
         * NOTE: This command changed from synchronous to asynchronous in version 2.14.
+        * @param DelaySeconds [MANDATORY] The number of seconds from the time this command is invoked until the Agent responds with an OperationComplete Event notification (based on the associated subscriptions).	
         * @version V1.0
         */  
 	    void ScheduleTimer(uint32 DelaySeconds);

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.2.0 - 2021-09-15(06:58:23 +0000)
+
+### New
+
+- Issue: PCF-305 [tr181-Device] add extra documentation to odl
+
 ## Release v0.1.0 - 2021-09-10(12:53:13 +0000)
 
 ### New

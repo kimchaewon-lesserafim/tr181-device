@@ -1,3 +1,9 @@
+tr181-device (0.2.0) unstable; urgency=medium
+
+  * Issue: PCF-305 [tr181-Device] add extra documentation to odl
+
+ -- SAH bot <support.opensource@softathome.com>  Wed, 15 Sep 2021 06:58:24 +0000
+
 tr181-device (0.1.0) unstable; urgency=medium
 
   * Issue: PCF-294 [GMAP-CLIENT] implement proxy, reboot, factoryreset functions

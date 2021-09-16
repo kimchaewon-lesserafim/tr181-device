@@ -8,9 +8,9 @@ import "mod-dmext.so";
 	    * 2\.\d+
       	* @version V1.0
       	*/
-        %read-only string RootDataModelVersion {
+        %read-only string RootDataModelVersion = "2.14" {
+            on action validate call matches_regexp "^2\.[0-9]+$";
             on action validate call check_maximum 32;
-            on action validate call matches_regexp "2\.\d+";
         }
         
         /**

@@ -1,3 +1,9 @@
+tr181-device (0.2.2) unstable; urgency=medium
+
+  * Issue: PCF-319 [TR181-Device] add sahtrace param
+
+ -- SAH bot <support.opensource@softathome.com>  Thu, 16 Sep 2021 13:17:05 +0000
+
 tr181-device (0.2.1) unstable; urgency=medium
 
   * Issue: PCF-319 [TR181-Device] add sahtrace param

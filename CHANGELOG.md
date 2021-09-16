@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.2.2 - 2021-09-16(13:17:05 +0000)
+
+### Fixes
+
+- Issue: PCF-319 [TR181-Device] add sahtrace param
+
 ## Release v0.2.1 - 2021-09-16(09:22:43 +0000)
 
 ### Fixes

@@ -82,6 +82,8 @@ extern "C"
 
 #include <amxb/amxb.h>
 
+#define ME "device"
+
 typedef struct _device_app {
     amxd_dm_t* dm;
     amxo_parser_t* parser;

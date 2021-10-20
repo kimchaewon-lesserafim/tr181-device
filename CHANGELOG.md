@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.0 - 2021-10-20(08:31:06 +0000)
+
+### New
+
+- [tr181-device] implement interface stack
+
 ## Release v0.2.2 - 2021-09-16(13:17:05 +0000)
 
 ### Fixes

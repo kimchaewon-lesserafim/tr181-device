@@ -1,3 +1,9 @@
+tr181-device (0.3.0) unstable; urgency=medium
+
+  * [tr181-device] implement interface stack
+
+ -- SAH bot <sahbot@softathome.com>  Wed, 20 Oct 2021 08:31:06 +0000
+
 tr181-device (0.2.2) unstable; urgency=medium
 
   * [TR181-Device] add sahtrace param

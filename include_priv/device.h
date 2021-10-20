@@ -74,8 +74,10 @@ extern "C"
 #include <amxp/amxp.h>
 
 #include <amxd/amxd_dm.h>
-#include <amxd/amxd_object.h>
 #include <amxd/amxd_path.h>
+#include <amxd/amxd_object.h>
+#include <amxd/amxd_object_parameter.h>
+#include <amxd/amxd_transaction.h>
 
 #include <amxo/amxo.h>
 #include <amxo/amxo_save.h>
@@ -87,10 +89,15 @@ extern "C"
 typedef struct _device_app {
     amxd_dm_t* dm;
     amxo_parser_t* parser;
+    amxb_bus_ctx_t* ctx;
     amxc_string_t device_object;
+    int timeout;
 } device_app_t;
 
 const char* device_get_device_object(void);
+amxb_bus_ctx_t* device_get_ctx(void);
+int device_get_timeout(void);
+amxd_dm_t* device_get_dm(void);
 
 int _device_main(int reason,
                  amxd_dm_t* dm,

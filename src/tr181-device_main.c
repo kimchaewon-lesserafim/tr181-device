@@ -68,6 +68,7 @@
 
 #include "device.h"
 #include "device_proxy_methods.h"
+#include "device_interface_stack.h"
 
 #include <debug/sahtrace.h>
 
@@ -106,6 +107,9 @@ static int device_init(amxd_dm_t* dm, amxo_parser_t* parser) {
 
     app.dm = dm;
     app.parser = parser;
+    app.ctx = amxb_be_who_has("Device");
+    app.timeout = 5;
+
     amxc_string_init(&app.device_object, 0);
     amxc_string_setf(&app.device_object, "%s", config_po == NULL ? "Device" : config_po);
     amxc_string_trimr(&app.device_object, isdot);
@@ -128,20 +132,36 @@ const char* device_get_device_object(void) {
     return amxc_string_get(&app.device_object, 0);
 }
 
+amxb_bus_ctx_t* device_get_ctx(void) {
+    return app.ctx;
+}
+
+int device_get_timeout(void) {
+    return app.timeout;
+}
+
+amxd_dm_t* device_get_dm(void) {
+    return app.dm;
+}
+
 int _device_main(int reason,
                  amxd_dm_t* dm,
                  amxo_parser_t* parser) {
     int retval = 0;
+
     switch(reason) {
     case 0:     // START
         SAH_TRACEZ_INFO(ME, "**************************************");
         SAH_TRACEZ_INFO(ME, "*        tr181-device started        *");
         SAH_TRACEZ_INFO(ME, "**************************************");
         retval = device_init(dm, parser);
+        device_subscribe_interface_stack();
         break;
     case 1:     // STOP
         app.dm = NULL;
         app.parser = NULL;
+        app.ctx = NULL;
+        amxc_string_clean(&app.device_object);
         SAH_TRACEZ_INFO(ME, "**************************************");
         SAH_TRACEZ_INFO(ME, "*        tr181-device stopped        *");
         SAH_TRACEZ_INFO(ME, "**************************************");

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.1 - 2021-11-23(17:14:44 +0000)
+
+### Other
+
+- [ACL] The Device plugin must have a default ACL configuration
+
 ## Release v0.3.0 - 2021-10-20(08:31:06 +0000)
 
 ### New

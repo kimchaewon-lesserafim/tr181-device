@@ -10,6 +10,7 @@ define install_to
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(1)/usr/lib/amx/$(COMPONENT)/$(COMPONENT).so
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT).odl $(1)/etc/amx/$(COMPONENT)/$(COMPONENT).odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_definition.odl $(1)/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl
+	$(INSTALL) -D -p -m 0660 acl/admin/$(COMPONENT).json $(1)$(ACLDIR)/admin/$(COMPONENT).json
 	$(INSTALL) -d -m 0755 $(1)$(BINDIR)
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT).sh $(1)$(INITDIR)/$(COMPONENT)
 endef
@@ -48,8 +49,17 @@ package: all
 changelog:
 	$(call create_changelog)
 
+doc:
+	$(eval ODLFILES += odl/$(COMPONENT).odl)
+	$(eval ODLFILES += odl/$(COMPONENT)_definition.odl)
+
+	mkdir -p output/xml
+	mkdir -p output/html
+	amxo-cg -Gxml,output/xml/$(COMPONENT).xml $(or $(ODLFILES), "")
+	amxo-xml-to -x html -o output-dir=output/html -o title="$(COMPONENT)" -o version=$(VERSION) -o sub-title="Datamodel reference" output/xml/*.xml
+
 test:
 	$(MAKE) -C test run
 	$(MAKE) -C test coverage
 
-.PHONY: all clean changelog install package test
+.PHONY: all clean changelog install package doc test

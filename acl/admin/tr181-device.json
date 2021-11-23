@@ -1,0 +1,46 @@
+{
+    "Device.RootDataModelVersion": {
+        "Order": 1,
+        "Param": "rwxn"
+    },
+    "Device.InterfaceStackNumberOfEntries": {
+        "Order": 1,
+        "Param": "rwxn"
+    },
+    "Device.ProxiedDeviceNumberOfEntries": {
+        "Order": 1,
+        "Param": "rwxn"
+    },
+    "Device.Reboot": {
+        "Order": 1,
+        "CommandEvent": "rwxn"
+    },
+    "Device.Boot": {
+        "Order": 1,
+        "CommandEvent": "rwxn"
+    },
+    "Device.FactoryReset": {
+        "Order": 1,
+        "CommandEvent": "rwxn"
+    },
+    "Device.SelfTestDiagnostics": {
+        "Order": 1,
+        "CommandEvent": "rwxn"
+    },
+    "Device.PacketCaptureDiagnostics": {
+        "Order": 1,
+        "CommandEvent": "rwxn"
+    },
+    "Device.ScheduleTimer": {
+        "Order": 1,
+        "CommandEvent": "rwxn"
+    },
+    "Device.IoTCapabilityNumberOfEntries": {
+        "Order": 1,
+        "Param": "rwxn"
+    },
+    "Device.NodeNumberOfEntries": {
+        "Order": 1,
+        "Param": "rwxn"
+    }
+}

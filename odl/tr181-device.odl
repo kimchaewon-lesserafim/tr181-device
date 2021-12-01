@@ -65,6 +65,7 @@
 %config {
     //object to proxy 
     device-object = "Device";
+    proxy-object = "Device";
 
     // Application name
     name = "tr181-device";
@@ -81,8 +82,13 @@
         level = 200
     };
     trace-zones = { device = 200 };
+
+    ubus = {
+        register-on-start-event = true
+    };
 }
 
+import "mod-dmproxy.so" as "proxy";
 import "${name}.so" as "tr181-device";
 
 #include "mod_sahtrace.odl";
@@ -90,4 +96,5 @@ include "${definition_file}";
 
 %define {
     entry-point tr181-device.device_main;
+    entry-point proxy.dm_proxy_main;
 }

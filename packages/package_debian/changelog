@@ -1,3 +1,9 @@
+tr181-device (0.3.2) unstable; urgency=medium
+
+  * Use module mod-dmproxy
+
+ -- SAH bot <sahbot@softathome.com>  Wed, 01 Dec 2021 11:54:33 +0000
+
 tr181-device (0.3.1) unstable; urgency=medium
 
   * [ACL] The Device plugin must have a default ACL configuration

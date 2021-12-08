@@ -113,6 +113,15 @@ amxd_status_t _Reboot(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func
     return ret_status;
 }
 
+amxd_status_t _SendBootEvent(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret) {
+    amxd_status_t ret_status = amxd_status_unknown_error;
+
+    amxd_object_emit_signal(object, "Boot", NULL);
+    ret_status = amxd_status_ok;
+
+    return ret_status;
+}
+
 amxd_status_t _FactoryReset(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret) {
     amxd_status_t ret_status = amxd_status_unknown_error;
     amxp_subproc_t* proc = NULL;

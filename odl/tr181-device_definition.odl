@@ -19,6 +19,8 @@ import "mod-dmext.so";
         */
         event Boot;
 
+        %protected void SendBootEvent();
+
         /**
         * Reboot the entity associated with the containing Device.	
         * @version V1.0

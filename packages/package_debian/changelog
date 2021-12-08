@@ -1,3 +1,9 @@
+tr181-device (0.4.0) unstable; urgency=medium
+
+  * Add SendBootEvent function to the tr181-device component
+
+ -- SAH bot <sahbot@softathome.com>  Wed, 08 Dec 2021 16:10:58 +0000
+
 tr181-device (0.3.2) unstable; urgency=medium
 
   * Use module mod-dmproxy

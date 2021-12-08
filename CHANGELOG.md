@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.4.0 - 2021-12-08(16:10:58 +0000)
+
+### New
+
+- Add SendBootEvent function to the tr181-device component
+
 ## Release v0.3.2 - 2021-12-01(11:54:33 +0000)
 
 ### Changes

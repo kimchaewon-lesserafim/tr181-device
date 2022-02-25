@@ -1,3 +1,9 @@
+tr181-device (0.4.1) unstable; urgency=medium
+
+  * Enable core dumps by default
+
+ -- SAH bot <sahbot@softathome.com>  Fri, 25 Feb 2022 11:57:04 +0000
+
 tr181-device (0.4.0) unstable; urgency=medium
 
   * Add SendBootEvent function to the tr181-device component

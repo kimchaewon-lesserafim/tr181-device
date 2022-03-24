@@ -11,11 +11,14 @@ case $1 in
             kill $(cat "/var/run/${name}.pid")
         fi
         ;;
+    debuginfo)
+        ubus-cli "Device.?"
+        ;;
     restart)
         $0 stop
         $0 start
         ;;
     *)
-        echo "Usage : $0 [start|boot|stop|shutdown|restart]"
+        echo "Usage : $0 [start|boot|stop|shutdown|debuginfo|restart]"
         ;;
 esac

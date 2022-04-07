@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.4.3 - 2022-04-07(11:08:53 +0000)
+
+### Fixes
+
+- Boot event must contain exclamation mark
+
 ## Release v0.4.2 - 2022-03-24(10:48:28 +0000)
 
 ### Changes

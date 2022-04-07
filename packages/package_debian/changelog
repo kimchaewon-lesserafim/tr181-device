@@ -1,3 +1,9 @@
+tr181-device (0.4.3) unstable; urgency=medium
+
+  * Boot event must contain exclamation mark
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 07 Apr 2022 11:08:53 +0000
+
 tr181-device (0.4.2) unstable; urgency=medium
 
   * [GetDebugInformation] Add data model debuginfo in component services

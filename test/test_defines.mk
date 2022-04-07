@@ -11,7 +11,7 @@ SOURCES += $(wildcard $(MOCK_SRCDIR)/*.c)
 
 CFLAGS += -Werror -Wall -Wextra -Wno-attributes\
           --std=gnu99 -g3 -Wmissing-declarations \
-		  $(addprefix -I ,$(INCDIR)) -I$(OBJDIR)/.. \
+		  $(addprefix -I ,$(INCDIR)) -I$(OBJDIR)/.. -I../dummy_back_end \
 		  -fkeep-inline-functions -fkeep-static-functions \
 		  -Wno-format-nonliteral \
 		  $(shell pkg-config --cflags cmocka) -pthread

@@ -8,6 +8,7 @@ COVERREPORT = report
 run: $(OBJDIR)/
 	@for dir in $(SUBDIRS); do make -C $$dir $@  || exit -1; done
 	@rm -rf $(OBJDIR)/test_*
+	@rm -rf $(OBJDIR)/dummy_*
 
 clean: 
 	rm -rf $(OBJDIR)

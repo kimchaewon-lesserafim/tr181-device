@@ -1,5 +1,3 @@
-import "mod-dmext.so";
-
 %define {
     object Device {
     
@@ -17,7 +15,7 @@ import "mod-dmext.so";
         * Boot event indicating that the Device was rebooted.	
         * @version V1.0
         */
-        event Boot;
+        event "Boot!";
 
         %protected void SendBootEvent();
 

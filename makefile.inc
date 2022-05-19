@@ -39,3 +39,6 @@ INITDIR ?= /etc/init.d
 ACLDIR ?= /etc/acl
 DOCDIR ?= $(PREFIX)share/doc/tr181-device
 PROCMONDIR ?= $(PREFIX)lib/processmonitor/scripts
+
+# default config options
+CONFIG_SAH_AMX_TR181_DEVICE_ORDER ?= 41

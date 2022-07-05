@@ -1,3 +1,9 @@
+tr181-device (0.4.5) unstable; urgency=medium
+
+  * Fix device reboot to gracefully stop the system
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 05 Jul 2022 07:04:48 +0000
+
 tr181-device (0.4.4) unstable; urgency=medium
 
   * [Gitlab CI][Unit tests][valgrind] Pipeline doesn't stop when memory leaks are detected

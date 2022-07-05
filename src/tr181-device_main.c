@@ -109,6 +109,10 @@ amxb_bus_ctx_t* device_get_ctx(void) {
     return app.ctx;
 }
 
+amxo_parser_t* device_get_parser(void) {
+    return app.parser;
+}
+
 int device_get_timeout(void) {
     return app.timeout;
 }

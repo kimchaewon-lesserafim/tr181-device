@@ -86,6 +86,9 @@
     ubus = {
         register-on-start-event = true
     };
+
+    // reboot timeout in seconds: If a graceful shutdown does not finish after "reboot_timeout" seconds, a hard reboot is triggered
+    reboot_timeout = 300;
 }
 
 import "mod-dmext.so";

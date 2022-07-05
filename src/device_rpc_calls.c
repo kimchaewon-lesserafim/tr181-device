@@ -81,6 +81,7 @@
 /**********************************************************
 * Macro definitions
 **********************************************************/
+#define RBCOMMAND "/sbin/reboot"
 
 /**********************************************************
 * Type definitions
@@ -89,6 +90,7 @@
 /**********************************************************
 * Variable declarations
 **********************************************************/
+amxp_timer_t* reboot_timer = NULL;
 
 /**********************************************************
 * Function Prototypes
@@ -98,12 +100,31 @@
 * Functions
 **********************************************************/
 
-amxd_status_t _Reboot(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret) {
+static void reboot_timer_cb(UNUSED amxp_timer_t* timer, UNUSED void* priv) {
+    SAH_TRACEZ_WARNING(ME, "Reboot timer expired, force an immediate shutdown");
     int status = -1;
-    amxd_status_t ret_status = amxd_status_unknown_error;
+
+    amxp_timer_stop(reboot_timer);
+    amxp_timer_delete(&reboot_timer);
 
     status = reboot(RB_AUTOBOOT);
     if(status == -1) {
+        SAH_TRACEZ_ERROR(ME, "Failed to reboot, with error code: (%i)", status);
+    } else {
+        SAH_TRACEZ_INFO(ME, "Successfull reboot");
+    }
+}
+
+amxd_status_t _Reboot(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret) {
+    int status = -1;
+    amxd_status_t ret_status = amxd_status_unknown_error;
+    int timeout = GET_UINT32(&device_get_parser()->config, "reboot_timeout");
+    amxp_timer_new(&reboot_timer, reboot_timer_cb, NULL);
+    amxp_timer_start(reboot_timer, timeout * 1000);
+
+    status = system(RBCOMMAND);
+
+    if(status != 0) {
         SAH_TRACEZ_ERROR(ME, "Failed to reboot, with error code: (%i)", status);
     } else {
         SAH_TRACEZ_INFO(ME, "Successfull reboot");

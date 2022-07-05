@@ -94,6 +94,7 @@ typedef struct _device_app {
 } device_app_t;
 
 amxb_bus_ctx_t* device_get_ctx(void);
+amxo_parser_t* device_get_parser(void);
 int device_get_timeout(void);
 amxd_dm_t* device_get_dm(void);
 

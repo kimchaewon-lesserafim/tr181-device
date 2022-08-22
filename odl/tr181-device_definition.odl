@@ -125,6 +125,30 @@
                 on action validate call check_maximum 64;
             }
         }
+    }
 
+    /**
+     * Dedicated object to allow the system to add dynamically new proxied data model objects.
+     * @version V1.0
+     */
+    object ProxyManager {
+
+        /**
+         * Register new objects under the Device. proxy object
+         * @version V1.0
+         */
+        bool register(%in %mandatory string proxy, %in %mandatory string real);
+
+        /**
+         * Unregister new objects under the Device. proxy object
+         * @version V1.0
+         */
+        bool unregister(%in %mandatory string proxy);
+
+        /**
+         * list all the proxied datamodel objects
+         * @version V1.0
+         */
+        htable 'list'();
     }
 }

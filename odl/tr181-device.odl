@@ -63,15 +63,46 @@
 ****************************************************************************/
 
 %config {
-    //object to proxy 
-    device-object = "Device";
-    proxy-object = "Device";
+    proxy-object = {
+        "'Device.'" = "",
+        "'Device.Bridging.'" = "Bridging.",
+        "'Device.BulkData.'" = "Bulkdata.",
+        "'Device.DHCPv4.'" = "DHCPv4.",
+        "'Device.DHCPv6.'" = "DHCPv6.",
+        "'Device.DNS.'" = "DNS.",
+        "'Device.DNS.SD.'" = "DNSSD.",
+        "'Device.DeviceInfo.'" = "DeviceInfo.",
+        "'Device.Ethernet.'" = "Ethernet.",
+        "'Device.Firewall.'" = "Firewall.",
+        "'Device.Hosts.'" = "Hosts.",
+        "'Device.IP.'" = "IP.",
+        "'Device.IP.Diagnostics.'" = "IPDiagnostics."
+        "'Device.LocalAgent.'" = "LocalAgent.",
+        "'Device.Logical.'" = "Logical.",
+        "'Device.MQTT.'" = "MQTT.",
+        "'Device.ManagementServer.'" = "ManagementServer.",
+        "'Device.MoCA.'" = "MoCA.",
+        "'Device.NAT.'" = "NAT.",
+        "'Device.NeighborDiscovery.'" = "NeighborDiscovery.",
+        "'Device.PPP.'" = "PPP.",
+        "'Device.QoS.'" = "QoS.",
+        "'Device.RouterAdvertisement.'" = "RouterAdvertisement.",
+        "'Device.Routing.'" = "Routing.",
+        "'Device.SoftwareModules.'" = "SoftwareModules.",
+        "'Device.Time.'" = "Time.",
+        "'Device.Users.'" = "Users.",
+        "'Device.X_PRPL-COM_MultiSettings.'" = "X_PRPL-COM_MultiSettings.",
+        "'Device.X_PRPL-COM_PersistentConfiguration.'" = "X_PRPL-COM_PersistentConfiguration",
+        "'Device.X_PRPL-COM_SSH.'" = "X_PRPL-COM_SSH.",
+        "'Device.X_PRPL-COM_WANAutoSensing.'" = "X_PRPL-COM_WANAutoSensing.",
+        "'Device.X_PRPL-COM_WANManager.'" = "X_PRPL-COM_WANManager."
+    };
 
     // Application name
     name = "tr181-device";
 
     // amxo parser config-options
-    import-dbg = true;
+    import-dbg = false;
 
     // main files
     definition_file = "${name}_definition.odl";

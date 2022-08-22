@@ -140,7 +140,7 @@
         bool register(%in %mandatory string proxy, %in %mandatory string real);
 
         /**
-         * Unregister new objects under the Device. proxy object
+         * Unregister existing objects under the Device. proxy object
          * @version V1.0
          */
         bool unregister(%in %mandatory string proxy);

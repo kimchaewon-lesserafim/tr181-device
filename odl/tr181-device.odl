@@ -76,7 +76,7 @@
         "'Device.Firewall.'" = "Firewall.",
         "'Device.Hosts.'" = "Hosts.",
         "'Device.IP.'" = "IP.",
-        "'Device.IP.Diagnostics.'" = "IPDiagnostics."
+        "'Device.IP.Diagnostics.'" = "IPDiagnostics.",
         "'Device.LocalAgent.'" = "LocalAgent.",
         "'Device.Logical.'" = "Logical.",
         "'Device.MQTT.'" = "MQTT.",

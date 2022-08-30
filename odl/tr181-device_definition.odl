@@ -149,6 +149,6 @@
          * list all the proxied datamodel objects
          * @version V1.0
          */
-        htable 'list'();
+        htable show_mappings() <!import:proxy:_list!>;
     }
 }

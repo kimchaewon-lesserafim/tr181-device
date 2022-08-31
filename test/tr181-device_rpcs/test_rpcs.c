@@ -82,6 +82,7 @@
 #include "device_rpc_calls.h"
 
 static const char* odl_defs = "../../odl/tr181-device_definition.odl";
+static const char* odl_import = "mod_dmproxy.odl";
 
 static amxd_dm_t dm;
 static amxo_parser_t parser;
@@ -143,6 +144,7 @@ int test_setup(UNUSED void** state) {
     amxb_register(bus_ctx, &dm);
 
     amxo_resolver_ftab_add(&parser, "SendBootEvent", AMXO_FUNC(_SendBootEvent));
+    assert_int_equal(amxo_parser_parse_file(&parser, odl_import, root_obj), 0);
     assert_int_equal(amxo_parser_parse_file(&parser, odl_defs, root_obj), 0);
 
     assert_int_equal(_device_main(0, &dm, &parser), 0);

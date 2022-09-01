@@ -145,8 +145,7 @@ int test_setup(UNUSED void** state) {
 
     amxo_resolver_ftab_add(&parser, "SendBootEvent", AMXO_FUNC(_SendBootEvent));
     assert_int_equal(amxo_parser_parse_file(&parser, odl_import, root_obj), 0);
-    assert_int_equal(amxo_parser_parse_file(&parser, odl_defs, root_obj), 0);
-
+ 
     assert_int_equal(_device_main(0, &dm, &parser), 0);
 
     return 0;

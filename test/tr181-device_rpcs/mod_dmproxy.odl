@@ -1,7 +1,7 @@
 %config {
     import-dirs = [
         ".",
-	"/usr/lib/amx/modules"
+        "/usr/lib/amx/modules"
     ];
 }
 

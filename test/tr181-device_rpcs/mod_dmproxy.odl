@@ -1,1 +1,8 @@
+%config {
+    import-dirs = [
+        ".",
+	"/usr/lib/amx/modules"
+    ];
+}
+
 import "mod-dmproxy.so" as "proxy";

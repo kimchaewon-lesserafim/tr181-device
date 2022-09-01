@@ -81,7 +81,6 @@
 #include "device.h"
 #include "device_rpc_calls.h"
 
-static const char* odl_defs = "../../odl/tr181-device_definition.odl";
 static const char* odl_import = "mod_dmproxy.odl";
 
 static amxd_dm_t dm;

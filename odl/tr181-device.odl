@@ -66,7 +66,7 @@
     proxy-object = {
         "'Device.'" = "",
         "'Device.Bridging.'" = "Bridging.",
-        "'Device.BulkData.'" = "Bulkdata.",
+        "'Device.BulkData.'" = "BulkData.",
         "'Device.DHCPv4.'" = "DHCPv4.",
         "'Device.DHCPv6.'" = "DHCPv6.",
         "'Device.DNS.'" = "DNS.",

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.4.7 - 2022-09-08(06:41:55 +0000)
+
+### Fixes
+
+- [PRPL] The Device. object is empty
+
 ## Release v0.4.6 - 2022-09-01(10:23:03 +0000)
 
 ### Other

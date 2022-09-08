@@ -1,3 +1,9 @@
+tr181-device (0.4.7) unstable; urgency=medium
+
+  * [PRPL] The Device. object is empty
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 08 Sep 2022 06:41:56 +0000
+
 tr181-device (0.4.6) unstable; urgency=medium
 
   * [Device][DMProxy] Integration of new dmproxy module in prpl.

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.4.8 - 2022-09-09(14:01:48 +0000)
+
+### Other
+
+- Improve unit testing of the tr181-device plugin.
+
 ## Release v0.4.7 - 2022-09-08(06:41:55 +0000)
 
 ### Fixes

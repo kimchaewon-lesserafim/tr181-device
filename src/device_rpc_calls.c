@@ -81,7 +81,11 @@
 /**********************************************************
 * Macro definitions
 **********************************************************/
-#define RBCOMMAND "/sbin/reboot"
+#ifndef UNIT_TEST
+    #define RBCOMMAND "/sbin/reboot"
+#else
+    #define RBCOMMAND "mock_reboot"
+#endif
 
 /**********************************************************
 * Type definitions

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Mock script for system(RB_COMMAND)
+touch rb

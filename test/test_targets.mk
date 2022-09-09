@@ -17,7 +17,7 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)/
 	@$(CC) $(CFLAGS) -MM -MP -MT '$(@) $(@:.o=.d)' -MF $(@:.o=.d) $(<)
 
 $(OBJDIR)/%.o: $(MOCK_SRCDIR)/%.c | $(OBJDIR)/
-	$(CC) $(CFLAGS) -fprofile-arcs -ftest-coverage -c -o $@ $<
+	$(CC) $(CFLAGS) -shared -Wl,--wrap=reboot -fprofile-arcs -ftest-coverage -c -o $@ $<
 	@$(CC) $(CFLAGS) -MM -MP -MT '$(@) $(@:.o=.d)' -MF $(@:.o=.d) $(<)
 
 $(OBJDIR)/%.o: $(DUMMY_BE_SRC_DIR)/%.c | $(OBJDIR)/

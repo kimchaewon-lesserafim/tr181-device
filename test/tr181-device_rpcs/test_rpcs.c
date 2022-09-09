@@ -65,6 +65,7 @@
 #include <setjmp.h>
 #include <stdarg.h>
 #include <cmocka.h>
+#include <signal.h>
 #include <string.h>
 
 #include <amxc/amxc.h>
@@ -92,6 +93,30 @@ static void handle_events(void) {
         printf(".");
     }
     printf("\n");
+}
+
+// read sig alarm is used to wait for a timer to run out so the callback
+// function for this timer will be executed before continuing with the
+// next test. In these tests it is used to wait on the delayed hard reboot
+static void read_sig_alarm(void) {
+    sigset_t mask;
+    int sfd;
+    struct signalfd_siginfo fdsi;
+    ssize_t s;
+
+    sigemptyset(&mask);
+    sigaddset(&mask, SIGALRM);
+
+    sigprocmask(SIG_BLOCK, &mask, NULL);
+
+    sfd = signalfd(-1, &mask, 0);
+    s = read(sfd, &fdsi, sizeof(struct signalfd_siginfo));
+    assert_int_equal(s, sizeof(struct signalfd_siginfo));
+    if(fdsi.ssi_signo == SIGALRM) {
+        amxp_timers_calculate();
+        amxp_timers_check();
+        handle_events();
+    }
 }
 
 static void connection_read(UNUSED int fd, UNUSED void* priv) {
@@ -138,14 +163,16 @@ int test_setup(UNUSED void** state) {
     assert_non_null(root_obj);
 
     assert_int_equal(amxb_connect(&bus_ctx, "dummy:/tmp/dummy.sock"), 0);
+
     amxo_connection_add(&parser, 101, connection_read, "dummy:/tmp/dummy.sock", AMXO_BUS, bus_ctx);
-
     amxb_register(bus_ctx, &dm);
-
     amxo_resolver_ftab_add(&parser, "SendBootEvent", AMXO_FUNC(_SendBootEvent));
-    assert_int_equal(amxo_parser_parse_file(&parser, odl_import, root_obj), 0);
 
+    assert_int_equal(amxo_parser_parse_file(&parser, odl_import, root_obj), 0);
     assert_int_equal(_device_main(0, &dm, &parser), 0);
+
+    assert_int_equal(system("cp firstboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/firstboot"), 0);
 
     return 0;
 }
@@ -157,6 +184,11 @@ int test_teardown(UNUSED void** state) {
     amxo_parser_clean(&parser);
     amxd_dm_clean(&dm);
 
+    remove("/usr/local/bin/firstboot");
+    remove("/usr/local/bin/mock_reboot");
+    remove("fb");
+    remove("rb");
+
     test_unregister_dummy_be();
     return 0;
 }
@@ -167,9 +199,47 @@ void test_can_send_boot_event(UNUSED void** state) {
 
     retval = amxb_subscribe(bus_ctx, "Device.", "(notification == 'Boot!')", check_boot_event, NULL);
     assert_int_equal(retval, 0);
-
     assert_non_null(object);
     _SendBootEvent(object, NULL, NULL, NULL);
 
     handle_events();
+}
+
+void test_factory_reset_immediate_reboot(UNUSED void** state) {
+    amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
+    amxd_status_t ret_status = amxd_status_unknown_error;
+
+    assert_non_null(object);
+
+    assert_int_equal(system("cp mock_reboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/mock_reboot"), 0);
+
+    ret_status = _FactoryReset(object, NULL, NULL, NULL);
+
+    assert_int_equal(ret_status, amxd_status_ok);
+    assert_int_equal(access("fb", F_OK), 0);
+    assert_int_equal(access("rb", F_OK), 0);
+
+    // Disable reboot callback function because reboot mock function has succeeded.
+    amxp_timers_enable(false);
+    read_sig_alarm();
+}
+
+void test_factory_reset_reboot_via_callback(UNUSED void** state) {
+    amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
+    amxd_status_t ret_status = amxd_status_unknown_error;
+
+    remove("/usr/local/bin/mock_reboot");
+    remove("rb");
+
+    assert_non_null(object);
+    ret_status = _FactoryReset(object, NULL, NULL, NULL);
+
+    assert_int_equal(access("fb", F_OK), 0);
+    assert_int_not_equal(access("rb", F_OK), 0);
+    assert_int_equal(ret_status, amxd_status_ok);
+
+    amxp_timers_enable(true);
+    expect_function_call(reboot);
+    read_sig_alarm();
 }

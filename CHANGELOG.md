@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.4.9 - 2022-09-12(06:24:56 +0000)
+
+### Other
+
+- [Device][SSH] SSH is no longer correctly mapped to Device.SSH
+
 ## Release v0.4.8 - 2022-09-09(14:01:48 +0000)
 
 ### Other

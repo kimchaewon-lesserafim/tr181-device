@@ -93,7 +93,7 @@
         "'Device.Users.'" = "Users.",
         "'Device.X_PRPL-COM_MultiSettings.'" = "X_PRPL-COM_MultiSettings.",
         "'Device.X_PRPL-COM_PersistentConfiguration.'" = "X_PRPL-COM_PersistentConfiguration.",
-        "'Device.X_PRPL-COM_SSH.'" = "X_PRPL-COM_SSH.",
+        "'Device.SSH.'" = "SSH.",
         "'Device.X_PRPL-COM_WANAutoSensing.'" = "X_PRPL-COM_WANAutoSensing.",
         "'Device.X_PRPL-COM_WANManager.'" = "X_PRPL-COM_WANManager."
     };

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.5.0 - 2022-09-15(07:37:46 +0000)
+
+### Other
+
+- [Automatic Testing] Add simple checks for the Device.X data model
+
 ## Release v0.4.9 - 2022-09-12(06:24:56 +0000)
 
 ### Other

@@ -1,3 +1,9 @@
+tr181-device (0.5.0) unstable; urgency=medium
+
+  * [Automatic Testing] Add simple checks for the Device.X data model
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 15 Sep 2022 07:37:46 +0000
+
 tr181-device (0.4.9) unstable; urgency=medium
 
   * [Device][SSH] SSH is no longer correctly mapped to Device.SSH

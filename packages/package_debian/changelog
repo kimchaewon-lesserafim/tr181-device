@@ -1,3 +1,9 @@
+tr181-device (0.5.1) unstable; urgency=medium
+
+  * [Device] PCP and the DSLite data model must be mapped to Device.PCP/DSlite.
+
+ -- SAH bot <sahbot@softathome.com>  Fri, 23 Sep 2022 11:19:15 +0000
+
 tr181-device (0.5.0) unstable; urgency=medium
 
   * [Automatic Testing] Add simple checks for the Device.X data model

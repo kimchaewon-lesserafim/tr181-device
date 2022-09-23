@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.5.1 - 2022-09-23(11:19:15 +0000)
+
+### Other
+
+- [Device] PCP and the DSLite data model must be mapped to Device.PCP/DSlite.
+
 ## Release v0.5.0 - 2022-09-15(07:37:46 +0000)
 
 ### Other

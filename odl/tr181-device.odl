@@ -95,6 +95,7 @@
         "'Device.Time.'" = "Time.",
         "'Device.Users.'" = "Users.",
         "'Device.UPnP.'" = "UPnP.",
+        "'Device.UserInterface.'" = "UserInterface.",
         "'Device.X_PRPL-COM_MultiSettings.'" = "X_PRPL-COM_MultiSettings.",
         "'Device.X_PRPL-COM_PersistentConfiguration.'" = "X_PRPL-COM_PersistentConfiguration.",
         "'Device.SSH.'" = "SSH.",

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.5.2 - 2022-10-14(09:08:34 +0000)
+
+### Other
+
+- [HTTPAccess] Integration of HTTP Access plugin
+
 ## Release v0.5.1 - 2022-09-23(11:19:15 +0000)
 
 ### Other

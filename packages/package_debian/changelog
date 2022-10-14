@@ -1,3 +1,9 @@
+tr181-device (0.5.2) unstable; urgency=medium
+
+  * [HTTPAccess] Integration of HTTP Access plugin
+
+ -- SAH bot <sahbot@softathome.com>  Fri, 14 Oct 2022 09:08:39 +0000
+
 tr181-device (0.5.1) unstable; urgency=medium
 
   * [Device] PCP and the DSLite data model must be mapped to Device.PCP/DSlite.

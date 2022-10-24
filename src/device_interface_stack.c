@@ -69,25 +69,15 @@
 
 #include <debug/sahtrace.h>
 #include <debug/sahtrace_macros.h>
+#include <stdio.h>
 
 /**********************************************************
 * Macro definitions
 **********************************************************/
 
-#define INTERFACE_STACK_OBJECT "InterfaceStack."
-#define DEVICE_INTERFACE_STACK_OBJECT "Device.InterfaceStack."
-#define DEVICE_LINK_EVENT "linkEvent"
-#define DEVICE_UNLINK_EVENT "unlinkEvent"
+#define INTERFACE_STACK_OBJECT "Device.InterfaceStack."
 
-//parameters in the interface stack object
-#define DEVICE_INTERFACE_STACK_PARAM_ALIAS "Alias"
-#define DEVICE_INTERFACE_STACK_PARAM_HIGHER_LAYER "HigherLayer"
-#define DEVICE_INTERFACE_STACK_PARAM_LOWER_LAYER "LowerLayer"
-#define DEVICE_INTERFACE_STACK_PARAM_HIGHER_ALIAS "HigherAlias"
-#define DEVICE_INTERFACE_STACK_PARAM_LOWER_ALIAS "LowerAlias"
-
-//parameters in the event
-#define DEVICE_INTERFACE_STACK_EVENT_PARAM_ALIAS "Alias"
+//parameters in the netmodel event
 #define DEVICE_INTERFACE_STACK_EVENT_PARAM_HIGHER_LAYER "HigherLayer"
 #define DEVICE_INTERFACE_STACK_EVENT_PARAM_LOWER_LAYER "LowerLayer"
 #define DEVICE_INTERFACE_STACK_EVENT_PARAM_HIGHER_ALIAS "HigherAlias"
@@ -105,15 +95,12 @@
 * Function Prototypes
 **********************************************************/
 
-static void device_handle_interface_stack_event_link(const char* const sig_name,
-                                                     const amxc_var_t* const data,
-                                                     void* const priv);
-static void device_handle_interface_stack_event_unlink(const char* const sig_name,
-                                                       const amxc_var_t* const data,
-                                                       void* const priv);
-
-static amxd_status_t device_add_interface_stack(amxc_var_t* interface_stack);
-static amxd_status_t device_remove_interface_stack(amxc_var_t* interface_stack);
+static void device_handle_interface_stack_event_link_cb(const char* const sig_name,
+                                                        const amxc_var_t* const data,
+                                                        void* const priv);
+static void device_handle_interface_stack_event_unlink_cb(const char* const sig_name,
+                                                          const amxc_var_t* const data,
+                                                          void* const priv);
 
 /**********************************************************
 * Functions
@@ -121,116 +108,110 @@ static amxd_status_t device_remove_interface_stack(amxc_var_t* interface_stack);
 
 int device_subscribe_interface_stack(void) {
     int ret = -1;
-    amxc_string_t expression_link;
+    amxb_bus_ctx_t* netmodel_ctx = NULL;
+    amxc_var_t ret_table;
 
-    amxc_string_init(&expression_link, 0);
-    ret = amxc_string_appendf(&expression_link, "notification in ['%s']", DEVICE_LINK_EVENT);
-    when_false_trace(ret, exit, ERROR, "Failed to execute amxc_string_appendf");
+    amxc_var_init(&ret_table);
+
+    netmodel_ctx = amxb_be_who_has("NetModel.");
+    when_null_trace(netmodel_ctx, exit, ERROR, "Could not find the context of netmodel");
 
     //subscribe to the link events
-    ret = amxb_subscribe(device_get_ctx(), INTERFACE_STACK_OBJECT, amxc_string_get(&expression_link, 0), device_handle_interface_stack_event_link, NULL);
-    when_false_trace(ret, exit, ERROR, "Failed to subscribe to %s, exit error: %i", INTERFACE_STACK_OBJECT, ret);
-
-    amxc_string_reset(&expression_link);
-    ret = amxc_string_appendf(&expression_link, "notification in ['%s']", DEVICE_UNLINK_EVENT);
-    when_false_trace(ret, exit, ERROR, "Failed to execute amxc_string_appendf");
+    ret = amxb_subscribe(netmodel_ctx, "NetModel.", "notification == 'nm:link'", device_handle_interface_stack_event_link_cb, NULL);
+    when_failed_trace(ret, exit, ERROR, "Failed to subscribe on netmodel, exit error: %i", ret);
 
     //subscribe to the unlink events
-    ret = amxb_subscribe(device_get_ctx(), INTERFACE_STACK_OBJECT, amxc_string_get(&expression_link, 0), device_handle_interface_stack_event_unlink, NULL);
-    when_false_trace(ret, exit, ERROR, "Failed to subscribe to %s, exit error: %i", INTERFACE_STACK_OBJECT, ret);
+    ret = amxb_subscribe(netmodel_ctx, "NetModel.", "notification == 'nm:unlink'", device_handle_interface_stack_event_unlink_cb, NULL);
+    when_failed_trace(ret, exit, ERROR, "Failed to subscribe on netmodel, exit error: %i", ret);
 
+    ret = amxb_call(netmodel_ctx, "NetModel.", "getLinkInformation", NULL, &ret_table, device_get_timeout());
+    when_failed_trace(ret, exit, ERROR, "Failed to get the links from netmodel on start, exit error: %i", ret);
+    amxc_var_for_each(it, GET_ARG(&ret_table, "0")) {
+        device_handle_interface_stack_event_link_cb(NULL, it, NULL);
+    }
 exit:
-    amxc_string_clean(&expression_link);
+    amxc_var_clean(&ret_table);
     return ret;
 }
 
-static amxd_status_t device_add_interface_stack(amxc_var_t* interface_stack) {
+static void device_handle_interface_stack_event_link_cb(UNUSED const char* const sig_name,
+                                                        const amxc_var_t* const data,
+                                                        UNUSED void* const priv) {
     amxd_status_t status = amxd_status_unknown_error;
     amxd_trans_t trans;
-    const cstring_t alias = GET_CHAR(interface_stack, DEVICE_INTERFACE_STACK_EVENT_PARAM_ALIAS);
-    const cstring_t higher_layer = GET_CHAR(interface_stack, DEVICE_INTERFACE_STACK_EVENT_PARAM_HIGHER_LAYER);
-    const cstring_t lower_layer = GET_CHAR(interface_stack, DEVICE_INTERFACE_STACK_EVENT_PARAM_LOWER_LAYER);
-    const cstring_t higher_alias = GET_CHAR(interface_stack, DEVICE_INTERFACE_STACK_EVENT_PARAM_HIGHER_ALIAS);
-    const cstring_t lower_alias = GET_CHAR(interface_stack, DEVICE_INTERFACE_STACK_EVENT_PARAM_LOWER_ALIAS);
+    const cstring_t higher_layer = NULL;
+    const cstring_t lower_layer = NULL;
+    const cstring_t higher_alias = NULL;
+    const cstring_t lower_alias = NULL;
+    amxd_object_t* inst = NULL;
 
-    when_str_empty_status(alias, exit, status = amxd_status_parameter_not_found);
-    when_str_empty_status(higher_layer, exit, status = amxd_status_parameter_not_found);
-    when_str_empty_status(lower_layer, exit, status = amxd_status_parameter_not_found);
-    when_str_empty_status(higher_alias, exit, status = amxd_status_parameter_not_found);
-    when_str_empty_status(lower_alias, exit, status = amxd_status_parameter_not_found);
+    when_null(data, exit);
+
+    higher_layer = GET_CHAR(data, DEVICE_INTERFACE_STACK_EVENT_PARAM_HIGHER_LAYER);
+    lower_layer = GET_CHAR(data, DEVICE_INTERFACE_STACK_EVENT_PARAM_LOWER_LAYER);
+    higher_alias = GET_CHAR(data, DEVICE_INTERFACE_STACK_EVENT_PARAM_HIGHER_ALIAS);
+    lower_alias = GET_CHAR(data, DEVICE_INTERFACE_STACK_EVENT_PARAM_LOWER_ALIAS);
+
+    when_str_empty_trace(higher_layer, exit, ERROR, "Failed to find the higher layer param");
+    when_str_empty_trace(lower_layer, exit, ERROR, "Failed to find the lower layer param");
+    when_str_empty_trace(higher_alias, exit, ERROR, "Failed to find the higher alias param");
+    when_str_empty_trace(lower_alias, exit, ERROR, "Failed to find the lower alias param");
+
+    inst = amxd_dm_findf(device_get_dm(), "%s[HigherLayer == '%s' && LowerLayer == '%s' && HigherAlias == '%s' && LowerAlias == '%s'].", INTERFACE_STACK_OBJECT, higher_layer, lower_layer, higher_alias, lower_alias);
+    when_not_null(inst, exit); // an instance with the same parameters already exists, ignore it
 
     amxd_trans_init(&trans);
-    amxd_trans_select_pathf(&trans, DEVICE_INTERFACE_STACK_OBJECT);
+    amxd_trans_select_pathf(&trans, INTERFACE_STACK_OBJECT);
     amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
     amxd_trans_add_inst(&trans, 0, NULL);
 
-    amxd_trans_set_value(cstring_t, &trans, DEVICE_INTERFACE_STACK_PARAM_ALIAS, alias);
-    amxd_trans_set_value(cstring_t, &trans, DEVICE_INTERFACE_STACK_PARAM_HIGHER_LAYER, higher_layer);
-    amxd_trans_set_value(cstring_t, &trans, DEVICE_INTERFACE_STACK_PARAM_LOWER_LAYER, lower_layer);
-    amxd_trans_set_value(cstring_t, &trans, DEVICE_INTERFACE_STACK_PARAM_HIGHER_ALIAS, higher_alias);
-    amxd_trans_set_value(cstring_t, &trans, DEVICE_INTERFACE_STACK_PARAM_LOWER_ALIAS, lower_alias);
+    amxd_trans_set_value(cstring_t, &trans, "HigherLayer", higher_layer);
+    amxd_trans_set_value(cstring_t, &trans, "LowerLayer", lower_layer);
+    amxd_trans_set_value(cstring_t, &trans, "HigherAlias", higher_alias);
+    amxd_trans_set_value(cstring_t, &trans, "LowerAlias", lower_alias);
 
     status = amxd_trans_apply(&trans, device_get_dm());
     amxd_trans_clean(&trans);
+    when_failed_trace(status, exit, ERROR, "Failed to create an interface stack instance");
 exit:
-    if(status != amxd_status_ok) {
-        SAH_TRACEZ_ERROR(ME, "Failed to add interfacestack, exit error %d. Higher_layer: %s, lower_layer: %s, higher_alias: %s, lower_alias: %s", (int) status, ((higher_layer == NULL) ? "NULL" : higher_layer), ((lower_layer == NULL) ? "NULL" : lower_layer), ((higher_alias == NULL) ? "NULL" : higher_alias), ((lower_alias == NULL) ? "NULL" : lower_alias));
-    } else {
-        SAH_TRACEZ_INFO(ME, "Successfully added interfacestack");
-    }
-
-    return status;
+    return;
 }
 
-static amxd_status_t device_remove_interface_stack(amxc_var_t* interface_stack) {
+static void device_handle_interface_stack_event_unlink_cb(UNUSED const char* const sig_name,
+                                                          const amxc_var_t* const data,
+                                                          UNUSED void* const priv) {
     amxd_status_t status = amxd_status_unknown_error;
     amxd_trans_t trans;
     amxd_object_t* inst = NULL;
-    const cstring_t alias = GET_CHAR(interface_stack, DEVICE_INTERFACE_STACK_EVENT_PARAM_ALIAS);
+    const cstring_t higher_layer = NULL;
+    const cstring_t lower_layer = NULL;
+    const cstring_t higher_alias = NULL;
+    const cstring_t lower_alias = NULL;
 
-    when_str_empty_status(alias, exit, status = amxd_status_parameter_not_found);
-    inst = amxd_dm_findf(device_get_dm(), "%s[%s == '%s'].", DEVICE_INTERFACE_STACK_OBJECT, DEVICE_INTERFACE_STACK_PARAM_ALIAS, alias);
-    when_null_status(inst, exit, status = amxd_status_object_not_found);
+    when_null(data, exit);
+
+    higher_layer = GET_CHAR(data, DEVICE_INTERFACE_STACK_EVENT_PARAM_HIGHER_LAYER);
+    lower_layer = GET_CHAR(data, DEVICE_INTERFACE_STACK_EVENT_PARAM_LOWER_LAYER);
+    higher_alias = GET_CHAR(data, DEVICE_INTERFACE_STACK_EVENT_PARAM_HIGHER_ALIAS);
+    lower_alias = GET_CHAR(data, DEVICE_INTERFACE_STACK_EVENT_PARAM_LOWER_ALIAS);
+
+    when_str_empty_trace(higher_layer, exit, ERROR, "Failed to find the higher layer param");
+    when_str_empty_trace(lower_layer, exit, ERROR, "Failed to find the lower layer param");
+    when_str_empty_trace(higher_alias, exit, ERROR, "Failed to find the higher alias param");
+    when_str_empty_trace(lower_alias, exit, ERROR, "Failed to find the lower alias param");
+
+    inst = amxd_dm_findf(device_get_dm(), "%s[HigherLayer == '%s' && LowerLayer == '%s' && HigherAlias == '%s' && LowerAlias == '%s'].", INTERFACE_STACK_OBJECT, higher_layer, lower_layer, higher_alias, lower_alias);
+    when_null_trace(inst, exit, ERROR, "Received an unlink event, but the instance that needs to be linked cannot be found");
 
     amxd_trans_init(&trans);
-    amxd_trans_select_pathf(&trans, DEVICE_INTERFACE_STACK_OBJECT);
+    amxd_trans_select_pathf(&trans, INTERFACE_STACK_OBJECT);
     amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
     amxd_trans_del_inst(&trans, inst->index, NULL);
 
     status = amxd_trans_apply(&trans, device_get_dm());
     amxd_trans_clean(&trans);
-exit:
-    if(status != amxd_status_ok) {
-        SAH_TRACEZ_ERROR(ME, "Failed to remove interfacestack, exit error %d", (int) status);
-    } else {
-        SAH_TRACEZ_INFO(ME, "Successfully removed interfacestack");
-    }
-
-    return status;
-}
-
-static void device_handle_interface_stack_event_link(UNUSED const char* const sig_name,
-                                                     const amxc_var_t* const data,
-                                                     UNUSED void* const priv) {
-    when_null(data, exit);
-
-    //handle the link events
-    amxc_var_for_each(it, GET_ARG(data, DEVICE_LINK_EVENT)) {
-        device_add_interface_stack(it);
-    }
+    when_failed_trace(status, exit, ERROR, "Failed to remove an interface stack instance");
 exit:
     return;
 }
 
-static void device_handle_interface_stack_event_unlink(UNUSED const char* const sig_name,
-                                                       const amxc_var_t* const data,
-                                                       UNUSED void* const priv) {
-    when_null(data, exit);
-
-    //handle the unlink events
-    amxc_var_for_each(it, GET_ARG(data, DEVICE_UNLINK_EVENT)) {
-        device_remove_interface_stack(it);
-    }
-exit:
-    return;
-}

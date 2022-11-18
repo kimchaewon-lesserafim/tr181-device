@@ -91,6 +91,7 @@
         "'Device.QoS.'" = "QoS.",
         "'Device.RouterAdvertisement.'" = "RouterAdvertisement.",
         "'Device.Routing.'" = "Routing.",
+        "'Device.Security.'" = "Security.",
         "'Device.SoftwareModules.'" = "SoftwareModules.",
         "'Device.Time.'" = "Time.",
         "'Device.Users.'" = "Users.",

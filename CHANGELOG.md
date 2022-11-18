@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.6.1 - 2022-11-18(14:23:15 +0000)
+
+### Other
+
+- add Security to Device.Security datamodel
+
 ## Release v0.6.0 - 2022-10-24(15:48:57 +0000)
 
 ### New

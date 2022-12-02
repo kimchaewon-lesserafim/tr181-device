@@ -1,3 +1,9 @@
+tr181-device (0.7.0) unstable; urgency=medium
+
+  * [Packet Interception] Create the new Packet Interception component
+
+ -- SAH bot <sahbot@softathome.com>  Fri, 02 Dec 2022 12:48:00 +0000
+
 tr181-device (0.6.1) unstable; urgency=medium
 
   * add Security to Device.Security datamodel

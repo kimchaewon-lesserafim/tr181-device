@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.7.0 - 2022-12-02(12:48:00 +0000)
+
+### Other
+
+- [Packet Interception] Create the new Packet Interception component
+
 ## Release v0.6.1 - 2022-11-18(14:23:15 +0000)
 
 ### Other

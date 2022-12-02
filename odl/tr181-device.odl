@@ -86,6 +86,7 @@
         "'Device.MoCA.'" = "MoCA.",
         "'Device.NAT.'" = "NAT.",
         "'Device.NeighborDiscovery.'" = "NeighborDiscovery.",
+        "'Device.PacketInterception.'" = "PacketInterception.",
         "'Device.PCP.'" = "PCP.",
         "'Device.PPP.'" = "PPP.",
         "'Device.QoS.'" = "QoS.",

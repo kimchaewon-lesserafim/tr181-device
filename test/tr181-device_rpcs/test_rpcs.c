@@ -220,7 +220,7 @@ void test_factory_reset_immediate_reboot(UNUSED void** state) {
     assert_int_equal(access("fb", F_OK), 0);
     assert_int_equal(access("rb", F_OK), 0);
 
-    // Disable reboot callback function because reboot mock function has succeeded.
+    // We expect the call for reboot to work so the timeout should be ignored
     amxp_timers_enable(false);
     read_sig_alarm();
 }

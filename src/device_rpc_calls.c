@@ -115,7 +115,7 @@ static void reboot_timer_cb(UNUSED amxp_timer_t* timer, UNUSED void* priv) {
     if(status == -1) {
         SAH_TRACEZ_ERROR(ME, "Failed to reboot, with error code: (%i)", status);
     } else {
-        SAH_TRACEZ_INFO(ME, "Successfull reboot");
+        SAH_TRACEZ_INFO(ME, "Successful reboot");
     }
 }
 
@@ -131,7 +131,7 @@ amxd_status_t _Reboot(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func
     if(status != 0) {
         SAH_TRACEZ_ERROR(ME, "Failed to reboot, with error code: (%i)", status);
     } else {
-        SAH_TRACEZ_INFO(ME, "Successfull reboot");
+        SAH_TRACEZ_INFO(ME, "Successful reboot");
         ret_status = amxd_status_ok;
     }
 
@@ -156,7 +156,7 @@ amxd_status_t _FactoryReset(UNUSED amxd_object_t* object, UNUSED amxd_function_t
 
     amxp_subproc_start_wait(proc, 2000, (char*) "firstboot", "-y", NULL);
 
-    //check if the command inside the amxp was succesfully executed
+    //check if the command inside the amxp was successfully executed
     status = amxp_subproc_get_exitstatus(proc);
     if(status != 0) {
         SAH_TRACEZ_ERROR(ME, "Failed to execute factory reset command, with error code: (%i)", status);
@@ -164,7 +164,7 @@ amxd_status_t _FactoryReset(UNUSED amxd_object_t* object, UNUSED amxd_function_t
         SAH_TRACEZ_INFO(ME, "Successfully executed factory reset");
         ret_status = _Reboot(object, NULL, NULL, NULL);
         if(ret_status != amxd_status_ok) {
-            SAH_TRACEZ_ERROR(ME, "Failed to reboot after succesfull factory reset. Try rebooting manually");
+            SAH_TRACEZ_ERROR(ME, "Failed to reboot after successful factory reset. Try rebooting manually");
         }
         ret_status = amxd_status_ok;
     }

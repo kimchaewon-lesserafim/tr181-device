@@ -102,7 +102,6 @@
         "'Device.X_PRPL-COM_PersistentConfiguration.'" = "X_PRPL-COM_PersistentConfiguration.",
         "'Device.SSH.'" = "SSH.",
         "'Device.WiFi.'" = "WiFi.",
-        "'Device.X_PRPL-COM_WANAutoSensing.'" = "X_PRPL-COM_WANAutoSensing.",
         "'Device.X_PRPL-COM_WANManager.'" = "X_PRPL-COM_WANManager."
     };
 

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.7.2 - 2023-01-17(08:27:40 +0000)
+
+### Other
+
+- Implement autosensing directly in the DM/plugin
+
 ## Release v0.7.1 - 2022-12-09(09:18:08 +0000)
 
 ### Fixes

@@ -1,3 +1,9 @@
+tr181-device (0.8.1) unstable; urgency=medium
+
+  * TR-069 Management server is wrongly mapped
+
+ -- SAH bot <sahbot@softathome.com>  Wed, 15 Mar 2023 11:07:28 +0000
+
 tr181-device (0.8.0) unstable; urgency=medium
 
   * [DHCPv4] Split client and server plugin

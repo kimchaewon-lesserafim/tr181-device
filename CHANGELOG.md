@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.8.1 - 2023-03-15(11:07:28 +0000)
+
+### Other
+
+- TR-069 Management server is wrongly mapped
+
 ## Release v0.8.0 - 2023-03-13(16:12:39 +0000)
 
 ### Fixes

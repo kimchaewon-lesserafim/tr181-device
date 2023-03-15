@@ -84,7 +84,7 @@
         "'Device.LocalAgent.'" = "LocalAgent.",
         "'Device.Logical.'" = "Logical.",
         "'Device.MQTT.'" = "MQTT.",
-        "'Device.ManagementServer.'" = "ManagementServer.",
+        "'Device.CWMPManagementServer.'" = "ManagementServer.",
         "'Device.MoCA.'" = "MoCA.",
         "'Device.NAT.'" = "NAT.",
         "'Device.NeighborDiscovery.'" = "NeighborDiscovery.",

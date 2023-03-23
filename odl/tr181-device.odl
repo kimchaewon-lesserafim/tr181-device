@@ -99,6 +99,8 @@
         "'Device.Time.'" = "Time.",
         "'Device.Users.'" = "Users.",
         "'Device.UPnP.'" = "UPnP.",
+        "'Device.UPnP.Discovery.'" = "UPnPDiscovery.",
+        "'Device.UPnP.Description.'" = "UPnPDescription.",
         "'Device.UserInterface.'" = "UserInterface.",
         "'Device.X_PRPL-COM_MultiSettings.'" = "X_PRPL-COM_MultiSettings.",
         "'Device.X_PRPL-COM_PersistentConfiguration.'" = "X_PRPL-COM_PersistentConfiguration.",

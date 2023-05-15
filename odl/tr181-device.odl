@@ -81,6 +81,7 @@
         "'Device.Hosts.'" = "Hosts.",
         "'Device.IP.'" = "IP.",
         "'Device.IP.Diagnostics.'" = "IPDiagnostics.",
+        "'Device.LANConfigSecurity.'" = "LANConfigSecurity.",
         "'Device.LocalAgent.'" = "LocalAgent.",
         "'Device.Logical.'" = "Logical.",
         "'Device.MQTT.'" = "MQTT.",

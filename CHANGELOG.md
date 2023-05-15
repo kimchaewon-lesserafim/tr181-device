@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.9.0 - 2023-05-15(14:07:41 +0000)
+
+### New
+
+- [amx][prpl]Implementation of the LANConfigSecurity module
+
 ## Release v0.8.2 - 2023-03-23(08:28:42 +0000)
 
 ### Other

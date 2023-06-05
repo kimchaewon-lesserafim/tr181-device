@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.11.0 - 2023-06-05(11:34:43 +0000)
+
+### Other
+
+- [Button Manager][prpl][amx] The different buttons and the button State should be exposed in the DM (HL API)
+
 ## Release v0.10.0 - 2023-05-15(14:26:50 +0000)
 
 ### New

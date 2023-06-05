@@ -65,6 +65,7 @@
 %config {
     proxy-object = {
         "'Device.'" = "",
+        "'Device.Buttons.'" = "Buttons.",
         "'Device.Bridging.'" = "Bridging.",
         "'Device.BulkData.'" = "BulkData.",
         "'Device.DHCPv4.Client.'" = "DHCPv4Client.Client.",

@@ -1,0 +1,33 @@
+{
+    "Device.": {
+        "Order": 1,
+        "Param": "rw-n",
+        "Obj": "rw-n",
+        "InstantiatedObj": "rw-n",
+        "CommandEvent": "----"
+    },
+    "Device.RootDataModelVersion": {
+        "Order": 2,
+        "Param": "r--n"
+    },
+    "Device.InterfaceStackNumberOfEntries": {
+        "Order": 2,
+        "Param": "r--n"
+    },
+    "Device.ProxiedDeviceNumberOfEntries": {
+        "Order": 2,
+        "Param": "r--n"
+    },
+    "Device.Reboot": {
+        "Order": 2,
+        "CommandEvent": "rwxn"
+    },
+    "Device.Boot": {
+        "Order": 2,
+        "CommandEvent": "rwxn"
+    },
+    "Device.FactoryReset": {
+        "Order": 2,
+        "CommandEvent": "rwxn"
+    }
+}

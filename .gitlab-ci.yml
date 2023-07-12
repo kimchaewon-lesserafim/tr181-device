@@ -1,5 +1,5 @@
 variables:
-  BUILD_DEPS: libamxc libamxd libamxp libamxb libamxo libmnl-dev sah-lib-sahtrace-dev mod-dmext
+  BUILD_DEPS: libamxc libamxd libamxp libamxb libamxo libamxm libmnl-dev sah-lib-sahtrace-dev mod-dmext
   TEST_DEPS: libamxj libyajl-dev
   BUILD_TARGET: tr181-device
 

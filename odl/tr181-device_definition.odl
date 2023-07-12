@@ -1,5 +1,13 @@
 %define {
     object Device {
+        /**
+         * Only modules that are added to this comma separated list can be configured
+         * in the Controller parameters.
+         * The name used should be the name of the so file without the extension.
+         *
+         * @version 1.0
+         */
+        %protected %read-only csv_string SupportedControllers = "mod-debug-info";
 
         /**
         * Root data model version, e.g. 2.4. For a vendor-defined root data model, this is the standard Broadband Forum model on which the vendor-defined model is based. Possible patterns:
@@ -35,7 +43,7 @@
         * [ASYNC] This diagnostics test is vendor-specific and MAY include testing hardware, software, and/or firmware.
         * @version V1.0
         */
-        htable SelfTestDiagnostics();
+        %async void SelfTestDiagnostics(%out string Status, %out string Results);
 
         /**
         * [ASYNC] This diagnostic command is used to record packet capture data on a valid (layer 2 or above) interface in libpcap or pcapng format.

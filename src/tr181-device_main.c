@@ -69,6 +69,7 @@
 #include "device.h"
 #include "device_proxy_methods.h"
 #include "device_interface_stack.h"
+#include <amxm/amxm.h>
 
 #include <debug/sahtrace.h>
 
@@ -95,6 +96,37 @@ static int device_init(amxd_dm_t* dm, amxo_parser_t* parser);
 /**********************************************************
 * Functions
 **********************************************************/
+
+static int device_load_controllers(void) {
+    int rv = -1;
+    amxc_var_t lcontrollers;
+    amxc_string_t mod_path;
+    amxm_shared_object_t* so = NULL;
+    amxd_object_t* device_obj = amxd_dm_findf(device_get_dm(), "Device");
+    amxo_parser_t* parser = device_get_parser();
+    const amxc_var_t* controllers = amxd_object_get_param_value(device_obj, "SupportedControllers");
+    const char* const mod_dir = GETP_CHAR(&parser->config, "mod-dir");
+
+    amxc_var_init(&lcontrollers);
+    amxc_string_init(&mod_path, 0);
+
+    amxc_var_convert(&lcontrollers, controllers, AMXC_VAR_ID_LIST);
+    amxc_var_for_each(controller, &lcontrollers) {
+        const char* name = GET_CHAR(controller, NULL);
+        amxc_string_setf(&mod_path, "%s/%s.so", mod_dir, name);
+        rv = amxm_so_open(&so, name, amxc_string_get(&mod_path, 0));
+        SAH_TRACEZ_INFO(ME, "Loading controller '%s' %s at %s with %d", name, rv ? "failed" : "successful", amxc_string_get(&mod_path, 0), rv);
+        when_failed(rv, exit);
+    }
+
+    rv = 0;
+
+exit:
+    amxc_string_clean(&mod_path);
+    amxc_var_clean(&lcontrollers);
+    SAH_TRACEZ_OUT(ME);
+    return rv;
+}
 
 static int device_init(amxd_dm_t* dm, amxo_parser_t* parser) {
     app.dm = dm;
@@ -133,6 +165,7 @@ int _device_main(int reason,
         SAH_TRACEZ_INFO(ME, "**************************************");
         retval = device_init(dm, parser);
         device_subscribe_interface_stack();
+        device_load_controllers();
         break;
     case 1:     // STOP
         app.dm = NULL;

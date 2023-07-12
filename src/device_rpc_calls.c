@@ -74,9 +74,11 @@
 
 #include "device.h"
 #include "device_rpc_calls.h"
+#include "device_diagnostics.h"
 
 #include <amxd/amxd_object_event.h>
 #include <debug/sahtrace.h>
+#include <debug/sahtrace_macros.h>
 
 /**********************************************************
 * Macro definitions
@@ -95,6 +97,10 @@
 * Variable declarations
 **********************************************************/
 amxp_timer_t* reboot_timer = NULL;
+
+static debug_info_scheduler_t scheduler = {.fd_stdout = 0,
+    .pid = 0,
+    .call_id = 0};
 
 /**********************************************************
 * Function Prototypes
@@ -173,9 +179,20 @@ amxd_status_t _FactoryReset(UNUSED amxd_object_t* object, UNUSED amxd_function_t
     return ret_status;
 }
 
-amxd_status_t _SelfTestDiagnostics(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret) {
+void debug_info_check(UNUSED int call_id, UNUSED void* priv) {
 
-    return amxd_status_ok;
+    debug_info_sched_check(&scheduler);
+}
+
+amxd_status_t _SelfTestDiagnostics(UNUSED amxd_object_t* object, amxd_function_t* func, amxc_var_t* args, amxc_var_t* ret) {
+    amxd_status_t status = amxd_status_unknown_error;
+
+    status = debug_info_start(debug_info_check, &scheduler, args);
+    when_true_trace(status != amxd_status_deferred, exit, ERROR, "Failed to call the getdDebugInformation tool");
+
+    amxd_function_defer(func, &(scheduler.call_id), ret, NULL, NULL);
+exit:
+    return status;
 }
 
 amxd_status_t _PacketCaptureDiagnostics(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func, UNUSED amxc_var_t* args, UNUSED amxc_var_t* ret) {

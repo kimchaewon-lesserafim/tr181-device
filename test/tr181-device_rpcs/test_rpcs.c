@@ -71,6 +71,7 @@
 #include <amxc/amxc.h>
 #include <amxp/amxp.h>
 
+#include <amxd/amxd_types.h>
 #include <amxd/amxd_dm.h>
 #include <amxd/amxd_object.h>
 #include <amxd/amxd_transaction.h>
@@ -81,12 +82,37 @@
 #include "test_rpcs.h"
 #include "device.h"
 #include "device_rpc_calls.h"
+#include "device_diagnostics.h"
 
 static const char* odl_import = "mod_dmproxy.odl";
 
 static amxd_dm_t dm;
 static amxo_parser_t parser;
 static amxb_bus_ctx_t* bus_ctx = NULL;
+static debug_info_status check_debug_ret_status;
+static amxd_status_t start_debug_ret_status;
+
+int __wrap_amxm_execute_function(const char* const shared_object_name,
+                                 const char* const module_name,
+                                 const char* const func_name,
+                                 amxc_var_t* args,
+                                 amxc_var_t* ret);
+
+int __wrap_amxm_execute_function(UNUSED const char* const shared_object_name,
+                                 UNUSED const char* const module_name,
+                                 const char* const func_name,
+                                 UNUSED amxc_var_t* args,
+                                 amxc_var_t* ret) {
+
+    if((NULL != func_name) && (0 == strcmp(func_name, "start-debug"))) {
+        amxc_var_add_key(int32_t, ret, DEBUG_RET_KEY_PROC_FD_STDOUT, 0);
+        amxc_var_add_key(int32_t, ret, DEBUG_RET_KEY_PROC_PID, 0);
+        return start_debug_ret_status;
+    } else if((NULL != func_name) && (0 == strcmp(func_name, "check-debug"))) {
+        return check_debug_ret_status;
+    }
+    return 0;
+}
 
 static void handle_events(void) {
     while(amxp_signal_read() == 0) {
@@ -167,6 +193,7 @@ int test_setup(UNUSED void** state) {
     amxo_connection_add(&parser, 101, connection_read, "dummy:/tmp/dummy.sock", AMXO_BUS, bus_ctx);
     amxb_register(bus_ctx, &dm);
     amxo_resolver_ftab_add(&parser, "SendBootEvent", AMXO_FUNC(_SendBootEvent));
+    amxo_resolver_ftab_add(&parser, "SelfTestDiagnostics", AMXO_FUNC(_SelfTestDiagnostics));
 
     assert_int_equal(amxo_parser_parse_file(&parser, odl_import, root_obj), 0);
     assert_int_equal(_device_main(0, &dm, &parser), 0);
@@ -242,4 +269,63 @@ void test_factory_reset_reboot_via_callback(UNUSED void** state) {
     amxp_timers_enable(true);
     expect_function_call(reboot);
     read_sig_alarm();
+}
+
+void test_get_debug_info(UNUSED void** state) {
+    amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
+    amxd_status_t ret_status = amxd_status_unknown_error;
+    amxd_function_t* func = NULL;
+    amxc_var_t* ret = NULL;
+    amxc_var_t* args = NULL;
+
+    amxc_var_new(&ret);
+    amxc_var_new(&args);
+
+    assert_non_null(object);
+    func = amxd_object_get_function(object, "SelfTestDiagnostics");
+
+    //start getdebuginformation tool succesfully
+    start_debug_ret_status = amxd_status_ok;
+    ret_status = _SelfTestDiagnostics(object, func, args, ret);
+    assert_int_equal(ret_status, amxd_status_deferred);
+
+    //cannot start the getdebuginformation tool
+    start_debug_ret_status = amxd_status_unknown_error;
+    ret_status = _SelfTestDiagnostics(object, func, args, ret);
+    assert_int_equal(ret_status, amxd_status_unknown_error);
+
+    //getdebuginformation tool finish successfully
+    check_debug_ret_status = complete;
+    debug_info_check(0, NULL);
+
+    //getdebugInformation tool return internal error
+    check_debug_ret_status = error_internal;
+    debug_info_check(0, NULL);
+
+    //getdebugInformation tool return other error
+    check_debug_ret_status = error_other;
+    debug_info_check(0, NULL);
+
+    amxc_var_delete(&ret);
+    amxc_var_delete(&args);
+}
+
+void test_get_debug_info_multiple(UNUSED void** state) {
+    amxd_status_t status = amxd_status_unknown_error;
+    amxc_var_t* args = NULL;
+    debug_info_scheduler_t scheduler = {.fd_stdout = 99,
+        .pid = 99,
+        .call_id = 0};
+
+    amxc_var_new(&args);
+    amxc_var_set_type(args, AMXC_VAR_ID_HTABLE);
+
+    start_debug_ret_status = amxd_status_ok;
+    status = debug_info_start(debug_info_check, &scheduler, args);
+    assert_int_equal(status, amxd_status_deferred);
+
+    assert_int_equal(scheduler.fd_stdout, 0);
+    assert_int_equal(scheduler.pid, 0);
+
+    amxc_var_delete(&args);
 }

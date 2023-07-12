@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.13.0 - 2023-07-12(09:54:26 +0000)
+
+### New
+
+- [amx][Device] implementation of the SelfTest function
+
 ## Release v0.12.0 - 2023-06-22(07:00:39 +0000)
 
 ### New

@@ -16,6 +16,7 @@
         "'Device.DynamicDNS.'" = "DynamicDNS.",
         "'Device.Ethernet.'" = "Ethernet.",
         "'Device.Firewall.'" = "Firewall.",
+        "'Device.HomePlug.'" = "HomePlug.",
         "'Device.Hosts.'" = "Hosts.",
         "'Device.IP.'" = "IP.",
         "'Device.IP.Diagnostics.'" = "IPDiagnostics.",

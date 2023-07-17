@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.13.1 - 2023-07-17(07:25:06 +0000)
+
+### Other
+
+- [TR181-Homeplug] Implementation of a TR181 compliant Homeplug plugin
+
 ## Release v0.13.0 - 2023-07-12(09:54:26 +0000)
 
 ### New

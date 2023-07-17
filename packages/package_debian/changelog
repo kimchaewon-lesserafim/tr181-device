@@ -1,3 +1,9 @@
+tr181-device (0.13.1) unstable; urgency=medium
+
+  * [TR181-Homeplug] Implementation of a TR181 compliant Homeplug plugin
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 17 Jul 2023 07:25:06 +0000
+
 tr181-device (0.13.0) unstable; urgency=medium
 
   * [amx][Device] implementation of the SelfTest function

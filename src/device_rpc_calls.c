@@ -98,9 +98,10 @@
 **********************************************************/
 amxp_timer_t* reboot_timer = NULL;
 
-static debug_info_scheduler_t scheduler = {.fd_stdout = 0,
+static debug_info_scheduler_t scheduler = {
     .pid = 0,
-    .call_id = 0};
+    .call_id = 0
+};
 
 /**********************************************************
 * Function Prototypes
@@ -179,15 +180,9 @@ amxd_status_t _FactoryReset(UNUSED amxd_object_t* object, UNUSED amxd_function_t
     return ret_status;
 }
 
-void debug_info_check(UNUSED int call_id, UNUSED void* priv) {
-
-    debug_info_sched_check(&scheduler);
-}
-
 amxd_status_t _SelfTestDiagnostics(UNUSED amxd_object_t* object, amxd_function_t* func, amxc_var_t* args, amxc_var_t* ret) {
     amxd_status_t status = amxd_status_unknown_error;
-
-    status = debug_info_start(debug_info_check, &scheduler, args);
+    status = debug_info_start(debug_info_sched_check, &scheduler, args);
     when_true_trace(status != amxd_status_deferred, exit, ERROR, "Failed to call the getdDebugInformation tool");
 
     amxd_function_defer(func, &(scheduler.call_id), ret, NULL, NULL);

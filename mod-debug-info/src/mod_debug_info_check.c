@@ -86,105 +86,31 @@ exit:
 }
 
 /**
-   @brief
-   Read the information from the file descriptor and save to a string.
-
-   @param[in] fd file descriptor.
-   @param[out] string string containing the information of the fd appended.
- */
-static void read_from_fd(const int fd, amxc_string_t* string) {
-    SAH_TRACEZ_IN(ME);
-    char buffer[STDOUT_BUFFER_SIZE];
-    ssize_t bytes = 0;
-
-    when_null_trace(string, exit, ERROR, "Output string is not initialised.");
-    when_false_trace(fd > 0, exit, ERROR, "File descriptor is not bigger than 0.");
-
-    bytes = read(fd, buffer, STDOUT_BUFFER_SIZE);
-    when_true_trace(((bytes <= 0) || (bytes >= STDOUT_BUFFER_SIZE)), exit, ERROR, "Problem with the buffer size");
-
-    if(buffer[0] != '\0') {
-        buffer[bytes] = 0;
-        amxc_string_append(string, buffer, bytes);
-    }
-
-exit:
-    SAH_TRACEZ_OUT(ME);
-}
-
-void debug_delete_test_script(void) {
-    amxc_string_t script_file;
-
-    amxc_string_init(&script_file, 0);
-    amxc_string_setf(&script_file, "%s.sh", GETDEBUG_SCRIPT_FILE);
-
-    when_str_empty(amxc_string_get(&script_file, 0), exit);
-
-    if(access(amxc_string_get(&script_file, 0), F_OK) == 0) {
-        remove(amxc_string_get(&script_file, 0));
-    }
-
-exit:
-    amxc_string_clean(&script_file);
-}
-
-/**
  * @brief
- * Check the status of the getDebugInformation
+ * Check the return status of getDebugInformation
  *
  * @param function_name
- * @param params
- * @param ret
+ * @param params Exit code of getDebugInformation and debug log file path
+ * @param ret Returns the final state of getDebugInformation and the debug log file path
  * @return int
  */
 int mod_debug_info_check(UNUSED const char* function_name,
                          amxc_var_t* params,
                          amxc_var_t* ret) {
-    amxp_subproc_t* proc_getdebug = NULL;
-    amxc_string_t string_stdout;
     debug_info_status status = error_other;
-    const int32_t pid = GET_INT32(params, DEBUG_RET_KEY_PROC_PID);
-    const int32_t fd_stdout = GET_INT32(params, DEBUG_RET_KEY_PROC_FD_STDOUT);
     const char* file_path = GET_CHAR(params, DEBUG_INFO_KEY_FILEPATH);
-    const char* debug_status_str = NULL;
-    int ret_value = -1;
+    const uint32_t exit_code = GET_UINT32(params, DEBUG_RET_KEY_EXIT_CODE);
+    const char* debug_status_str = DEBUG_INFO_STATUS_ERROR_OTHER;
 
-    amxc_string_init(&string_stdout, 0);
-
-    debug_status_str = DEBUG_INFO_STATUS_ERROR_OTHER;
-    status = error_other;
-
-    when_true_trace(fd_stdout == 0, exit, ERROR, "No file descriptor found");
-    when_true_trace(pid == 0, exit, ERROR, "Process id not found");
-
-    proc_getdebug = amxp_subproc_find(pid);
-    when_null_trace(proc_getdebug, exit, ERROR, "No sub process found");
-
-    ret_value = amxp_subproc_wait(proc_getdebug, 1);
-
-    if(ret_value == 1) {
-        read_from_fd(fd_stdout, &string_stdout);
-        SAH_TRACE_INFO("%s", string_stdout.buffer);
-        status = not_complete;
-        debug_status_str = DEBUG_INFO_STATUS_NOT_COMPLETE;
-    } else if(ret_value == -1) {
+    if((exit_code == 0) && (file_path != NULL) && (file_exist(file_path))) {
+        debug_status_str = DEBUG_INFO_STATUS_COMPLETE;
+        status = complete;
+    } else {
         debug_status_str = DEBUG_INFO_STATUS_ERROR_INT;
         status = error_internal;
-        debug_delete_test_script();
-    } else if(ret_value == 0) {
-        if((file_path != NULL) && (file_exist(file_path))) {
-            debug_status_str = DEBUG_INFO_STATUS_COMPLETE;
-            status = complete;
-        } else {
-            debug_status_str = DEBUG_INFO_STATUS_ERROR_INT;
-            status = error_internal;
-        }
-        debug_delete_test_script();
     }
 
-exit:
     amxc_var_add_key(cstring_t, ret, DEBUG_INFO_RESULTS_KEY, file_path);
     amxc_var_add_key(cstring_t, ret, DEBUG_INFO_STATUS_KEY, debug_status_str);
-    amxc_string_clean(&string_stdout);
     return status;
 }

@@ -76,8 +76,6 @@ extern "C"
 #define DEBUG_INFO_TOOL_CHECK "check-debug"
 #define DEBUG_INFO_TOOL_STOP  "stop-debug"
 
-#define GETDEBUG_SCRIPT_FILE  "getdebug_tool"
-
 typedef struct {
     const char* name;
     amxm_callback_t callback;
@@ -94,8 +92,6 @@ int mod_debug_info_check(const char* function_name,
 int mod_debug_info_stop(const char* function_name,
                         amxc_var_t* params,
                         amxc_var_t* ret);
-
-void debug_delete_test_script(void);
 
 #ifdef __cplusplus
 }

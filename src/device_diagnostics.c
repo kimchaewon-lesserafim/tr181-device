@@ -74,18 +74,21 @@
  * @brief
  * start function for getDebugInformation Tool
  *
- * @param sch scheduler (Verify that the test has finished before launching
- *            another one)
+ * @param check_function Callback function to be called when getDebugInformation finishes
+ * @param sch Scheduler (Kill previous test before launching another one)
  * @param ret output arguments
  * @return amxd_status_t
  */
-amxd_status_t debug_info_start(void (* check_function)(int, void*),
+amxd_status_t debug_info_start(void (* check_function)(const char* const,
+                                                       const amxc_var_t* const,
+                                                       void* const),
                                debug_info_scheduler_t* sch,
                                amxc_var_t* ret) {
     amxd_status_t ret_status = amxd_status_unknown_error;
     int ret_val = -1;
     amxc_var_t mod_args;
     amxc_var_t mod_ret;
+    amxp_subproc_t* proc = NULL;
 
     amxc_var_init(&mod_args);
     amxc_var_init(&mod_ret);
@@ -99,7 +102,7 @@ amxd_status_t debug_info_start(void (* check_function)(int, void*),
     when_null_trace(check_function, exit, ERROR, "There is no check function");
     when_null_trace(sch, exit, ERROR, "Scheduler has not been initialized");
 
-    if(sch->fd_stdout > 0) {
+    if(sch->pid > 0) {
         debug_info_stop(sch);
     }
 
@@ -108,9 +111,13 @@ amxd_status_t debug_info_start(void (* check_function)(int, void*),
     when_failed_trace(ret_val, exit, ERROR, "Failed to execute the start-debug function.");
 
     sch->pid = GET_INT32(&mod_ret, DEBUG_RET_KEY_PROC_PID);
-    sch->fd_stdout = GET_INT32(&mod_ret, DEBUG_RET_KEY_PROC_FD_STDOUT);
-    ret_val = amxo_connection_add(device_get_parser(), sch->fd_stdout, check_function, NULL, AMXO_CUSTOM, NULL);
-    when_failed_trace(ret_val, exit, ERROR, "Failed to add the check_function as a callback");
+    when_true_trace(sch->pid <= 0, exit, ERROR, "No process id after executing the start-debug function");
+
+    proc = amxp_subproc_find(sch->pid);
+    when_null_trace(proc, exit, ERROR, "No sub process found after executing the start-debug function");
+
+    ret_val = amxp_slot_connect(proc->sigmngr, "stop", NULL, check_function, sch);
+    when_true_trace(ret_val != 0, exit, ERROR, "Failed to register slot for stop signal");
 
     ret_status = amxd_status_deferred;
 exit:
@@ -121,36 +128,44 @@ exit:
 
 /**
  * @brief
- * Function that verify if the previous launching of sub process has finished
- * successfully or not. Provides the final status of the deferred function.
+ * Function that verify if the current test has finished successfully or not (callback function).
+ * Provides the final status of the deferred function.
  *
- * @param sch scheduler (Verify that the test has finished before launching
- *              another one)
+ * @param event_name
+ * @param data Event data, contains exit code from the getDebugInformation process
+ * @param priv Private data, contains the scheduler
  */
-void debug_info_sched_check(debug_info_scheduler_t* sch) {
+void debug_info_sched_check(UNUSED const char* const event_name,
+                            const amxc_var_t* const data,
+                            void* const priv) {
     amxc_var_t* mod_ret = NULL;
     amxc_var_t* mod_args = NULL;
     debug_info_status status = not_complete;
+    debug_info_scheduler_t* sch = (debug_info_scheduler_t*) priv;
 
     amxc_var_new(&mod_ret);
     amxc_var_new(&mod_args);
     amxc_var_set_type(mod_ret, AMXC_VAR_ID_HTABLE);
     amxc_var_set_type(mod_args, AMXC_VAR_ID_HTABLE);
 
-    amxc_var_add_key(int32_t, mod_args, DEBUG_RET_KEY_PROC_PID, sch->pid);
-    amxc_var_add_key(int32_t, mod_args, DEBUG_RET_KEY_PROC_FD_STDOUT, sch->fd_stdout);
+    when_null(data, exit);
+    when_null(GET_ARG(data, DEBUG_RET_KEY_EXIT_CODE), exit);
+    when_null(sch, exit);
+    amxc_var_add_key(uint32_t, mod_args, DEBUG_RET_KEY_EXIT_CODE, GET_UINT32(data, DEBUG_RET_KEY_EXIT_CODE));
     amxc_var_add_key(cstring_t, mod_args, DEBUG_INFO_KEY_FILEPATH, DEBUG_FILEPATH);
 
     status = amxm_execute_function(MOD_DEBUG_INFO_NAME, MOD_DEBUG_INFO_CTRL, "check-debug", mod_args, mod_ret);
 
     if(status == complete) {
-        amxo_connection_remove(device_get_parser(), sch->fd_stdout);
         amxd_function_deferred_done(sch->call_id, amxd_status_ok, mod_ret, NULL);
     } else if((status == error_other) || (status == error_internal)) {
-        amxo_connection_remove(device_get_parser(), sch->fd_stdout);
         amxd_function_deferred_done(sch->call_id, amxd_status_unknown_error, mod_ret, NULL);
     }
 
+    // Subprocess terminated with child
+    sch->pid = 0;
+
+exit:
     amxc_var_delete(&mod_args);
     amxc_var_delete(&mod_ret);
 }
@@ -159,8 +174,7 @@ void debug_info_sched_check(debug_info_scheduler_t* sch) {
  * @brief
  * Stop function for getDebugInformation tool
  *
- * @param sched scheduler (Verify that the test has finished before launching
- *              another one)
+ * @param sched Scheduler (Kill previous test before launching another one)
  * @return amxd_status_t
  */
 amxd_status_t debug_info_stop(debug_info_scheduler_t* sch) {
@@ -175,16 +189,10 @@ amxd_status_t debug_info_stop(debug_info_scheduler_t* sch) {
 
     when_null_trace(sch, exit, ERROR, "Invalid argument");
 
-    when_true_trace(sch->fd_stdout == 0, exit, ERROR, "Test not running");
-    when_true_trace(sch->pid == 0, exit, ERROR, "Test not running");
-
-    amxo_connection_remove(device_get_parser(), sch->fd_stdout);
     amxc_var_add_key(int32_t, mod_args, DEBUG_RET_KEY_PROC_PID, sch->pid);
-    amxc_var_add_key(int32_t, mod_args, DEBUG_RET_KEY_PROC_FD_STDOUT, sch->fd_stdout);
 
     rv = amxm_execute_function(MOD_DEBUG_INFO_NAME, MOD_DEBUG_INFO_CTRL, "stop-debug", mod_args, mod_ret);
 
-    sch->fd_stdout = 0;
     sch->pid = 0;
 
 exit:

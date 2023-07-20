@@ -77,7 +77,7 @@ extern "C" {
 #include <amxo/amxo.h>
 #include <amxm/amxm.h>
 
-#define DEBUG_INFO_CMD             "/bin/getDebugInformation "
+#define DEBUG_INFO_CMD             "/bin/getDebugInformation"
 #define DEBUG_FILEPATH             "/tmp/debug_all.tar.gz"
 
 //getDeubugInformation Options
@@ -94,7 +94,7 @@ extern "C" {
 
 //Sub Process Info
 #define DEBUG_RET_KEY_PROC_PID            "ID"
-#define DEBUG_RET_KEY_PROC_FD_STDOUT      "FDStdOut"
+#define DEBUG_RET_KEY_EXIT_CODE             "ExitCode"
 
 #define STDOUT_BUFFER_SIZE   128
 
@@ -110,7 +110,6 @@ extern "C" {
 #define DEBUG_INFO_STATUS_NOT_COMPLETE      "Not_Complete"
 
 typedef struct _debug_info_scheduler {
-    int32_t fd_stdout;
     uint64_t call_id;
     int32_t pid;
 } debug_info_scheduler_t;
@@ -123,12 +122,15 @@ typedef enum _debug_info_status_ {
     debug_info_num_of_status
 } debug_info_status;
 
-amxd_status_t debug_info_start(void (* check_function)(int, void*),
+amxd_status_t debug_info_start(void (* check_function)(const char* const,
+                                                       const amxc_var_t* const,
+                                                       void* const),
                                debug_info_scheduler_t* sch,
                                amxc_var_t* ret);
 amxd_status_t debug_info_stop(debug_info_scheduler_t* sch);
-void debug_info_check(int call_id, void* priv);
-void debug_info_sched_check(debug_info_scheduler_t* sch);
+void debug_info_sched_check(UNUSED const char* const event_name,
+                            const amxc_var_t* const data,
+                            UNUSED void* const priv);
 
 #ifdef __cplusplus
 }

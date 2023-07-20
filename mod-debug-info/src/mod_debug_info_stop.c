@@ -101,20 +101,17 @@ int mod_debug_info_stop(UNUSED const char* function_name,
 
     amxp_subproc_t* proc_getdebug = NULL;
     const int32_t pid = GET_INT32(params, DEBUG_RET_KEY_PROC_PID);
-    const int32_t fd_stdout = GET_INT32(params, DEBUG_RET_KEY_PROC_FD_STDOUT);
     int status = -1;
 
-    when_true_trace(fd_stdout == 0, exit, ERROR, "No file descriptor found");
     when_true_trace(pid == 0, exit, ERROR, "Process id not found");
 
     proc_getdebug = amxp_subproc_find(pid);
 
     //Kill the process
-    amxp_subproc_kill(proc_getdebug, SIGTERM);
+    amxp_subproc_kill(proc_getdebug, SIGKILL);
     amxp_subproc_wait(proc_getdebug, 5);
 
     kill_debug_proccess();
-    debug_delete_test_script();
     amxp_subproc_delete(&proc_getdebug);
 
     amxc_var_add_key(cstring_t, ret, DEBUG_INFO_RESULTS_KEY, "-");

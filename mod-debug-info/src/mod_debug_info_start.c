@@ -79,17 +79,7 @@
 // module trace zone
 #define ME "mod-debug"
 
-static void delete_debug_file(const char* file_path) {
-    when_str_empty(file_path, exit);
-
-    if(access(file_path, F_OK) == 0) {
-        remove(file_path);
-    }
-exit:
-    return;
-}
-
-static void getdebug_script_array_it_free(amxc_array_it_t* it) {
+static void proc_cmd_array_it_free(amxc_array_it_t* it) {
     free(it->data);
 }
 
@@ -98,73 +88,69 @@ static void getdebug_script_array_it_free(amxc_array_it_t* it) {
  * Builds the command for launching the getDebugInformation tool
  *
  * @param params Input parameters
- * @param cmd Output command of the ping test
+ * @param cmd Output command of the debug information generation
  */
-static int create_get_debug_command(amxc_var_t* params, amxc_string_t* cmd) {
+static int create_get_debug_command(amxc_var_t* params, amxc_array_t* cmd) {
     int rv = -1;
     const char* param_string = NULL;
     bool param_bool = false;
 
     when_null_trace(params, exit, ERROR, "Input parameter is NULL.");
-    when_null_trace(cmd, exit, ERROR, "Command string is not initialised.");
 
-    amxc_string_clean(cmd);
-    amxc_string_init(cmd, 0);
+    amxc_array_init(cmd, 3);
 
     //getDebugInformation tool
-    amxc_string_appendf(cmd, DEBUG_INFO_CMD);
+    amxc_array_append_data(cmd, strdup(DEBUG_INFO_CMD));
 
     //option --all
     param_string = GET_CHAR(params, DEBUG_INFO_KEY_ALL);
     if(param_string != NULL) {
-        amxc_string_appendf(cmd, "-a %s ", param_string);
-        delete_debug_file(param_string);
+        amxc_array_append_data(cmd, strdup("-a"));
+        amxc_array_append_data(cmd, strdup(param_string));
         param_string = NULL;
     }
     //option --network
     param_bool = GET_BOOL(params, DEBUG_INFO_KEY_NETWORK);
     if(param_bool == true) {
-        amxc_string_appendf(cmd, "-n ");
+        amxc_array_append_data(cmd, strdup("-n"));
     }
     //option --wifi
     param_bool = GET_BOOL(params, DEBUG_INFO_KEY_WIFI);
     if(param_bool == true) {
-        amxc_string_appendf(cmd, "-w ");
+        amxc_array_append_data(cmd, strdup("-w"));
     }
     //option --process
     param_bool = GET_BOOL(params, DEBUG_INFO_KEY_PROCESS);
     if(param_bool == true) {
-        amxc_string_appendf(cmd, "-p ");
+        amxc_array_append_data(cmd, strdup("-p"));
     }
     //option --memory
     param_bool = GET_BOOL(params, DEBUG_INFO_KEY_MEMORY);
     if(param_bool == true) {
-        amxc_string_appendf(cmd, "-m ");
+        amxc_array_append_data(cmd, strdup("-m"));
     }
     //option --log
     param_bool = GET_BOOL(params, DEBUG_INFO_KEY_LOG);
     if(param_bool == true) {
-        amxc_string_appendf(cmd, "-l ");
+        amxc_array_append_data(cmd, strdup("-l"));
     }
     //option --service
     param_bool = GET_BOOL(params, DEBUG_INFO_KEY_SERVICE);
     if(param_bool == true) {
-        amxc_string_appendf(cmd, "-s ");
+        amxc_array_append_data(cmd, strdup("-s"));
     }
     //option --core
     param_string = GET_CHAR(params, DEBUG_INFO_KEY_CORE);
     if(param_string != NULL) {
-        amxc_string_appendf(cmd, "-c %s ", param_string);
-        delete_debug_file(param_string);
+        amxc_array_append_data(cmd, strdup("-c"));
+        amxc_array_append_data(cmd, strdup(param_string));
         param_string = NULL;
     }
     //option --output
     param_string = GET_CHAR(params, DEBUG_INFO_KEY_OUTPUT);
     if(param_string != NULL) {
-        amxc_string_appendf(cmd, "-o %s ", param_string);
-        if(strcmp(param_string, "-") != 0) {
-            delete_debug_file(param_string);
-        }
+        amxc_array_append_data(cmd, strdup("-o"));
+        amxc_array_append_data(cmd, strdup(param_string));
         param_string = NULL;
     }
     rv = 0;
@@ -172,54 +158,6 @@ static int create_get_debug_command(amxc_var_t* params, amxc_string_t* cmd) {
 exit:
     return rv;
 }
-
-/**
- * @brief
- * Creates the bash script that contains the getDebugInformation
- * command. When it finished, it prints the message "tool DONE" at the stdout.
- *
- * @param cmd String with the command
- * @param sh_script Script file name in an array
- * @return int
- */
-static int create_get_debug_script(amxc_string_t* cmd,
-                                   amxc_array_t* sh_script) {
-    SAH_TRACEZ_IN(ME);
-    int rv = -1;
-    FILE* p_sh_file = NULL;
-    amxc_string_t aux_string;
-    cstring_t script_file = NULL;
-
-    amxc_string_init(&aux_string, 1);
-
-    when_null_trace(cmd, exit, ERROR, "Command is NULL.");
-    when_null_trace(sh_script, exit, ERROR, "Array is not initialised.");
-
-    amxc_string_setf(&aux_string, "%s.sh", GETDEBUG_SCRIPT_FILE);
-    script_file = amxc_string_take_buffer(&aux_string);
-    amxc_array_append_data(sh_script, strdup("sh"));
-    amxc_array_append_data(sh_script, script_file);
-
-    p_sh_file = fopen(script_file, "w");
-    when_null_trace(p_sh_file, exit, ERROR, "Unable to create the shell script.");
-
-    fprintf(p_sh_file, "#!/bin/bash\n\n");
-    fprintf(p_sh_file, "set +x\n");
-    fprintf(p_sh_file, "%s\n", amxc_string_get(cmd, 0));
-    fprintf(p_sh_file, "sleep 2\n");
-    fprintf(p_sh_file, "echo \"tool DONE\"\n");
-
-    fclose(p_sh_file);
-    chmod(script_file, 0744);
-
-    rv = 0;
-
-exit:
-    amxc_string_clean(&aux_string);
-    SAH_TRACEZ_OUT(ME);
-    return rv;
-}
-
 
 /**
  * @brief
@@ -227,7 +165,7 @@ exit:
  *
  * @param function_name
  * @param params Parameters passed to the getDebugInformation tool
- * @param ret Results of the tool if immediately finished
+ * @param ret PID of getDebugInformation tool process
  * @return int
  */
 int mod_debug_info_start(UNUSED const char* function_name,
@@ -236,26 +174,15 @@ int mod_debug_info_start(UNUSED const char* function_name,
     int rv = -1;
     amxp_subproc_t* proc_getdebug = NULL;
     int32_t pid = -1;
-    int32_t fd_stdout = -1;
-    amxc_array_t sh_script;
-    amxc_string_t cmd;
+    amxc_array_t proc_cmd;
 
-    amxc_string_init(&cmd, 0);
-    amxc_array_init(&sh_script, 1);
-
-    rv = create_get_debug_command(params, &cmd);
+    rv = create_get_debug_command(params, &proc_cmd);
     when_failed_trace(rv, exit, ERROR, "Could not create the getDebugInformation command");
-
-    rv = create_get_debug_script(&cmd, &sh_script);
-    when_failed_trace(rv, exit, ERROR, "Failed to create the shell script.");
 
     rv = amxp_subproc_new(&proc_getdebug);
     when_failed_trace(rv, exit, ERROR, "Failed to initialize the subprocess.");
 
-    fd_stdout = amxp_subproc_open_fd(proc_getdebug, STDOUT_FILENO);
-    when_true_trace(fd_stdout == -1, exit, ERROR, "Failed to open file descriptor.");
-
-    rv = amxp_subproc_astart(proc_getdebug, &sh_script);
+    rv = amxp_subproc_astart(proc_getdebug, &proc_cmd);
     if(rv != 0) {
         SAH_TRACEZ_ERROR(ME, "Failed to start getDebugInfo process.");
         amxp_subproc_delete(&proc_getdebug);
@@ -263,12 +190,10 @@ int mod_debug_info_start(UNUSED const char* function_name,
     }
 
     pid = amxp_subproc_get_pid(proc_getdebug);
-    amxc_var_add_key(int32_t, ret, DEBUG_RET_KEY_PROC_FD_STDOUT, fd_stdout);
     amxc_var_add_key(int32_t, ret, DEBUG_RET_KEY_PROC_PID, pid);
 
 
 exit:
-    amxc_array_clean(&sh_script, getdebug_script_array_it_free);
-    amxc_string_clean(&cmd);
+    amxc_array_clean(&proc_cmd, proc_cmd_array_it_free);
     return rv;
 }

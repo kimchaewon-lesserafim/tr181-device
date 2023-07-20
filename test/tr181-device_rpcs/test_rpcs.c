@@ -105,12 +105,34 @@ int __wrap_amxm_execute_function(UNUSED const char* const shared_object_name,
                                  amxc_var_t* ret) {
 
     if((NULL != func_name) && (0 == strcmp(func_name, "start-debug"))) {
-        amxc_var_add_key(int32_t, ret, DEBUG_RET_KEY_PROC_FD_STDOUT, 0);
-        amxc_var_add_key(int32_t, ret, DEBUG_RET_KEY_PROC_PID, 0);
+        amxc_var_add_key(int32_t, ret, DEBUG_RET_KEY_PROC_PID, 99);
         return start_debug_ret_status;
     } else if((NULL != func_name) && (0 == strcmp(func_name, "check-debug"))) {
         return check_debug_ret_status;
     }
+    return 0;
+}
+
+amxp_subproc_t* __wrap_amxp_subproc_find(UNUSED const int pid);
+
+amxp_subproc_t* __wrap_amxp_subproc_find(UNUSED const int pid) {
+    amxp_subproc_t* test = NULL;
+    amxp_subproc_new(&test);
+    return test;
+}
+
+int __wrap_amxp_slot_connect(amxp_signal_mngr_t* const sig_mngr,
+                             const char* const sig_name,
+                             const char* const expression,
+                             amxp_slot_fn_t fn,
+                             void* const priv);
+
+int __wrap_amxp_slot_connect(UNUSED amxp_signal_mngr_t* const sig_mngr,
+                             UNUSED const char* const sig_name,
+                             UNUSED const char* const expression,
+                             UNUSED amxp_slot_fn_t fn,
+                             UNUSED void* const priv) {
+
     return 0;
 }
 
@@ -296,15 +318,15 @@ void test_get_debug_info(UNUSED void** state) {
 
     //getdebuginformation tool finish successfully
     check_debug_ret_status = complete;
-    debug_info_check(0, NULL);
+    debug_info_sched_check(NULL, NULL, NULL);
 
     //getdebugInformation tool return internal error
     check_debug_ret_status = error_internal;
-    debug_info_check(0, NULL);
+    debug_info_sched_check(NULL, NULL, NULL);
 
     //getdebugInformation tool return other error
     check_debug_ret_status = error_other;
-    debug_info_check(0, NULL);
+    debug_info_sched_check(NULL, NULL, NULL);
 
     amxc_var_delete(&ret);
     amxc_var_delete(&args);
@@ -313,19 +335,18 @@ void test_get_debug_info(UNUSED void** state) {
 void test_get_debug_info_multiple(UNUSED void** state) {
     amxd_status_t status = amxd_status_unknown_error;
     amxc_var_t* args = NULL;
-    debug_info_scheduler_t scheduler = {.fd_stdout = 99,
-        .pid = 99,
+    debug_info_scheduler_t scheduler = {.pid = 99,
         .call_id = 0};
 
     amxc_var_new(&args);
     amxc_var_set_type(args, AMXC_VAR_ID_HTABLE);
 
     start_debug_ret_status = amxd_status_ok;
-    status = debug_info_start(debug_info_check, &scheduler, args);
+    status = debug_info_start(debug_info_sched_check, &scheduler, args);
     assert_int_equal(status, amxd_status_deferred);
 
-    assert_int_equal(scheduler.fd_stdout, 0);
-    assert_int_equal(scheduler.pid, 0);
+    // Restarted with same mock PID
+    assert_int_equal(scheduler.pid, 99);
 
     amxc_var_delete(&args);
 }

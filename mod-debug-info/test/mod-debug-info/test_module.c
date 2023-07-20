@@ -160,16 +160,11 @@ void test_can_check_tool(UNUSED void** state) {
 
     amxc_var_set_type(&param, AMXC_VAR_ID_HTABLE);
 
-    amxc_var_add_key(int32_t, &param, DEBUG_RET_KEY_PROC_FD_STDOUT, 10);
     amxc_var_add_key(int32_t, &param, DEBUG_RET_KEY_PROC_PID, 10);
     amxc_var_add_key(cstring_t, &param, DEBUG_INFO_KEY_FILEPATH, TEST_DEBUG_FILE);
 
-    //subproc keep running
-    set_subproc_find_status(success);
-    set_subproc_wait_status(running);
-    assert_int_equal(mod_debug_info_check(NULL, &param, &ret), not_complete);
-
     //subproc return error
+    set_subproc_find_status(success);
     set_subproc_wait_status(int_error);
     assert_int_equal(mod_debug_info_check(NULL, &param, &ret), error_internal);
 
@@ -201,7 +196,6 @@ void test_can_stop_tool(UNUSED void** state) {
     amxc_var_clean(&ret);
     amxc_var_set_type(&param, AMXC_VAR_ID_HTABLE);
 
-    amxc_var_add_key(int32_t, &param, DEBUG_RET_KEY_PROC_FD_STDOUT, 99);
     amxc_var_add_key(int32_t, &param, DEBUG_RET_KEY_PROC_PID, 99);
 
     set_subproc_find_status(success);

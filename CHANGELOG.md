@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.14.0 - 2023-07-24(14:07:07 +0000)
+
+### New
+
+-  [amx][conmon] ConMon must be available as a prpl plugin
+
 ## Release v0.13.1 - 2023-07-17(07:25:06 +0000)
 
 ### Other

@@ -1,3 +1,9 @@
+tr181-device (0.14.0) unstable; urgency=medium
+
+  *  [amx][conmon] ConMon must be available as a prpl plugin
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 24 Jul 2023 14:07:07 +0000
+
 tr181-device (0.13.1) unstable; urgency=medium
 
   * [TR181-Homeplug] Implementation of a TR181 compliant Homeplug plugin

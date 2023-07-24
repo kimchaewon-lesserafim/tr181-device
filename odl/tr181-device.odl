@@ -5,6 +5,7 @@
         "'Device.Buttons.'" = "Buttons.",
         "'Device.Bridging.'" = "Bridging.",
         "'Device.BulkData.'" = "BulkData.",
+        "'Device.ConMon.'" = "ConMon.",
         "'Device.DHCPv4.Client.'" = "DHCPv4Client.Client.",
         "'Device.DHCPv4.Server.'" = "DHCPv4Server.",
         "'Device.DHCPv6.Client.'" = "DHCPv6Client.Client.",

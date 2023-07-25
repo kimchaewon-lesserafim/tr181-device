@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.14.1 - 2023-07-25(13:19:39 +0000)
+
+### Fixes
+
+- [tr181-device] SelfTestDiagnostic can be done with 1 less child process
+
 ## Release v0.14.0 - 2023-07-24(14:07:07 +0000)
 
 ### New

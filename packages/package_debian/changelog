@@ -1,3 +1,9 @@
+tr181-device (0.14.2) unstable; urgency=medium
+
+  * [tr181-dhcpv4relay] DHCPv4Relay not mapped in device plugin
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 31 Jul 2023 12:07:47 +0000
+
 tr181-device (0.14.1) unstable; urgency=medium
 
   * [tr181-device] SelfTestDiagnostic can be done with 1 less child process

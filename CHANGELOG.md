@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.14.2 - 2023-07-31(12:07:47 +0000)
+
+### Fixes
+
+- [tr181-dhcpv4relay] DHCPv4Relay not mapped in device plugin
+
 ## Release v0.14.1 - 2023-07-25(13:19:39 +0000)
 
 ### Fixes

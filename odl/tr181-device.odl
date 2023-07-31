@@ -8,6 +8,7 @@
         "'Device.ConMon.'" = "ConMon.",
         "'Device.DHCPv4.Client.'" = "DHCPv4Client.Client.",
         "'Device.DHCPv4.Server.'" = "DHCPv4Server.",
+        "'Device.DHCPv4.Relay.'" = "DHCPv4Relay.",
         "'Device.DHCPv6.Client.'" = "DHCPv6Client.Client.",
         "'Device.DHCPv6.Server.'" = "DHCPv6Server.",
         "'Device.DNS.'" = "DNS.",

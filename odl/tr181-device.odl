@@ -75,6 +75,10 @@
         register-on-start-event = true
     };
 
+    pcb = {
+        use-async-handlers = true
+    };
+    
     // reboot timeout in seconds: If a graceful shutdown does not finish after "reboot_timeout" seconds, a hard reboot is triggered
     reboot_timeout = 300;
 

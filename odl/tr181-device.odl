@@ -44,11 +44,11 @@
         "'Device.UPnP.Discovery.'" = "UPnPDiscovery.",
         "'Device.UPnP.Description.'" = "UPnPDescription.",
         "'Device.UserInterface.'" = "UserInterface.",
-        "'Device.X_PRPL-COM_MultiSettings.'" = "X_PRPL-COM_MultiSettings.",
-        "'Device.X_PRPL-COM_PersistentConfiguration.'" = "X_PRPL-COM_PersistentConfiguration.",
+        "'Device.X_PRPL-COM_MultiSettings.'" = "MultiSettings.",
+        "'Device.X_PRPL-COM_PersistentConfiguration.'" = "PersistentConfiguration.",
         "'Device.SSH.'" = "SSH.",
         "'Device.WiFi.'" = "WiFi.",
-        "'Device.X_PRPL-COM_WANManager.'" = "X_PRPL-COM_WANManager.",
+        "'Device.X_PRPL-COM_WANManager.'" = "WANManager.",
         "'Device.XPON.'" = "XPON."
     };
 

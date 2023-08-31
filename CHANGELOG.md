@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.15.0 - 2023-08-31(09:56:52 +0000)
+
+### New
+
+- Move datamodel prefixes to the device proxy
+
 ## Release v0.14.3 - 2023-08-29(08:55:29 +0000)
 
 ### Fixes

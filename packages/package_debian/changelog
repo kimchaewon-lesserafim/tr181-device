@@ -1,3 +1,9 @@
+tr181-device (0.15.0) unstable; urgency=medium
+
+  * Move datamodel prefixes to the device proxy
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 31 Aug 2023 09:56:53 +0000
+
 tr181-device (0.14.3) unstable; urgency=medium
 
   * [tr181-dhcpv4][tr181-device] Subscription misses events if subscribed on Device proxy

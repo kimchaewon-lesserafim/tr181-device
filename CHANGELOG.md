@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.15.1 - 2023-09-22(09:50:19 +0000)
+
+### Other
+
+- - [prpl][tr181-device] LEDs should be accessible under Device.
+
 ## Release v0.15.0 - 2023-08-31(09:56:52 +0000)
 
 ### New

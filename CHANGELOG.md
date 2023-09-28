@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.15.2 - 2023-09-28(07:56:54 +0000)
+
+### Fixes
+
+- [AP Config] List of the mapped devices must be different on AP and HGW
+
 ## Release v0.15.1 - 2023-09-22(09:50:19 +0000)
 
 ### Other

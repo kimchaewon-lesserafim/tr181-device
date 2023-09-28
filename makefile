@@ -32,6 +32,14 @@ install: all
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(DEST)/usr/lib/amx/$(COMPONENT)/$(COMPONENT).so
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/mod-debug-info.so $(DEST)/usr/lib/amx/$(COMPONENT)/modules/mod-debug-info.so
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT).odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT).odl
+ifeq ($(CONFIG_GATEWAY),y)
+	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)-map-hgw.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_device_mapping.odl
+endif
+ifeq ($(CONFIG_ACCESSPOINT),y)
+ifneq ($(CONFIG_GATEWAY),y)
+	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)-map-ap.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_device_mapping.odl
+endif
+endif
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_definition.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl
 	$(INSTALL) -D -p -m 0660 acl/admin/$(COMPONENT).json $(DEST)$(ACLDIR)/admin/$(COMPONENT).json
 	$(INSTALL) -D -p -m 0660 acl/cwmp/$(COMPONENT).json $(DEST)$(ACLDIR)/cwmp/$(COMPONENT).json
@@ -43,6 +51,14 @@ package: all
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(PKGDIR)/usr/lib/amx/$(COMPONENT)/$(COMPONENT).so
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/mod-debug-info.so $(PKGDIR)/usr/lib/amx/$(COMPONENT)/modules/mod-debug-info.so
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT).odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT).odl
+ifeq ($(CONFIG_GATEWAY),y)
+	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)-map-hgw.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_device_mapping.odl
+endif
+ifeq ($(CONFIG_ACCESSPOINT),y)
+ifneq ($(CONFIG_GATEWAY),y)
+	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)-map-ap.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_device_mapping.odl
+endif
+endif
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_definition.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl
 	$(INSTALL) -D -p -m 0660 acl/admin/$(COMPONENT).json $(PKGDIR)$(ACLDIR)/admin/$(COMPONENT).json
 	$(INSTALL) -D -p -m 0660 acl/cwmp/$(COMPONENT).json $(PKGDIR)$(ACLDIR)/cwmp/$(COMPONENT).json
@@ -58,6 +74,14 @@ changelog:
 
 doc:
 	$(eval ODLFILES += odl/$(COMPONENT).odl)
+ifeq ($(CONFIG_GATEWAY),y)
+	$(eval ODLFILES += odl/$(COMPONENT)-map-hgw.odl)
+endif
+ifeq ($(CONFIG_ACCESSPOINT),y)
+ifneq ($(CONFIG_GATEWAY),y)
+	$(eval ODLFILES += odl/$(COMPONENT)-map-ap.odl)
+endif
+endif
 	$(eval ODLFILES += odl/$(COMPONENT)_definition.odl)
 
 	mkdir -p output/xml

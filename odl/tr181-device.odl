@@ -1,4 +1,7 @@
 #!/usr/bin/amxrt
+
+#include "mod_sahtrace.odl";
+
 %config {
     // Application name
     name = "tr181-device";
@@ -13,11 +16,11 @@
     // Other options
     sahtrace = {
         type = "syslog",
-        level = 200
+        level = "${default_log_level}"
     };
     trace-zones = {
-        device = 200,
-        mod-debug = 200
+        device = "${default_trace_zone_level}",
+        mod-debug = "${default_trace_zone_level}"
     };
 
     ubus = {
@@ -40,7 +43,6 @@ import "mod-dmext.so";
 import "mod-dmproxy.so" as "proxy";
 import "${name}.so" as "tr181-device";
 
-#include "mod_sahtrace.odl";
 include "${definition_file}";
 
 %define {

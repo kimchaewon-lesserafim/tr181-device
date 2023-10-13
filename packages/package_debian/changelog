@@ -1,3 +1,9 @@
+tr181-device (0.15.3) unstable; urgency=medium
+
+  *  All applications using sahtrace logs should use default log levels
+
+ -- SAH bot <sahbot@softathome.com>  Fri, 13 Oct 2023 14:12:18 +0000
+
 tr181-device (0.15.2) unstable; urgency=medium
 
   * [AP Config] List of the mapped devices must be different on AP and HGW

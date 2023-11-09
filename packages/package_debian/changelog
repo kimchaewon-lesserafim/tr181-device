@@ -1,3 +1,9 @@
+tr181-device (0.15.4) unstable; urgency=medium
+
+  * The verify function is missing
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 09 Nov 2023 08:28:50 +0000
+
 tr181-device (0.15.3) unstable; urgency=medium
 
   *  All applications using sahtrace logs should use default log levels

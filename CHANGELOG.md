@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.15.4 - 2023-11-09(08:28:50 +0000)
+
+### Other
+
+- The verify function is missing
+
 ## Release v0.15.3 - 2023-10-13(14:12:17 +0000)
 
 ### Changes

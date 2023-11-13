@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.16.0 - 2023-11-13(09:10:47 +0000)
+
+### Other
+
+- CaptivePortal should be mapped in device plugin
+
 ## Release v0.15.4 - 2023-11-09(08:28:50 +0000)
 
 ### Other

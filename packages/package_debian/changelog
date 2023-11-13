@@ -1,3 +1,9 @@
+tr181-device (0.16.0) unstable; urgency=medium
+
+  * CaptivePortal should be mapped in device plugin
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 13 Nov 2023 09:10:48 +0000
+
 tr181-device (0.15.4) unstable; urgency=medium
 
   * The verify function is missing

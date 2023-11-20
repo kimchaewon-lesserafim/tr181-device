@@ -24,6 +24,8 @@
         "'Device.Routing.'" = "Routing.",
         "'Device.Security.'" = "Security.",
         "'Device.Time.'" = "Time.",
+        "'Device.UnixDomainSockets.'" = "UnixDomainSockets.",
+        "'Device.USPServices.'" = "USPServices.",
         "'Device.Users.'" = "Users.",
         "'Device.UserInterface.'" = "UserInterface.",
         "'Device.X_PRPL-COM_MultiSettings.'" = "MultiSettings.",

@@ -12,6 +12,7 @@
     // main files
     definition_file = "${name}_definition.odl";
     device_mapping_file = "${name}_device_mapping.odl";
+    usp_registration_file = "${name}_usp.odl";
 
     // Other options
     sahtrace = {
@@ -38,6 +39,7 @@
 }
 
 include "${device_mapping_file}";
+include "${usp_registration_file}";
 
 import "mod-dmext.so";
 import "mod-dmproxy.so" as "proxy";

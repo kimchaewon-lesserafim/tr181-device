@@ -40,6 +40,8 @@
         "'Device.SoftwareModules.'" = "SoftwareModules.",
         "'Device.Time.'" = "Time.",
         "'Device.Users.'" = "Users.",
+        "'Device.UnixDomainSockets.'" = "UnixDomainSockets.",
+        "'Device.USPServices.'" = "USPServices.",
         "'Device.UPnP.'" = "UPnP.",
         "'Device.UPnP.Discovery.'" = "UPnPDiscovery.",
         "'Device.UPnP.Description.'" = "UPnPDescription.",

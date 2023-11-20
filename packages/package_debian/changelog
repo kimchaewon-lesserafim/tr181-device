@@ -1,276 +1,276 @@
 tr181-device (0.16.0) unstable; urgency=medium
 
-  * CaptivePortal should be mapped in device plugin
+  * Issue: HOP-4767 CaptivePortal should be mapped in device plugin
 
  -- SAH bot <sahbot@softathome.com>  Mon, 13 Nov 2023 09:10:48 +0000
 
 tr181-device (0.15.4) unstable; urgency=medium
 
-  * The verify function is missing
+  * Issue: HOP-4930 The verify function is missing
 
  -- SAH bot <sahbot@softathome.com>  Thu, 09 Nov 2023 08:28:50 +0000
 
 tr181-device (0.15.3) unstable; urgency=medium
 
-  *  All applications using sahtrace logs should use default log levels
+  * Issue: HOP-4560  All applications using sahtrace logs should use default log levels
 
  -- SAH bot <sahbot@softathome.com>  Fri, 13 Oct 2023 14:12:18 +0000
 
 tr181-device (0.15.2) unstable; urgency=medium
 
-  * [AP Config] List of the mapped devices must be different on AP and HGW
+  * Issue: NET-5109 [AP Config] List of the mapped devices must be different on AP and HGW
 
  -- SAH bot <sahbot@softathome.com>  Thu, 28 Sep 2023 07:56:55 +0000
 
 tr181-device (0.15.1) unstable; urgency=medium
 
-  * - [prpl][tr181-device] LEDs should be accessible under Device.
+  * Issue: HOP-4411 - [prpl][tr181-device] LEDs should be accessible under Device.
 
  -- SAH bot <sahbot@softathome.com>  Fri, 22 Sep 2023 09:50:20 +0000
 
 tr181-device (0.15.0) unstable; urgency=medium
 
-  * Move datamodel prefixes to the device proxy
+  * Issue: HOP-3924 Move datamodel prefixes to the device proxy
 
  -- SAH bot <sahbot@softathome.com>  Thu, 31 Aug 2023 09:56:53 +0000
 
 tr181-device (0.14.3) unstable; urgency=medium
 
-  * [tr181-dhcpv4][tr181-device] Subscription misses events if subscribed on Device proxy
+  * Issue: HOP-4203 [tr181-dhcpv4][tr181-device] Subscription misses events if subscribed on Device proxy
 
  -- SAH bot <sahbot@softathome.com>  Tue, 29 Aug 2023 08:55:29 +0000
 
 tr181-device (0.14.2) unstable; urgency=medium
 
-  * [tr181-dhcpv4relay] DHCPv4Relay not mapped in device plugin
+  * Issue: HOP-4058 [tr181-dhcpv4relay] DHCPv4Relay not mapped in device plugin
 
  -- SAH bot <sahbot@softathome.com>  Mon, 31 Jul 2023 12:07:47 +0000
 
 tr181-device (0.14.1) unstable; urgency=medium
 
-  * [tr181-device] SelfTestDiagnostic can be done with 1 less child process
+  * Issue: HOP-3963 [tr181-device] SelfTestDiagnostic can be done with 1 less child process
 
  -- SAH bot <sahbot@softathome.com>  Tue, 25 Jul 2023 13:19:40 +0000
 
 tr181-device (0.14.0) unstable; urgency=medium
 
-  *  [amx][conmon] ConMon must be available as a prpl plugin
+  * Issue: HOP-2639  [amx][conmon] ConMon must be available as a prpl plugin
 
  -- SAH bot <sahbot@softathome.com>  Mon, 24 Jul 2023 14:07:07 +0000
 
 tr181-device (0.13.1) unstable; urgency=medium
 
-  * [TR181-Homeplug] Implementation of a TR181 compliant Homeplug plugin
+  * Issue: NET-4824 [TR181-Homeplug] Implementation of a TR181 compliant Homeplug plugin
 
  -- SAH bot <sahbot@softathome.com>  Mon, 17 Jul 2023 07:25:06 +0000
 
 tr181-device (0.13.0) unstable; urgency=medium
 
-  * [amx][Device] implementation of the SelfTest function
+  * Issue: HOP-3756 [amx][Device] implementation of the SelfTest function
 
  -- SAH bot <sahbot@softathome.com>  Wed, 12 Jul 2023 09:54:27 +0000
 
 tr181-device (0.12.0) unstable; urgency=medium
 
-  * add ACLs permissions for cwmp user
+  * Issue: HOP-3577 add ACLs permissions for cwmp user
 
  -- SAH bot <sahbot@softathome.com>  Thu, 22 Jun 2023 07:00:39 +0000
 
 tr181-device (0.11.0) unstable; urgency=medium
 
-  * [Button Manager][prpl][amx] The different buttons and the button State should be exposed in the DM (HL API)
+  * Issue: HOP-3395 [Button Manager][prpl][amx] The different buttons and the button State should be exposed in the DM (HL API)
 
  -- SAH bot <sahbot@softathome.com>  Mon, 05 Jun 2023 11:34:43 +0000
 
 tr181-device (0.10.0) unstable; urgency=medium
 
-  * Add xpon
+  * Issue: HOP-3499 Add xpon
 
  -- SAH bot <sahbot@softathome.com>  Mon, 15 May 2023 14:26:51 +0000
 
 tr181-device (0.9.0) unstable; urgency=medium
 
-  * [amx][prpl]Implementation of the LANConfigSecurity module
+  * Issue: HOP-3172 [amx][prpl]Implementation of the LANConfigSecurity module
 
  -- SAH bot <sahbot@softathome.com>  Mon, 15 May 2023 14:07:41 +0000
 
 tr181-device (0.8.2) unstable; urgency=medium
 
-  * - [ADD] Mapping for UPnPDiscovery and UPnPDescription
+  * Issue: HOP-2688 - [ADD] Mapping for UPnPDiscovery and UPnPDescription
 
  -- SAH bot <sahbot@softathome.com>  Thu, 23 Mar 2023 08:28:42 +0000
 
 tr181-device (0.8.1) unstable; urgency=medium
 
-  * TR-069 Management server is wrongly mapped
+  * Issue: HOP-2753 TR-069 Management server is wrongly mapped
 
  -- SAH bot <sahbot@softathome.com>  Wed, 15 Mar 2023 11:07:28 +0000
 
 tr181-device (0.8.0) unstable; urgency=medium
 
-  * [DHCPv4] Split client and server plugin
+  * Issue: HOP-2087 [DHCPv4] Split client and server plugin
 
  -- SAH bot <sahbot@softathome.com>  Mon, 13 Mar 2023 16:12:39 +0000
 
 tr181-device (0.7.3) unstable; urgency=medium
 
-  * [Config] enable configurable coredump generation
+  * Issue: HOP-3072 [Config] enable configurable coredump generation
 
  -- SAH bot <sahbot@softathome.com>  Mon, 13 Mar 2023 08:09:01 +0000
 
 tr181-device (0.7.2) unstable; urgency=medium
 
-  * Implement autosensing directly in the DM/plugin
+  * Issue: HOP-2341 Implement autosensing directly in the DM/plugin
 
  -- SAH bot <sahbot@softathome.com>  Tue, 17 Jan 2023 08:27:41 +0000
 
 tr181-device (0.7.1) unstable; urgency=medium
 
-  * [Config] coredump generation should be configurable
+  * Issue: HOP-2328 [Config] coredump generation should be configurable
 
  -- SAH bot <sahbot@softathome.com>  Fri, 09 Dec 2022 09:18:08 +0000
 
 tr181-device (0.7.0) unstable; urgency=medium
 
-  * [Packet Interception] Create the new Packet Interception component
+  * Issue: NET-3451 [Packet Interception] Create the new Packet Interception component
 
  -- SAH bot <sahbot@softathome.com>  Fri, 02 Dec 2022 12:48:00 +0000
 
 tr181-device (0.6.1) unstable; urgency=medium
 
-  * add Security to Device.Security datamodel
+  * Issue: HOP-2212 add Security to Device.Security datamodel
 
  -- SAH bot <sahbot@softathome.com>  Fri, 18 Nov 2022 14:23:16 +0000
 
 tr181-device (0.6.0) unstable; urgency=medium
 
-  * implement interface stack
+  * Issue: HOP-2108 implement interface stack
 
  -- SAH bot <sahbot@softathome.com>  Mon, 24 Oct 2022 15:48:58 +0000
 
 tr181-device (0.5.2) unstable; urgency=medium
 
-  * [HTTPAccess] Integration of HTTP Access plugin
+  * Issue: HOP-1963 [HTTPAccess] Integration of HTTP Access plugin
 
  -- SAH bot <sahbot@softathome.com>  Fri, 14 Oct 2022 09:08:39 +0000
 
 tr181-device (0.5.1) unstable; urgency=medium
 
-  * [Device] PCP and the DSLite data model must be mapped to Device.PCP/DSlite.
+  * Issue: HOP-1985 [Device] PCP and the DSLite data model must be mapped to Device.PCP/DSlite.
 
  -- SAH bot <sahbot@softathome.com>  Fri, 23 Sep 2022 11:19:15 +0000
 
 tr181-device (0.5.0) unstable; urgency=medium
 
-  * [Automatic Testing] Add simple checks for the Device.X data model
+  * Issue: NET-3982 [Automatic Testing] Add simple checks for the Device.X data model
 
  -- SAH bot <sahbot@softathome.com>  Thu, 15 Sep 2022 07:37:46 +0000
 
 tr181-device (0.4.9) unstable; urgency=medium
 
-  * [Device][SSH] SSH is no longer correctly mapped to Device.SSH
+  * Issue: HOP-1920 [Device][SSH] SSH is no longer correctly mapped to Device.SSH
 
  -- SAH bot <sahbot@softathome.com>  Mon, 12 Sep 2022 06:24:56 +0000
 
 tr181-device (0.4.8) unstable; urgency=medium
 
-  * Improve unit testing of the tr181-device plugin.
+  * Issue: HOP-1875 Improve unit testing of the tr181-device plugin.
 
  -- SAH bot <sahbot@softathome.com>  Fri, 09 Sep 2022 14:01:48 +0000
 
 tr181-device (0.4.7) unstable; urgency=medium
 
-  * [PRPL] The Device. object is empty
+  * Issue: HOP-1907 [PRPL] The Device. object is empty
 
  -- SAH bot <sahbot@softathome.com>  Thu, 08 Sep 2022 06:41:56 +0000
 
 tr181-device (0.4.6) unstable; urgency=medium
 
-  * [Device][DMProxy] Integration of new dmproxy module in prpl.
+  * Issue: HOP-1811 [Device][DMProxy] Integration of new dmproxy module in prpl.
 
  -- SAH bot <sahbot@softathome.com>  Thu, 01 Sep 2022 10:23:03 +0000
 
 tr181-device (0.4.5) unstable; urgency=medium
 
-  * Fix device reboot to gracefully stop the system
+  * Issue: HOP-1591 Fix device reboot to gracefully stop the system
 
  -- SAH bot <sahbot@softathome.com>  Tue, 05 Jul 2022 07:04:48 +0000
 
 tr181-device (0.4.4) unstable; urgency=medium
 
-  * [Gitlab CI][Unit tests][valgrind] Pipeline doesn't stop when memory leaks are detected
+  * Issue: HOP-379 [Gitlab CI][Unit tests][valgrind] Pipeline doesn't stop when memory leaks are detected
 
  -- SAH bot <sahbot@softathome.com>  Thu, 19 May 2022 12:37:54 +0000
 
 tr181-device (0.4.3) unstable; urgency=medium
 
-  * Boot event must contain exclamation mark
+  * Issue: NET-3149 Boot event must contain exclamation mark
 
  -- SAH bot <sahbot@softathome.com>  Thu, 07 Apr 2022 11:08:53 +0000
 
 tr181-device (0.4.2) unstable; urgency=medium
 
-  * [GetDebugInformation] Add data model debuginfo in component services
+  * Issue: HOP-1230 [GetDebugInformation] Add data model debuginfo in component services
 
  -- SAH bot <sahbot@softathome.com>  Thu, 24 Mar 2022 10:48:28 +0000
 
 tr181-device (0.4.1) unstable; urgency=medium
 
-  * Enable core dumps by default
+  * Issue: HOP-1101 Enable core dumps by default
 
  -- SAH bot <sahbot@softathome.com>  Fri, 25 Feb 2022 11:57:04 +0000
 
 tr181-device (0.4.0) unstable; urgency=medium
 
-  * Add SendBootEvent function to the tr181-device component
+  * Issue: NET-3149 Add SendBootEvent function to the tr181-device component
 
  -- SAH bot <sahbot@softathome.com>  Wed, 08 Dec 2021 16:10:58 +0000
 
 tr181-device (0.3.2) unstable; urgency=medium
 
-  * Use module mod-dmproxy
+  * Issue: #1 Use module mod-dmproxy
 
  -- SAH bot <sahbot@softathome.com>  Wed, 01 Dec 2021 11:54:33 +0000
 
 tr181-device (0.3.1) unstable; urgency=medium
 
-  * [ACL] The Device plugin must have a default ACL configuration
+  * Issue: HOP-580 [ACL] The Device plugin must have a default ACL configuration
 
  -- SAH bot <sahbot@softathome.com>  Tue, 23 Nov 2021 17:14:44 +0000
 
 tr181-device (0.3.0) unstable; urgency=medium
 
-  * [tr181-device] implement interface stack
+  * Issue: PCF-300 [tr181-device] implement interface stack
 
  -- SAH bot <sahbot@softathome.com>  Wed, 20 Oct 2021 08:31:06 +0000
 
 tr181-device (0.2.2) unstable; urgency=medium
 
-  * [TR181-Device] add sahtrace param
+  * Issue: PCF-319 [TR181-Device] add sahtrace param
 
  -- SAH bot <support.opensource@softathome.com>  Thu, 16 Sep 2021 13:17:05 +0000
 
 tr181-device (0.2.1) unstable; urgency=medium
 
-  * [TR181-Device] add sahtrace param
+  * Issue: PCF-319 [TR181-Device] add sahtrace param
 
  -- SAH bot <support.opensource@softathome.com>  Thu, 16 Sep 2021 09:22:44 +0000
 
 tr181-device (0.2.0) unstable; urgency=medium
 
-  * [tr181-Device] add extra documentation to odl
+  * Issue: PCF-305 [tr181-Device] add extra documentation to odl
 
  -- SAH bot <support.opensource@softathome.com>  Wed, 15 Sep 2021 06:58:24 +0000
 
 tr181-device (0.1.0) unstable; urgency=medium
 
-  * [GMAP-CLIENT] implement proxy, reboot, factoryreset functions
+  * Issue: PCF-294 [GMAP-CLIENT] implement proxy, reboot, factoryreset functions
 
  -- SAH bot <support.opensource@softathome.com>  Fri, 10 Sep 2021 12:53:14 +0000
 
 tr181-device (0.0.2) unstable; urgency=medium
 
-  * [tr181-device]develop the base of the tr181-device plugin
+  * Issue: PCF-273 [tr181-device]develop the base of the tr181-device plugin
 
  -- SAH bot <support.opensource@softathome.com>  Tue, 07 Sep 2021 15:50:32 +0000
 

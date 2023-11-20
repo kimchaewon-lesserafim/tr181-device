@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.17.0 - 2023-11-20(12:19:03 +0000)
+
+### New
+
+- [USP] Set up communication with obuspa
+
 ## Release v0.16.0 - 2023-11-13(09:10:47 +0000)
 
 ### Other

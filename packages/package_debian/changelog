@@ -1,3 +1,9 @@
+tr181-device (0.17.0) unstable; urgency=medium
+
+  * Issue: HOP-4920 [USP] Set up communication with obuspa
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 20 Nov 2023 12:19:03 +0000
+
 tr181-device (0.16.0) unstable; urgency=medium
 
   * Issue: HOP-4767 CaptivePortal should be mapped in device plugin

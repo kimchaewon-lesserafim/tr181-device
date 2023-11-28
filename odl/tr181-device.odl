@@ -32,6 +32,11 @@
         use-async-handlers = true
     };
 
+    backend-dir = [
+        "/usr/bin/mods/amxb/",
+        "/usr/bin/mods/usp/"
+    ];
+
     // reboot timeout in seconds: If a graceful shutdown does not finish after "reboot_timeout" seconds, a hard reboot is triggered
     reboot_timeout = 300;
 

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.17.1 - 2023-11-28(09:22:32 +0000)
+
+### Changes
+
+- [USP] Plugins that use the USP backend need to load it explicitly
+
 ## Release v0.17.0 - 2023-11-20(12:19:03 +0000)
 
 ### New

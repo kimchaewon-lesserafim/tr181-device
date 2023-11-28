@@ -1,3 +1,9 @@
+tr181-device (0.17.1) unstable; urgency=medium
+
+  * Issue: NET-5279 [USP] Plugins that use the USP backend need to load it explicitly
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 28 Nov 2023 09:22:33 +0000
+
 tr181-device (0.17.0) unstable; urgency=medium
 
   * Issue: HOP-4920 [USP] Set up communication with obuspa

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.18.0 - 2023-11-29(14:27:40 +0000)
+
+### Other
+
+- Add BBF parameters
+
 ## Release v0.17.3 - 2023-11-29(14:22:03 +0000)
 
 ### Other

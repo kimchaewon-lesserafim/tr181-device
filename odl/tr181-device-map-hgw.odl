@@ -51,7 +51,6 @@
         "'Device.SSH.'" = "SSH.",
         "'Device.WiFi.'" = "WiFi.",
         "'Device.X_PRPL-COM_WANManager.'" = "WANManager.",
-        "'Device.XPON.'" = "XPON.",
         "'Device.CaptivePortal.'" = "CaptivePortal."
     };
     %global proxy-wait-time = 6;

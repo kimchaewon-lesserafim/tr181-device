@@ -54,4 +54,5 @@
         "'Device.XPON.'" = "XPON.",
         "'Device.CaptivePortal.'" = "CaptivePortal."
     };
+    %global proxy-wait-time = 6;
 }

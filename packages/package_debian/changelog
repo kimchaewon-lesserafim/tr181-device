@@ -1,3 +1,9 @@
+tr181-device (0.17.2) unstable; urgency=medium
+
+  * WAN port instability
+
+ -- SAH bot <sahbot@softathome.com>  Wed, 29 Nov 2023 10:01:21 +0000
+
 tr181-device (0.17.1) unstable; urgency=medium
 
   * [USP] Plugins that use the USP backend need to load it explicitly

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.17.2 - 2023-11-29(10:01:21 +0000)
+
+### Fixes
+
+- WAN port instability
+
 ## Release v0.17.1 - 2023-11-28(09:22:32 +0000)
 
 ### Changes

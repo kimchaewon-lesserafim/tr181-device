@@ -1,3 +1,9 @@
+tr181-device (0.17.4) unstable; urgency=medium
+
+  * Add BBF parameters
+
+ -- SAH bot <sahbot@softathome.com>  Wed, 29 Nov 2023 14:38:41 +0000
+
 tr181-device (0.18.0) unstable; urgency=medium
 
   * Add BBF parameters

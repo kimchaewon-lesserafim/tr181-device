@@ -31,6 +31,5 @@
         "'Device.X_PRPL-COM_MultiSettings.'" = "MultiSettings.",
         "'Device.X_PRPL-COM_PersistentConfiguration.'" = "PersistentConfiguration.",
         "'Device.SSH.'" = "SSH.",
-        "'Device.WiFi.'" = "WiFi."
     };
 }

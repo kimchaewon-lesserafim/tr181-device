@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.17.3 - 2023-11-29(14:22:03 +0000)
+
+### Other
+
+- [CHR2] The Device.XPON. object should be removed form the Device mapper
+
 ## Release v0.17.2 - 2023-11-29(10:01:21 +0000)
 
 ### Fixes

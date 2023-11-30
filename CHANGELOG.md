@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.17.5 - 2023-11-30(16:10:03 +0000)
+
+### Fixes
+
+- [tr181-device] Parsing error on the access point ODL.
+
 ## Release v0.17.4 - 2023-11-29(14:38:41 +0000)
 
 ### Other

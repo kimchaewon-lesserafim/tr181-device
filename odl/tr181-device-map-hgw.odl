@@ -36,6 +36,7 @@
         "'Device.QoS.'" = "QoS.",
         "'Device.RouterAdvertisement.'" = "RouterAdvertisement.",
         "'Device.Routing.'" = "Routing.",
+        "'Device.Schedules.'" = "Schedules.",
         "'Device.Security.'" = "Security.",
         "'Device.SoftwareModules.'" = "SoftwareModules.",
         "'Device.Time.'" = "Time.",

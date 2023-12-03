@@ -34,6 +34,7 @@
         "Device.QoS.",
         "Device.RouterAdvertisement.",
         "Device.Routing.",
+        "Device.Schedules.",
         "Device.Security.",
         "Device.SoftwareModules.",
         "Device.Time.",

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.19.0 - 2023-12-03(10:03:15 +0000)
+
+### New
+
+- [TR181-Schedules] Implementation of the Schedules Data model. (BBF DEV2DM-562)
+
 ## Release v0.18.0 - 2023-12-01(09:06:34 +0000)
 
 ## Release v0.17.5 - 2023-11-30(16:10:03 +0000)

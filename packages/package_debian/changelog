@@ -1,3 +1,9 @@
+tr181-device (0.20.0) unstable; urgency=medium
+
+  * : Add BBF parameters
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 05 Dec 2023 11:13:59 +0000
+
 tr181-device (0.19.0) unstable; urgency=medium
 
   * [TR181-Schedules] Implementation of the Schedules Data model. (BBF DEV2DM-562)

@@ -160,8 +160,13 @@ amxd_status_t _FactoryReset(UNUSED amxd_object_t* object, UNUSED amxd_function_t
     int status = -1;
 
     amxp_subproc_new(&proc);
-
+    #if CONFIG_SAH_AMX_TR181_DEVICE_RESET_HARD_ENABLE
+    amxp_subproc_start_wait(proc, 2000, (char*) "reset_hard", NULL);
+    SAH_TRACEZ_INFO(ME, "Factory_Reset execute reset_hard");
+    #else
     amxp_subproc_start_wait(proc, 2000, (char*) "firstboot", "-y", NULL);
+    SAH_TRACEZ_INFO(ME, "Factory_Reset execute firstboot");
+    #endif
 
     //check if the command inside the amxp was successfully executed
     status = amxp_subproc_get_exitstatus(proc);

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.20.1 - 2023-12-05(12:08:42 +0000)
+
+### Fixes
+
+- [tr181-device] Device.FactoryReset() doing a firstboot (iso reset_hard)
+
 ## Release v0.20.0 - 2023-12-05(11:13:59 +0000)
 
 ### Other

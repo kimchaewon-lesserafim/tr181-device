@@ -31,6 +31,7 @@
         "'Device.UserInterface.'" = "UserInterface.",
         "'Device.X_PRPL-COM_MultiSettings.'" = "MultiSettings.",
         "'Device.X_PRPL-COM_PersistentConfiguration.'" = "PersistentConfiguration.",
+        "'Device.WiFi.'" = "WiFi.",
         "'Device.SSH.'" = "SSH."
     };
 }

@@ -1,3 +1,9 @@
+tr181-device (0.20.3) unstable; urgency=medium
+
+  * mod-wifimapper stops tr181-device
+
+ -- SAH bot <sahbot@softathome.com>  Fri, 15 Dec 2023 07:44:22 +0000
+
 tr181-device (0.20.2) unstable; urgency=medium
 
 

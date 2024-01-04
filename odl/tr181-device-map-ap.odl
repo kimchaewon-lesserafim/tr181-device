@@ -10,6 +10,7 @@
         "'Device.DeviceInfo.'" = "DeviceInfo.",
         "'Device.Ethernet.'" = "Ethernet.",
         "'Device.Firewall.'" = "Firewall.",
+        "'Device.GatewayInfo.'" = "GatewayInfo.",
         "'Device.Hosts.'" = "Hosts.",
         "'Device.IP.'" = "IP.",
         "'Device.LANConfigSecurity.'" = "LANConfigSecurity.",

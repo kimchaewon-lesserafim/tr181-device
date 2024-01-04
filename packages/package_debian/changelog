@@ -1,3 +1,9 @@
+tr181-device (0.20.4) unstable; urgency=medium
+
+  * Add Device.GatewayInfo to the repeater config
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 04 Jan 2024 12:40:21 +0000
+
 tr181-device (0.20.3) unstable; urgency=medium
 
   * mod-wifimapper stops tr181-device

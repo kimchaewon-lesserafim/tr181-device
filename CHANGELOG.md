@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.20.4 - 2024-01-04(12:40:20 +0000)
+
+### Other
+
+- Add Device.GatewayInfo to the repeater config
+
 ## Release v0.20.3 - 2023-12-15(07:44:21 +0000)
 
 ### Other

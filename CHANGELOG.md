@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.21.0 - 2024-01-08(17:14:32 +0000)
+
+### New
+
+- Allow creating subscriptions via LocalAgent.Subscription dm
+
 ## Release v0.20.4 - 2024-01-04(12:40:20 +0000)
 
 ### Other

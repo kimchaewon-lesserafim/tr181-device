@@ -41,7 +41,12 @@ ifneq ($(CONFIG_GATEWAY),y)
 endif
 endif
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_definition.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl
+ifeq ($(CONFIG_SAH_AMX_TR181_DEVICE_OBUSPA_SUPPORT),y)
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_usp.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_usp.odl
+endif
+ifeq ($(CONFIG_SAH_AMX_TR181_DEVICE_OBUSPA_SUPPORT),y)
+	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_localagent.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_localagent.odl
+endif
 	$(INSTALL) -D -p -m 0660 acl/admin/$(COMPONENT).json $(DEST)$(ACLDIR)/admin/$(COMPONENT).json
 	$(INSTALL) -D -p -m 0660 acl/cwmp/$(COMPONENT).json $(DEST)$(ACLDIR)/cwmp/$(COMPONENT).json
 	$(INSTALL) -d -m 0755 $(DEST)$(BINDIR)
@@ -61,7 +66,12 @@ ifneq ($(CONFIG_GATEWAY),y)
 endif
 endif
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_definition.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl
+ifeq ($(CONFIG_SAH_AMX_TR181_DEVICE_OBUSPA_SUPPORT),y)
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_usp.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_usp.odl
+endif
+ifeq ($(CONFIG_SAH_AMX_TR181_DEVICE_OBUSPA_SUPPORT),y)
+	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_localagent.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_localagent.odl
+endif
 	$(INSTALL) -D -p -m 0660 acl/admin/$(COMPONENT).json $(PKGDIR)$(ACLDIR)/admin/$(COMPONENT).json
 	$(INSTALL) -D -p -m 0660 acl/cwmp/$(COMPONENT).json $(PKGDIR)$(ACLDIR)/cwmp/$(COMPONENT).json
 	$(INSTALL) -d -m 0755 $(PKGDIR)$(BINDIR)
@@ -85,7 +95,12 @@ ifneq ($(CONFIG_GATEWAY),y)
 endif
 endif
 	$(eval ODLFILES += odl/$(COMPONENT)_definition.odl)
+ifeq ($(CONFIG_SAH_AMX_TR181_DEVICE_OBUSPA_SUPPORT),y)
 	$(eval ODLFILES += odl/$(COMPONENT)_usp.odl)
+endif
+ifeq ($(CONFIG_SAH_AMX_TR181_DEVICE_OBUSPA_SUPPORT),y)
+	$(eval ODLFILES += odl/$(COMPONENT)_localagent.odl)
+endif
 
 	mkdir -p output/xml
 	mkdir -p output/html

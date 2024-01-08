@@ -1,4 +1,5 @@
 %config {
+    // All data models that need to be registered at the USP Broker
     %global usp.registrations = [
         "Device.Buttons.",
         "Device.Bridging.",
@@ -51,5 +52,14 @@
         "Device.WiFi.",
         "Device.X_PRPL-COM_WANManager.",
         "Device.XPON."
-   ];
+    ];
+
+    // Use Device.LocalAgent.Subscription. data model to create subscriptions
+    %global usp.localagent-subscriptions = true;
+
+    // Make sure USP backend is loaded
+    %global backend-dir = [
+        "/usr/bin/mods/amxb/",
+        "/usr/bin/mods/usp/"
+    ];
 }

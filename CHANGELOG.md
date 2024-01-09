@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.21.1 - 2024-01-09(15:48:01 +0000)
+
+### Other
+
+- Disable OBUSPA support on internal configs
+
 ## Release v0.21.0 - 2024-01-08(17:14:32 +0000)
 
 ### New

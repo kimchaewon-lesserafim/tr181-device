@@ -1,3 +1,9 @@
+tr181-device (0.21.1) unstable; urgency=medium
+
+  * Disable OBUSPA support on internal configs
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 09 Jan 2024 15:48:02 +0000
+
 tr181-device (0.21.0) unstable; urgency=medium
 
   * Allow creating subscriptions via LocalAgent.Subscription dm

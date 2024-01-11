@@ -1,3 +1,9 @@
+tr181-device (0.21.2) unstable; urgency=medium
+
+  * map WiFiScheduler to Device.WiFiScheduler
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 11 Jan 2024 09:50:23 +0000
+
 tr181-device (0.21.1) unstable; urgency=medium
 
   * Disable OBUSPA support on internal configs

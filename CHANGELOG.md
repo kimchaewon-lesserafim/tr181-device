@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.21.2 - 2024-01-11(09:50:22 +0000)
+
+### Other
+
+- map WiFiScheduler to Device.WiFiScheduler
+
 ## Release v0.21.1 - 2024-01-09(15:48:01 +0000)
 
 ### Other

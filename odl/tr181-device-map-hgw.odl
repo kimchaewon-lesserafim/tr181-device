@@ -37,6 +37,7 @@
         "'Device.RouterAdvertisement.'" = "RouterAdvertisement.",
         "'Device.Routing.'" = "Routing.",
         "'Device.Schedules.'" = "Schedules.",
+        "'Device.X_PRPL-COM_WiFiScheduler.'" = "WiFiScheduler.",
         "'Device.Security.'" = "Security.",
         "'Device.SoftwareModules.'" = "SoftwareModules.",
         "'Device.Time.'" = "Time.",

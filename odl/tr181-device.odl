@@ -11,9 +11,9 @@
 
     // main files
     definition_file = "${name}_definition.odl";
-    device_mapping_file = "${name}_device_mapping.odl";
     usp_config = "${name}_usp.odl";
     localagent_definition = "${name}_localagent.odl";
+    defaults_dir = "defaults.d/";
 
     // Other options
     sahtrace = {
@@ -39,7 +39,6 @@
     mod-dir = "/usr/lib/amx/${name}/modules";
 }
 
-include "${device_mapping_file}";
 #include "${usp_config}";
 
 import "mod-dmext.so";
@@ -48,6 +47,7 @@ import "${name}.so" as "tr181-device";
 
 include "${definition_file}";
 #include "${localagent_definition}";
+include "${defaults_dir}";
 
 %define {
     entry-point proxy.dm_proxy_main;

@@ -38,6 +38,7 @@
         "Device.Schedules.",
         "Device.Security.",
         "Device.SoftwareModules.",
+        "Device.Syslog.",
         "Device.Time.",
         "Device.Users.",
         "Device.UnixDomainSockets.",

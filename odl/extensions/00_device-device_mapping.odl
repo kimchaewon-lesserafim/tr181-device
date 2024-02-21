@@ -22,6 +22,7 @@
         "'Device.Schedules.'" = "Schedules.",
         "'Device.X_PRPL-COM_WiFiScheduler.'" = "WiFiScheduler.",
         "'Device.Security.'" = "Security.",
+        "'Device.Syslog.'" = "Syslog.",
         "'Device.SSH.'" = "SSH.",
         "'Device.Time.'" = "Time.",
         "'Device.UnixDomainSockets.'" = "UnixDomainSockets.",

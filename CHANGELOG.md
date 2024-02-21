@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.23.0 - 2024-02-21(08:37:43 +0000)
+
+### New
+
+- [TR181-Syslog] Implementation of the new 2.17 BBF Data model definition Syslog.
+
 ## Release v0.22.0 - 2024-02-15(16:31:22 +0000)
 
 ### New

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.23.1 - 2024-03-01(15:55:12 +0000)
+
+### Other
+
+- [TR181-Device] Update Device.DataModelVersion to 2.17
+
 ## Release v0.23.0 - 2024-02-21(08:37:43 +0000)
 
 ### New

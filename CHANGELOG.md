@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.24.0 - 2024-03-04(09:56:19 +0000)
+
+### New
+
+- [LED] Support for Device.­Device­Info.­Temperature­Status.­Temperature­Sensor.­{i}. Data Model parameters.
+
 ## Release v0.23.1 - 2024-03-01(15:55:12 +0000)
 
 ### Other

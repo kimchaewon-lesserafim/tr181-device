@@ -1,3 +1,9 @@
+tr181-device (0.24.0) unstable; urgency=medium
+
+  * [LED] Support for Device.­Device­Info.­Temperature­Status.­Temperature­Sensor.­{i}. Data Model parameters.
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 04 Mar 2024 09:56:20 +0000
+
 tr181-device (0.23.1) unstable; urgency=medium
 
   * [TR181-Device] Update Device.DataModelVersion to 2.17

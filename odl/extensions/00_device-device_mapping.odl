@@ -30,7 +30,8 @@
         "'Device.Users.'" = "Users.",
         "'Device.USPServices.'" = "USPServices.",
         "'Device.X_PRPL-COM_MultiSettings.'" = "MultiSettings.",
-        "'Device.X_PRPL-COM_PersistentConfiguration.'" = "PersistentConfiguration."
+        "'Device.X_PRPL-COM_PersistentConfiguration.'" = "PersistentConfiguration.",
+        "'Device.DeviceInfo.TemperatureStatus.'" = "TemperatureStatus."
     };
     %global proxy-wait-time = 6;
 }

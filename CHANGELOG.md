@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.24.1 - 2024-03-05(11:11:41 +0000)
+
+### Other
+
+- [Device] Missing notifications when a plugin restarts
+
 ## Release v0.24.0 - 2024-03-04(09:56:19 +0000)
 
 ### New

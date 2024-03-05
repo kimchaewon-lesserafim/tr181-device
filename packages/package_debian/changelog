@@ -1,3 +1,9 @@
+tr181-device (0.24.1) unstable; urgency=medium
+
+  * [Device] Missing notifications when a plugin restarts
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 05 Mar 2024 11:11:41 +0000
+
 tr181-device (0.24.0) unstable; urgency=medium
 
   * [LED] Support for Device.­Device­Info.­Temperature­Status.­Temperature­Sensor.­{i}. Data Model parameters.

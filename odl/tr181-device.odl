@@ -26,7 +26,8 @@
     };
 
     ubus = {
-        register-on-start-event = true
+        register-on-start-event = true,
+        watch-ubus-events = true
     };
 
     pcb = {

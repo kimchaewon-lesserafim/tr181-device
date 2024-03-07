@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.24.2 - 2024-03-07(14:47:46 +0000)
+
+### Fixes
+
+- [Safran_PRPL][Reboot plugin] Unable to detect the boot reason automatically and the BootCounter is not incrementing
+
 ## Release v0.24.1 - 2024-03-05(11:11:41 +0000)
 
 ### Other

@@ -1,3 +1,9 @@
+tr181-device (0.24.2) unstable; urgency=medium
+
+  * [Safran_PRPL][Reboot plugin] Unable to detect the boot reason automatically and the BootCounter is not incrementing
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 07 Mar 2024 14:47:47 +0000
+
 tr181-device (0.24.1) unstable; urgency=medium
 
   * [Device] Missing notifications when a plugin restarts

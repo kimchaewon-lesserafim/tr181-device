@@ -29,15 +29,19 @@
 
         /**
         * Reboot the entity associated with the containing Device.
+        * @param Cause The cause of the boot. Enum of LocalReboot, RemoteReboot, FactoryReboot, LocalFactoryReset, RemoteFactoryReset
+        * @param Reason The reason of the boot. Enum of PowerOnReset, PCIEReset, KernelCrash, SoftwareUserPsaceWatchdog, SoftwareProcessWatchdog, Upgrade, PushButtonReboot, WerbUIReboot, WanModeMGR
         * @version V1.0
         */
-        void Reboot();
+        void Reboot(%in string Cause, %in string Reason);
 
         /**
         * Factory reset the entity associated with the containing Device.
         * @version V1.0
+        * @param Cause The cause of the boot. By default the Device SHOULD set this value to RemoteFactoryReset. Enumeration of: LocalFactoryReset, RemoteFactoryReset
+        * @param Reason The reason of the boot (e.g. Power On Reset, watchdog, overheat, FAN fault, WebUI, ...).
         */
-        void FactoryReset();
+        void FactoryReset(%in string Cause, %in string Reason);
 
         /**
         * [ASYNC] This diagnostics test is vendor-specific and MAY include testing hardware, software, and/or firmware.

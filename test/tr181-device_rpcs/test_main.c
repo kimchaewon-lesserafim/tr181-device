@@ -73,7 +73,8 @@ int main(void) {
         cmocka_unit_test(test_factory_reset_immediate_reboot),
         cmocka_unit_test(test_factory_reset_reboot_via_callback),
         cmocka_unit_test(test_get_debug_info),
-        cmocka_unit_test(test_get_debug_info_multiple)
+        cmocka_unit_test(test_get_debug_info_multiple),
+        cmocka_unit_test(test_get_reboot_entries),
     };
     return cmocka_run_group_tests(tests, test_setup, test_teardown);
 }

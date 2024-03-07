@@ -136,6 +136,37 @@ int __wrap_amxp_slot_connect(UNUSED amxp_signal_mngr_t* const sig_mngr,
     return 0;
 }
 
+int __wrap_amxb_call(amxb_bus_ctx_t* const bus_ctx,
+                     const char* object,
+                     const char* method,
+                     amxc_var_t* args,
+                     amxc_var_t* ret,
+                     int timeout);
+
+int __wrap_amxb_call(UNUSED amxb_bus_ctx_t* const bus_ctx,
+                     UNUSED const char* object,
+                     UNUSED const char* method,
+                     amxc_var_t* args,
+                     UNUSED amxc_var_t* ret,
+                     UNUSED int timeout) {
+    check_expected(args);
+
+    return 0;
+}
+
+static int validate_args(const LargestIntegralType value,
+                         const LargestIntegralType check_value_data) {
+    amxc_var_t* var_value_to_check = (amxc_var_t*) value;
+    amxc_var_t* var_check_value = (amxc_var_t*) check_value_data;
+    int ret = 0;
+
+    amxc_var_dump(var_value_to_check, 0);
+    amxc_var_dump(var_check_value, 0);
+    amxc_var_compare(var_value_to_check, var_check_value, &ret);
+
+    return !ret;
+}
+
 static void handle_events(void) {
     while(amxp_signal_read() == 0) {
         printf(".");
@@ -257,11 +288,19 @@ void test_can_send_boot_event(UNUSED void** state) {
 void test_factory_reset_immediate_reboot(UNUSED void** state) {
     amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
     amxd_status_t ret_status = amxd_status_unknown_error;
+    amxc_var_t test_args;
 
     assert_non_null(object);
 
     assert_int_equal(system("cp mock_reboot /usr/local/bin"), 0);
     assert_int_equal(system("chmod +x /usr/local/bin/mock_reboot"), 0);
+
+    amxc_var_init(&test_args);
+    amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
+    amxc_var_add_key(cstring_t, &test_args, "Reason", "planned");
+    amxc_var_add_key(cstring_t, &test_args, "Process", "RemoteFactoryReset");
+    amxc_var_add_key(cstring_t, &test_args, "Custom", "Unknown");
+    expect_check(__wrap_amxb_call, args, validate_args, &test_args);
 
     ret_status = _FactoryReset(object, NULL, NULL, NULL);
 
@@ -272,9 +311,11 @@ void test_factory_reset_immediate_reboot(UNUSED void** state) {
     // We expect the call for reboot to work so the timeout should be ignored
     amxp_timers_enable(false);
     read_sig_alarm();
+    amxc_var_clean(&test_args);
 }
 
 void test_factory_reset_reboot_via_callback(UNUSED void** state) {
+    amxc_var_t test_args;
     amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
     amxd_status_t ret_status = amxd_status_unknown_error;
 
@@ -282,8 +323,15 @@ void test_factory_reset_reboot_via_callback(UNUSED void** state) {
     remove("rb");
 
     assert_non_null(object);
-    ret_status = _FactoryReset(object, NULL, NULL, NULL);
 
+    amxc_var_init(&test_args);
+    amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
+    amxc_var_add_key(cstring_t, &test_args, "Reason", "planned");
+    amxc_var_add_key(cstring_t, &test_args, "Process", "RemoteFactoryReset");
+    amxc_var_add_key(cstring_t, &test_args, "Custom", "Unknown");
+    expect_check(__wrap_amxb_call, args, validate_args, &test_args);
+
+    ret_status = _FactoryReset(object, NULL, NULL, NULL);
     assert_int_equal(access("fb", F_OK), 0);
     assert_int_not_equal(access("rb", F_OK), 0);
     assert_int_equal(ret_status, amxd_status_ok);
@@ -291,6 +339,7 @@ void test_factory_reset_reboot_via_callback(UNUSED void** state) {
     amxp_timers_enable(true);
     expect_function_call(reboot);
     read_sig_alarm();
+    amxc_var_clean(&test_args);
 }
 
 void test_get_debug_info(UNUSED void** state) {
@@ -349,4 +398,44 @@ void test_get_debug_info_multiple(UNUSED void** state) {
     assert_int_equal(scheduler.pid, 99);
 
     amxc_var_delete(&args);
+}
+
+void test_get_reboot_entries(UNUSED void** state) {
+    amxc_var_t args;
+    amxc_var_t test_args;
+    amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
+    amxd_status_t ret_status = amxd_status_unknown_error;
+
+    assert_int_equal(system("cp mock_reboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/mock_reboot"), 0);
+    remove("rb");
+    remove("fb");
+
+    assert_non_null(object);
+
+    amxc_var_init(&args);
+    amxc_var_set_type(&args, AMXC_VAR_ID_HTABLE);
+    amxc_var_add_key(cstring_t, &args, "Cause", "LocalReboot");
+    amxc_var_add_key(cstring_t, &args, "Reason", "This is a test Reason");
+
+    amxc_var_init(&test_args);
+    amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
+    amxc_var_add_key(cstring_t, &test_args, "Reason", "planned");
+    amxc_var_add_key(cstring_t, &test_args, "Process", "LocalReboot");
+    amxc_var_add_key(cstring_t, &test_args, "Custom", "This is a test Reason");
+
+    expect_check(__wrap_amxb_call, args, validate_args, &test_args);
+
+    ret_status = _Reboot(object, NULL, &args, NULL);
+
+    assert_int_not_equal(access("fb", F_OK), 0);
+    assert_int_equal(access("rb", F_OK), 0);
+    assert_int_equal(ret_status, amxd_status_ok);
+
+    amxp_timers_enable(true);
+    expect_function_call(reboot);
+    read_sig_alarm();
+
+    amxc_var_clean(&args);
+    amxc_var_clean(&test_args);
 }

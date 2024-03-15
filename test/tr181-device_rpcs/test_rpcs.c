@@ -89,29 +89,6 @@ static const char* odl_import = "mod_dmproxy.odl";
 static amxd_dm_t dm;
 static amxo_parser_t parser;
 static amxb_bus_ctx_t* bus_ctx = NULL;
-static debug_info_status check_debug_ret_status;
-static amxd_status_t start_debug_ret_status;
-
-int __wrap_amxm_execute_function(const char* const shared_object_name,
-                                 const char* const module_name,
-                                 const char* const func_name,
-                                 amxc_var_t* args,
-                                 amxc_var_t* ret);
-
-int __wrap_amxm_execute_function(UNUSED const char* const shared_object_name,
-                                 UNUSED const char* const module_name,
-                                 const char* const func_name,
-                                 UNUSED amxc_var_t* args,
-                                 amxc_var_t* ret) {
-
-    if((NULL != func_name) && (0 == strcmp(func_name, "start-debug"))) {
-        amxc_var_add_key(int32_t, ret, DEBUG_RET_KEY_PROC_PID, 99);
-        return start_debug_ret_status;
-    } else if((NULL != func_name) && (0 == strcmp(func_name, "check-debug"))) {
-        return check_debug_ret_status;
-    }
-    return 0;
-}
 
 amxp_subproc_t* __wrap_amxp_subproc_find(UNUSED const int pid);
 
@@ -340,64 +317,6 @@ void test_factory_reset_reboot_via_callback(UNUSED void** state) {
     expect_function_call(reboot);
     read_sig_alarm();
     amxc_var_clean(&test_args);
-}
-
-void test_get_debug_info(UNUSED void** state) {
-    amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
-    amxd_status_t ret_status = amxd_status_unknown_error;
-    amxd_function_t* func = NULL;
-    amxc_var_t* ret = NULL;
-    amxc_var_t* args = NULL;
-
-    amxc_var_new(&ret);
-    amxc_var_new(&args);
-
-    assert_non_null(object);
-    func = amxd_object_get_function(object, "SelfTestDiagnostics");
-
-    //start getdebuginformation tool succesfully
-    start_debug_ret_status = amxd_status_ok;
-    ret_status = _SelfTestDiagnostics(object, func, args, ret);
-    assert_int_equal(ret_status, amxd_status_deferred);
-
-    //cannot start the getdebuginformation tool
-    start_debug_ret_status = amxd_status_unknown_error;
-    ret_status = _SelfTestDiagnostics(object, func, args, ret);
-    assert_int_equal(ret_status, amxd_status_unknown_error);
-
-    //getdebuginformation tool finish successfully
-    check_debug_ret_status = complete;
-    debug_info_sched_check(NULL, NULL, NULL);
-
-    //getdebugInformation tool return internal error
-    check_debug_ret_status = error_internal;
-    debug_info_sched_check(NULL, NULL, NULL);
-
-    //getdebugInformation tool return other error
-    check_debug_ret_status = error_other;
-    debug_info_sched_check(NULL, NULL, NULL);
-
-    amxc_var_delete(&ret);
-    amxc_var_delete(&args);
-}
-
-void test_get_debug_info_multiple(UNUSED void** state) {
-    amxd_status_t status = amxd_status_unknown_error;
-    amxc_var_t* args = NULL;
-    debug_info_scheduler_t scheduler = {.pid = 99,
-        .call_id = 0};
-
-    amxc_var_new(&args);
-    amxc_var_set_type(args, AMXC_VAR_ID_HTABLE);
-
-    start_debug_ret_status = amxd_status_ok;
-    status = debug_info_start(debug_info_sched_check, &scheduler, args);
-    assert_int_equal(status, amxd_status_deferred);
-
-    // Restarted with same mock PID
-    assert_int_equal(scheduler.pid, 99);
-
-    amxc_var_delete(&args);
 }
 
 void test_get_reboot_entries(UNUSED void** state) {

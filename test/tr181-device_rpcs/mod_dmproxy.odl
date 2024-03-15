@@ -65,7 +65,6 @@
         ".",
         "/usr/lib/amx/modules"
     ];
-
     reboot_timeout = 3;
 }
 

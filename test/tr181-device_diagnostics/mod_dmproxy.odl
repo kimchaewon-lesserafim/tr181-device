@@ -1,0 +1,26 @@
+%config {
+    import-dirs = [
+        ".",
+        "/usr/lib/amx/modules"
+    ];
+
+    // Name convention of the getDebugInformation output - FIXED: default one by the script, SERIAL_TIMESTAMP: <serialNumber of device>_<timestamp>.tgz
+    debugname = "SERIAL_TIMESTAMP";
+}
+
+
+import "mod-dmproxy.so" as "proxy";
+
+include "../../odl/tr181-device_definition.odl";
+
+%define {
+    object DeviceInfo {
+    //Test VendorLogFile Alias for the debug file
+    %protected string GetDebugVendorFileAlias="test_debug";
+    
+    //Test SerialNumber
+    string SerialNumber="SN0102013"; 
+    }
+
+    entry-point proxy.dm_proxy_main;
+}

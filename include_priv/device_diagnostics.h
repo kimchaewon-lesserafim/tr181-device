@@ -112,6 +112,7 @@ extern "C" {
 typedef struct _debug_info_scheduler {
     uint64_t call_id;
     int32_t pid;
+    amxc_string_t* file_name;
 } debug_info_scheduler_t;
 
 typedef enum _debug_info_status_ {

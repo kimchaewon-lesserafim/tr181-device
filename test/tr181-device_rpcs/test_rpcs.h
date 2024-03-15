@@ -69,7 +69,5 @@ int test_teardown(void** state);
 void test_can_send_boot_event(void** state);
 void test_factory_reset_immediate_reboot(void** state);
 void test_factory_reset_reboot_via_callback(void** state);
-void test_get_debug_info(void** state);
-void test_get_debug_info_multiple(void** state);
 void test_get_reboot_entries(void** state);
 #endif

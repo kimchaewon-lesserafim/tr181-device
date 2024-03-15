@@ -1,3 +1,9 @@
+tr181-device (0.25.0) unstable; urgency=medium
+
+  * [TR181-DeviceInfo]File upload enhancements
+
+ -- SAH bot <sahbot@softathome.com>  Fri, 15 Mar 2024 16:00:11 +0000
+
 tr181-device (0.24.2) unstable; urgency=medium
 
   * [Safran_PRPL][Reboot plugin] Unable to detect the boot reason automatically and the BootCounter is not incrementing

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.25.0 - 2024-03-15(16:00:11 +0000)
+
+### New
+
+- [TR181-DeviceInfo]File upload enhancements
+
 ## Release v0.24.2 - 2024-03-07(14:47:46 +0000)
 
 ### Fixes

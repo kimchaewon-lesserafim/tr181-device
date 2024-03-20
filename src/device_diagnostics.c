@@ -103,7 +103,7 @@ static amxc_string_t* get_serial_timestamp(void) {
     when_null_trace(timestamp, exit, ERROR, "Could not allocate memory");
 
     time(&current_time);
-    timeinfo = localtime(&current_time);
+    timeinfo = gmtime(&current_time);
     strftime(timestamp, 16, "%Y%m\%d_%H%M\%S", timeinfo);
 
     get_object_data("DeviceInfo.SerialNumber", &obj_data);

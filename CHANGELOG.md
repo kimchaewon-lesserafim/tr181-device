@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.26.0 - 2024-03-20(21:13:45 +0000)
+
+### New
+
+- [LogFile Format] The logfile must have a dedicated format
+
 ## Release v0.25.0 - 2024-03-15(16:00:11 +0000)
 
 ### New

@@ -31,6 +31,7 @@
     };
 
     pcb = {
+        register-on-start-event = true,
         use-async-handlers = true
     };
 

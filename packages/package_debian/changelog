@@ -1,3 +1,9 @@
+tr181-device (0.26.1) unstable; urgency=medium
+
+  * After reboot all hosts are disconnected (AKA amb timeouts)
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 21 Mar 2024 09:06:36 +0000
+
 tr181-device (0.26.0) unstable; urgency=medium
 
   * [LogFile Format] The logfile must have a dedicated format

@@ -1,24 +1,6 @@
 %config {
     %global proxy-object = {
         "'Device.'" = "",
-        "'Device.Bridging.'" = "Bridging.",
-        "'Device.CWMPManagementServer.'" = "ManagementServer.",
-        "'Device.DHCPv4.Client.'" = "DHCPv4Client.Client.",
-        "'Device.DHCPv6.Client.'" = "DHCPv6Client.Client.",
-        "'Device.DNS.SD.'" = "DNSSD.",
-        "'Device.Schedules.'" = "Schedules.",
-        "'Device.X_PRPL-COM_WiFiScheduler.'" = "WiFiScheduler.",
-        "'Device.Security.'" = "Security.",
-        "'Device.Syslog.'" = "Syslog.",
-        "'Device.SSH.'" = "SSH.",
-        "'Device.Time.'" = "Time.",
-        "'Device.UnixDomainSockets.'" = "UnixDomainSockets.",
-        "'Device.UserInterface.'" = "UserInterface.",
-        "'Device.Users.'" = "Users.",
-        "'Device.USPServices.'" = "USPServices.",
-        "'Device.X_PRPL-COM_MultiSettings.'" = "MultiSettings.",
-        "'Device.X_PRPL-COM_PersistentConfiguration.'" = "PersistentConfiguration.",
-        "'Device.DeviceInfo.TemperatureStatus.'" = "TemperatureStatus."
     };
     %global proxy-wait-time = 6;
 }

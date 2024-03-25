@@ -1,6 +1,6 @@
 %config {
     %global proxy-object = {
-        "'Device.'" = "",
+        "'Device.'" = ""
     };
     %global proxy-wait-time = 6;
 }

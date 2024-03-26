@@ -1,3 +1,9 @@
+tr181-device (0.27.2) unstable; urgency=medium
+
+  * [USP] Add register retry mechanism
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 26 Mar 2024 16:27:02 +0000
+
 tr181-device (0.27.1) unstable; urgency=medium
 
   * fix typo in odl file

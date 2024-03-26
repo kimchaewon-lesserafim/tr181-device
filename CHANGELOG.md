@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.27.2 - 2024-03-26(16:27:01 +0000)
+
+### Other
+
+- [USP] Add register retry mechanism
+
 ## Release v0.27.1 - 2024-03-25(16:24:20 +0000)
 
 ### Other

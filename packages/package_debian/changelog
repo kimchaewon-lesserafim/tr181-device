@@ -1,3 +1,9 @@
+tr181-device (0.28.0) unstable; urgency=medium
+
+  * Use mod-usp-registration for registering data models to obuspa
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 18 Apr 2024 15:04:41 +0000
+
 tr181-device (0.27.3) unstable; urgency=medium
 
   * Make amxb timeouts configurable

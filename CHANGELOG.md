@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.28.0 - 2024-04-18(15:04:40 +0000)
+
+### New
+
+- Use mod-usp-registration for registering data models to obuspa
+
 ## Release v0.27.3 - 2024-04-10(10:04:49 +0000)
 
 ### Changes

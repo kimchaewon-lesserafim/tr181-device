@@ -1,60 +1,4 @@
 %config {
-    // All data models that need to be registered at the USP Broker
-    %global usp.registrations = [
-        "Device.Buttons.",
-        "Device.Bridging.",
-        "Device.BulkData.",
-        "Device.ConMon.",
-        "Device.DHCPv4.Client.",
-        "Device.DHCPv4.Server.",
-        "Device.DHCPv4.Relay.",
-        "Device.DHCPv6.Client.",
-        "Device.DHCPv6.Server.",
-        "Device.DNS.",
-        "Device.DNS.SD.",
-        "Device.DeviceInfo.",
-        "Device.DSLite.",
-        "Device.DynamicDNS.",
-        "Device.Ethernet.",
-        "Device.Firewall.",
-        "Device.HomePlug.",
-        "Device.Hosts.",
-        "Device.IP.",
-        "Device.IP.Diagnostics.",
-        "Device.LANConfigSecurity.",
-        "Device.LEDs.",
-        "Device.Logical.",
-        "Device.MQTT.",
-        "Device.CWMPManagementServer.",
-        "Device.MoCA.",
-        "Device.NAT.",
-        "Device.NeighborDiscovery.",
-        "Device.PacketInterception.",
-        "Device.PCP.",
-        "Device.PPP.",
-        "Device.QoS.",
-        "Device.RouterAdvertisement.",
-        "Device.Routing.",
-        "Device.Schedules.",
-        "Device.Security.",
-        "Device.SoftwareModules.",
-        "Device.Syslog.",
-        "Device.Time.",
-        "Device.Users.",
-        "Device.UnixDomainSockets.",
-        "Device.USPServices.",
-        "Device.UPnP.",
-        "Device.UPnP.Discovery.",
-        "Device.UPnP.Description.",
-        "Device.UserInterface.",
-        "Device.X_PRPL-COM_MultiSettings.",
-        "Device.X_PRPL-COM_PersistentConfiguration.",
-        "Device.SSH.",
-        "Device.WiFi.",
-        "Device.X_PRPL-COM_WANManager.",
-        "Device.XPON."
-    ];
-
     // Use Device.LocalAgent.Subscription. data model to create subscriptions
     %global usp.localagent-subscriptions = true;
 
@@ -63,10 +7,6 @@
 
     // Enable registration retry mechanism in case it fails
     %global usp.register-retry = true;
-
-    // Make sure USP backend is loaded
-    %global backend-dir = [
-        "/usr/bin/mods/amxb/",
-        "/usr/bin/mods/usp/"
-    ];
 }
+
+include "mod-usp-registration.odl";

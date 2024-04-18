@@ -165,8 +165,12 @@
 
         /**
          * Shows which plugins are ok, which are not responding and which are missing
+         * By default the original data model paths are checked, but by setting verify_mapped to
+         * true the mapped data models will be checked.
+         * To override which objects should be verified, a different mapping table can be provided
+         * using the mappings argument.
          * @version V1.0
          */
-        htable verify(%in uint32 wait_time = 5, %in uint32 depth = 0);
+        htable verify(%in uint32 wait_time = 5, %in uint32 depth = 0, %in bool verify_mapped = false, %in htable mappings);
     }
 }

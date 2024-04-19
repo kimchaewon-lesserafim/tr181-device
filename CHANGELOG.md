@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.28.1 - 2024-04-19(11:33:41 +0000)
+
+### Other
+
+- [ProcessMonitor] Add tr181-device plugin to process monitor
+
 ## Release v0.28.0 - 2024-04-18(15:04:40 +0000)
 
 ### New

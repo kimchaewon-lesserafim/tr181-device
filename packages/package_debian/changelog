@@ -1,3 +1,9 @@
+tr181-device (0.28.1) unstable; urgency=medium
+
+  * [ProcessMonitor] Add tr181-device plugin to process monitor
+
+ -- SAH bot <sahbot@softathome.com>  Fri, 19 Apr 2024 11:33:41 +0000
+
 tr181-device (0.28.0) unstable; urgency=medium
 
   * Use mod-usp-registration for registering data models to obuspa

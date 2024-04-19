@@ -41,6 +41,7 @@ ifeq ($(CONFIG_SAH_AMX_TR181_DEVICE_OBUSPA_SUPPORT),y)
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_localagent.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_localagent.odl
 endif
 	$(INSTALL) -d -m 0755 $(D)//etc/amx/$(COMPONENT)/defaults.d
+	$(INSTALL) -D -p -m 0644 odl/amx-processmonitor/test-tr181-device.odl $(DEST)/etc/amx/amx-processmonitor/defaults.d/00-test-tr181-device.odl
 	$(INSTALL) -D -p -m 0660 acl/admin/$(COMPONENT).json $(DEST)$(ACLDIR)/admin/$(COMPONENT).json
 	$(INSTALL) -D -p -m 0660 acl/cwmp/$(COMPONENT).json $(DEST)$(ACLDIR)/cwmp/$(COMPONENT).json
 	$(INSTALL) -d -m 0755 $(DEST)$(BINDIR)
@@ -60,6 +61,7 @@ ifeq ($(CONFIG_SAH_AMX_TR181_DEVICE_OBUSPA_SUPPORT),y)
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_localagent.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_localagent.odl
 endif
 	$(INSTALL) -d -m 0755 $(D)//etc/amx/$(COMPONENT)/defaults.d
+	$(INSTALL) -D -p -m 0644 odl/amx-processmonitor/test-tr181-device.odl $(PKGDIR)/etc/amx/amx-processmonitor/defaults.d/00-test-tr181-device.odl
 	$(INSTALL) -D -p -m 0660 acl/admin/$(COMPONENT).json $(PKGDIR)$(ACLDIR)/admin/$(COMPONENT).json
 	$(INSTALL) -D -p -m 0660 acl/cwmp/$(COMPONENT).json $(PKGDIR)$(ACLDIR)/cwmp/$(COMPONENT).json
 	$(INSTALL) -d -m 0755 $(PKGDIR)$(BINDIR)
@@ -83,6 +85,7 @@ endif
 ifeq ($(CONFIG_SAH_AMX_TR181_DEVICE_OBUSPA_SUPPORT),y)
 	$(eval ODLFILES += odl/$(COMPONENT)_localagent.odl)
 endif
+	$(eval ODLFILES += odl/amx-processmonitor/test-tr181-device.odl)
 
 	mkdir -p output/xml
 	mkdir -p output/html

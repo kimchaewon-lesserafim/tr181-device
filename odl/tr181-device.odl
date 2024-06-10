@@ -52,7 +52,6 @@ import "mod-dmproxy.so" as "proxy";
 import "${name}.so" as "tr181-device";
 
 include "${definition_file}";
-#include "${localagent_definition}";
 include "${defaults_dir}";
 
 %define {

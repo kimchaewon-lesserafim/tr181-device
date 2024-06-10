@@ -1,6 +1,6 @@
 %config {
     // Use Device.LocalAgent.Subscription. data model to create subscriptions
-    %global usp.localagent-subscriptions = true;
+    %global usp.localagent-subscriptions = false;
 
     // Disable data model discovery on USP sockets by setting capabilities to an empty table
     %global usp.caps = {};
@@ -9,4 +9,3 @@
     %global usp.register-retry = true;
 }
 
-include "mod-usp-registration.odl";

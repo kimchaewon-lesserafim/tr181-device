@@ -105,13 +105,13 @@ static debug_info_scheduler_t scheduler = {
 };
 
 const cstring_t reboot_causes[] = {
-    "RemoteReboot",     // Default value. Keep @[0]
-    "LocalReboot",
+    "LocalReboot",      // Default value. Keep @[0]
+    "RemoteReboot",
 };
 
 const cstring_t facreset_causes[] = {
-    "RemoteFactoryReset",   // Default value. Keep @[0]
-    "LocalFactoryReset",
+    "LocalFactoryReset",   // Default value. Keep @[0]
+    "RemoteFactoryReset",
 };
 
 /**********************************************************

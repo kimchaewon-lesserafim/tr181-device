@@ -275,7 +275,7 @@ void test_factory_reset_immediate_reboot(UNUSED void** state) {
     amxc_var_init(&test_args);
     amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
     amxc_var_add_key(cstring_t, &test_args, "Reason", "planned");
-    amxc_var_add_key(cstring_t, &test_args, "Process", "RemoteFactoryReset");
+    amxc_var_add_key(cstring_t, &test_args, "Process", "LocalFactoryReset");
     amxc_var_add_key(cstring_t, &test_args, "Custom", "Unknown");
     expect_check(__wrap_amxb_call, args, validate_args, &test_args);
 
@@ -304,7 +304,7 @@ void test_factory_reset_reboot_via_callback(UNUSED void** state) {
     amxc_var_init(&test_args);
     amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
     amxc_var_add_key(cstring_t, &test_args, "Reason", "planned");
-    amxc_var_add_key(cstring_t, &test_args, "Process", "RemoteFactoryReset");
+    amxc_var_add_key(cstring_t, &test_args, "Process", "LocalFactoryReset");
     amxc_var_add_key(cstring_t, &test_args, "Custom", "Unknown");
     expect_check(__wrap_amxb_call, args, validate_args, &test_args);
 

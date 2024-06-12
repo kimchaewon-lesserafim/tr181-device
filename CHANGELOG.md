@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.29.0 - 2024-06-12(15:10:11 +0000)
+
+### New
+
+- Wrong default cause for Device.Reboot()
+
 ## Release v0.28.1 - 2024-04-19(11:33:41 +0000)
 
 ### Other

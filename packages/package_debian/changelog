@@ -1,3 +1,9 @@
+tr181-device (0.29.0) unstable; urgency=medium
+
+  * Wrong default cause for Device.Reboot()
+
+ -- SAH bot <sahbot@softathome.com>  Wed, 12 Jun 2024 15:10:13 +0000
+
 tr181-device (0.28.1) unstable; urgency=medium
 
   * [ProcessMonitor] Add tr181-device plugin to process monitor

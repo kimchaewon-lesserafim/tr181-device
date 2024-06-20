@@ -1,3 +1,10 @@
+tr181-device (0.29.1) unstable; urgency=medium
+
+  * - It is not possible to invoke gi on Device.DHCPv4.Client.
+  * - Add Device.DHCPv4.ClientNumberOfEntries and Device.DHCPv6.ClientNumberOfEntries
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 20 Jun 2024 08:36:37 +0000
+
 tr181-device (0.29.0) unstable; urgency=medium
 
   * Wrong default cause for Device.Reboot()

@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.29.1 - 2024-06-20(08:36:37 +0000)
+
+### Other
+
+- - It is not possible to invoke gi on Device.DHCPv4.Client.
+- - Add Device.DHCPv4.ClientNumberOfEntries and Device.DHCPv6.ClientNumberOfEntries
+
 ## Release v0.29.0 - 2024-06-12(15:10:11 +0000)
 
 ### New

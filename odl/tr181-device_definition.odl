@@ -137,16 +137,6 @@
                 on action validate call check_maximum 64;
             }
         }
-
-        object DHCPv4 {
-            %read-only uint32 ClientNumberOfEntries = 0;
-            object Client[];
-        }
-        object DHCPv6 {
-            %read-only uint32 ClientNumberOfEntries = 0;
-            object Client[];
-        }
-
     }
 
     /**
@@ -182,15 +172,5 @@
          * @version V1.0
          */
         htable verify(%in uint32 wait_time = 5, %in uint32 depth = 0, %in bool verify_mapped = false, %in htable mappings);
-    }
-}
-
-%populate {
-    synchronize 'Device.DHCPv4.' <- 'DHCPv4Client.' {
-        %batch parameter ClientNumberOfEntries <- ClientNumberOfEntries;
-    }
-
-    synchronize 'Device.DHCPv6.' <- 'DHCPv6Client.' {
-        %batch parameter ClientNumberOfEntries <- ClientNumberOfEntries;
     }
 }

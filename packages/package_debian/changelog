@@ -1,3 +1,9 @@
+tr181-device (0.29.4) unstable; urgency=medium
+
+  * [TR181-Device]Bidirectional communication support between UBUS and IMTP
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 23 Jul 2024 07:51:01 +0000
+
 tr181-device (0.29.3) unstable; urgency=medium
 
   * - [amx] Failing to restart processes with init scripts

@@ -7,13 +7,8 @@
     // Application name
     name = "tr181-device";
 
-    // amxo parser config-options
-    import-dbg = false;
-
     // main files
     definition_file = "${name}_definition.odl";
-    usp_config = "${name}_usp.odl";
-    localagent_definition = "${name}_localagent.odl";
     defaults_dir = "defaults.d/";
 
     // Other options
@@ -45,14 +40,11 @@
     debugname = "SERIAL_TIMESTAMP";
 }
 
-#include "${usp_config}";
-
 import "mod-dmext.so";
 import "mod-dmproxy.so" as "proxy";
 import "${name}.so" as "tr181-device";
 
 include "${definition_file}";
-#include "${localagent_definition}";
 include "${defaults_dir}";
 
 %define {

@@ -9,6 +9,7 @@
         "Device.SelfTestDiagnostics()",
         "Device.Boot!",
         "Device.InterfaceStackNumberOfEntries",
+        "Device.ScheduleTimer",
         "Device.RootDataModelVersion"
     ];
 

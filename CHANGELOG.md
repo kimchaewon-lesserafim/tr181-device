@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.29.6 - 2024-09-24(15:45:36 +0000)
+
+### Other
+
+- - ScheduleTimer not registered with USP
+- - ScheduleTimer not registered with USP
+
 ## Release v0.29.5 - 2024-09-10(07:07:12 +0000)
 
 ### Other

@@ -7,9 +7,9 @@
         "Device.Reboot()",
         "Device.FactoryReset()",
         "Device.SelfTestDiagnostics()",
+        "Device.ScheduleTimer()",
         "Device.Boot!",
         "Device.InterfaceStackNumberOfEntries",
-        "Device.ScheduleTimer",
         "Device.RootDataModelVersion"
     ];
 

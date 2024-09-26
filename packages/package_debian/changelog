@@ -1,3 +1,10 @@
+tr181-device (0.29.7) unstable; urgency=medium
+
+  * - ScheduleTimer not registered with USP
+  * - ScheduleTimer not registered with USP
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 26 Sep 2024 11:45:32 +0000
+
 tr181-device (0.29.6) unstable; urgency=medium
 
   * - ScheduleTimer not registered with USP

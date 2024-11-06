@@ -274,9 +274,8 @@ void test_factory_reset_immediate_reboot(UNUSED void** state) {
 
     amxc_var_init(&test_args);
     amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
-    amxc_var_add_key(cstring_t, &test_args, "Reason", "planned");
-    amxc_var_add_key(cstring_t, &test_args, "Process", "LocalFactoryReset");
-    amxc_var_add_key(cstring_t, &test_args, "Custom", "Unknown");
+    amxc_var_add_key(cstring_t, &test_args, "Cause", "LocalFactoryReset");
+    amxc_var_add_key(cstring_t, &test_args, "Reason", "Initiated by Unknown");
     expect_check(__wrap_amxb_call, args, validate_args, &test_args);
 
     ret_status = _FactoryReset(object, NULL, NULL, NULL);
@@ -296,21 +295,21 @@ void test_factory_reset_reboot_via_callback(UNUSED void** state) {
     amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
     amxd_status_t ret_status = amxd_status_unknown_error;
 
-    remove("/usr/local/bin/mock_reboot");
-    remove("rb");
+    assert_int_equal(system("cp mock_reboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/mock_reboot"), 0);
 
     assert_non_null(object);
 
     amxc_var_init(&test_args);
     amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
-    amxc_var_add_key(cstring_t, &test_args, "Reason", "planned");
-    amxc_var_add_key(cstring_t, &test_args, "Process", "LocalFactoryReset");
-    amxc_var_add_key(cstring_t, &test_args, "Custom", "Unknown");
+    amxc_var_add_key(cstring_t, &test_args, "Cause", "LocalFactoryReset");
+    amxc_var_add_key(cstring_t, &test_args, "Reason", "Initiated by Unknown");
     expect_check(__wrap_amxb_call, args, validate_args, &test_args);
 
+    // factory reset = firstboot + reboot
     ret_status = _FactoryReset(object, NULL, NULL, NULL);
     assert_int_equal(access("fb", F_OK), 0);
-    assert_int_not_equal(access("rb", F_OK), 0);
+    assert_int_equal(access("rb", F_OK), 0);
     assert_int_equal(ret_status, amxd_status_ok);
 
     amxp_timers_enable(true);
@@ -335,13 +334,12 @@ void test_get_reboot_entries(UNUSED void** state) {
     amxc_var_init(&args);
     amxc_var_set_type(&args, AMXC_VAR_ID_HTABLE);
     amxc_var_add_key(cstring_t, &args, "Cause", "LocalReboot");
-    amxc_var_add_key(cstring_t, &args, "Reason", "This is a test Reason");
+    amxc_var_add_key(cstring_t, &args, "Reason", "Initiated by TR069");
 
     amxc_var_init(&test_args);
     amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
-    amxc_var_add_key(cstring_t, &test_args, "Reason", "planned");
-    amxc_var_add_key(cstring_t, &test_args, "Process", "LocalReboot");
-    amxc_var_add_key(cstring_t, &test_args, "Custom", "This is a test Reason");
+    amxc_var_add_key(cstring_t, &test_args, "Cause", "LocalReboot");
+    amxc_var_add_key(cstring_t, &test_args, "Reason", "Initiated by TR069");
 
     expect_check(__wrap_amxb_call, args, validate_args, &test_args);
 

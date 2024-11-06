@@ -63,9 +63,9 @@
 #include <setjmp.h>
 #include <sys/reboot.h>
 #include <cmocka.h>
+#include <amxc/amxc_macros.h>
 
-
-int reboot (int cmd);
+int reboot(int cmd);
 
 int reboot(int cmd) {
     assert_int_equal(cmd, RB_AUTOBOOT);

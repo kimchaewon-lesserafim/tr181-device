@@ -90,9 +90,17 @@
 #endif
 #define STR_EMPTY(_str) ((_str == NULL) || (_str[0] == '\0'))
 
+#define IS_REBOOT_CAUSE_VALID(cause) is_valid_args(reboot_causes, sizeof(reboot_causes) / sizeof(reboot_causes[0]), cause)
+#define IS_FACTORY_RESET_CAUSE_VALID(cause) is_valid_args(facreset_causes, sizeof(facreset_causes) / sizeof(facreset_causes[0]), cause)
+
 /**********************************************************
 * Type definitions
 **********************************************************/
+
+typedef enum {
+    REBOOT,
+    FACTORY_RESET
+} reboot_type_t;
 
 /**********************************************************
 * Variable declarations
@@ -121,44 +129,64 @@ const cstring_t facreset_causes[] = {
 /**********************************************************
 * Functions
 **********************************************************/
+
 /* Validate a cstring_t using an array of acceptable arguments */
-static amxd_status_t validate_arguments(const cstring_t valid_tab[], int sz,
-                                        const cstring_t arg) {
-    if(arg == NULL) {
-        return amxd_status_invalid_function_argument;
-    }
+static bool is_valid_args(const cstring_t valid_tab[], int sz, const cstring_t arg) {
+    bool is_valid = false;
 
+    when_null(arg, exit);
     for(int i = 0; i < sz; i++) {
-        if(strcmp(arg, valid_tab[i]) == 0) {
-            return amxd_status_ok;
-        }
+        when_true_status(strcmp(arg, valid_tab[i]) == 0, exit, is_valid = true);
     }
-
-    return amxd_status_invalid_function_argument;
+exit:
+    return is_valid;
 }
 
-static amxd_status_t add_reboot_entry(const cstring_t cause, const cstring_t reason) {
-    amxc_var_t entry_args;
-    amxb_bus_ctx_t* reboot_ctx = NULL;
-    amxd_status_t ret_status = amxd_status_ok;
+static amxd_status_t add_reboot_entry(reboot_type_t type, const cstring_t cause, const cstring_t reason) {
     int status = -1;
+    amxc_var_t entry_args;
+    amxb_bus_ctx_t* reboot_ctx = amxb_be_who_has("Reboot.Reboot.");
+    amxd_status_t ret_status = amxd_status_invalid_arg;
 
     amxc_var_init(&entry_args);
     amxc_var_set_type(&entry_args, AMXC_VAR_ID_HTABLE);
-    amxc_var_add_key(cstring_t, &entry_args, "Reason", "planned");
-    amxc_var_add_key(cstring_t, &entry_args, "Process", cause);
-    if(reason != NULL) {
-        amxc_var_add_key(cstring_t, &entry_args, "Custom", reason);
+
+    switch(type) {
+    case FACTORY_RESET:
+        if(STR_EMPTY(cause)) {
+            cause = "LocalFactoryReset";
+        } else {
+            when_false_trace(IS_FACTORY_RESET_CAUSE_VALID(cause), exit, ERROR, "Invalid argument (%s)", cause)
+        }
+        break;
+    case REBOOT:
+    default:
+        if(STR_EMPTY(cause)) {
+            cause = "LocalReboot";
+        } else {
+            when_false_trace(IS_REBOOT_CAUSE_VALID(cause), exit, ERROR, "Invalid argument (%s)", cause)
+        }
+        break;
     }
 
-    reboot_ctx = amxb_be_who_has("Reboot.Reboot.");
+    if(STR_EMPTY(reason)) {
+        reason = "Initiated by Unknown";
+    }
+
+    amxc_var_add_key(cstring_t, &entry_args, "Reason", reason);
+    amxc_var_add_key(cstring_t, &entry_args, "Cause", cause);
+
     status = amxb_call(reboot_ctx, "Reboot.", "reboot", &entry_args, NULL, 5);
     if(status != 0) {
         SAH_TRACEZ_ERROR(ME, "Failed to insert a new entry into Reboot.Reboot[] (%d)", status);
         ret_status = amxd_status_unknown_error;
+        goto exit;
     }
-    amxc_var_clean(&entry_args);
 
+    ret_status = amxd_status_ok;
+
+exit:
+    amxc_var_clean(&entry_args);
     return ret_status;
 }
 
@@ -197,29 +225,16 @@ static int reboot_device(void) {
 
 amxd_status_t _Reboot(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func,
                       amxc_var_t* args, UNUSED amxc_var_t* ret) {
+
     amxd_status_t ret_status = amxd_status_unknown_error;
     const cstring_t cause = GET_CHAR(args, "Cause");
     const cstring_t reason = GET_CHAR(args, "Reason");
 
-    /* Validate Cause arguments or apply defaults */
-    if(STR_EMPTY(cause)) {
-        cause = reboot_causes[0];
-    }
-    if(STR_EMPTY(reason)) {
-        reason = "Unknown";
-    }
-    ret_status = validate_arguments(reboot_causes, sizeof(reboot_causes) / sizeof(reboot_causes[0]), cause);
-    if(ret_status != amxd_status_ok) {
-        SAH_TRACEZ_ERROR(ME, "Invalid argument (%s)", cause);
-        goto out;
-    }
-    /* Add a Reboot.Reboot[] entry */
-    add_reboot_entry(cause, reason);
-
-    if(reboot_device() != 0) {
-        ret_status = amxd_status_unknown_error;
-    }
-out:
+    // Only handle this error, as the reboot service isn't always available.
+    when_true(add_reboot_entry(REBOOT, cause, reason) == amxd_status_invalid_arg, exit);
+    when_failed(reboot_device(), exit);
+    ret_status = amxd_status_ok;
+exit:
     return ret_status;
 }
 
@@ -232,49 +247,41 @@ amxd_status_t _SendBootEvent(UNUSED amxd_object_t* object, UNUSED amxd_function_
     return ret_status;
 }
 
+static int reset_hard(void) {
+    int status = -1;
+    amxp_subproc_t* proc = NULL;
+
+    amxp_subproc_new(&proc);
+#if CONFIG_SAH_AMX_TR181_DEVICE_RESET_HARD_ENABLE
+    amxp_subproc_start_wait(proc, 2000, (char*) "reset_hard", NULL);
+    SAH_TRACEZ_INFO(ME, "Factory_Reset execute reset_hard");
+#else
+    amxp_subproc_start_wait(proc, 2000, (char*) "firstboot", "-y", NULL);
+    SAH_TRACEZ_INFO(ME, "Factory_Reset execute firstboot");
+#endif
+
+    status = amxp_subproc_get_exitstatus(proc);
+    when_failed_trace(status, exit, ERROR, "Failed to execute factory reset command, with error code: (%i)", status);
+    status = 0;
+
+exit:
+    amxp_subproc_delete(&proc);
+    return status;
+}
+
 amxd_status_t _FactoryReset(UNUSED amxd_object_t* object, UNUSED amxd_function_t* func,
                             amxc_var_t* args, UNUSED amxc_var_t* ret) {
     amxd_status_t ret_status = amxd_status_unknown_error;
-    amxp_subproc_t* proc = NULL;
-    int status = -1;
     const cstring_t cause = GET_CHAR(args, "Cause");
     const cstring_t reason = GET_CHAR(args, "Reason");
 
-    if(STR_EMPTY(reason)) {
-        reason = "Unknown";
-    }
-    if(STR_EMPTY(cause)) {
-        cause = facreset_causes[0];
-    }
-    ret_status = validate_arguments(facreset_causes, sizeof(facreset_causes) / sizeof(facreset_causes[0]), cause);
-    if(ret_status != amxd_status_ok) {
-        SAH_TRACEZ_ERROR(ME, "Invalid argument (%s)", cause);
-        goto out;
-    }
-    add_reboot_entry(cause, reason);
-
-    amxp_subproc_new(&proc);
-    #if CONFIG_SAH_AMX_TR181_DEVICE_RESET_HARD_ENABLE
-    amxp_subproc_start_wait(proc, 2000, (char*) "reset_hard", NULL);
-    SAH_TRACEZ_INFO(ME, "Factory_Reset execute reset_hard");
-    #else
-    amxp_subproc_start_wait(proc, 2000, (char*) "firstboot", "-y", NULL);
-    SAH_TRACEZ_INFO(ME, "Factory_Reset execute firstboot");
-    #endif
-
-    //check if the command inside the amxp was successfully executed
-    status = amxp_subproc_get_exitstatus(proc);
-    if(status != 0) {
-        SAH_TRACEZ_ERROR(ME, "Failed to execute factory reset command, with error code: (%i)", status);
-    } else {
-        SAH_TRACEZ_INFO(ME, "Successfully executed factory reset");
-        if(reboot_device() != 0) {
-            SAH_TRACEZ_ERROR(ME, "Failed to reboot after successful factory reset. Try rebooting manually");
-        }
-        ret_status = amxd_status_ok;
-    }
-    amxp_subproc_delete(&proc);
-out:
+    // Only handle this error, as the reboot service isn't always available.
+    when_true(add_reboot_entry(FACTORY_RESET, cause, reason) == amxd_status_invalid_arg, exit);
+    when_failed(reset_hard(), exit);
+    SAH_TRACEZ_INFO(ME, "Successfully executed factory reset");
+    when_failed_trace(reboot_device(), exit, ERROR, "Failed to reboot after successful factory reset. Try rebooting manually");
+    ret_status = amxd_status_ok;
+exit:
     return ret_status;
 }
 

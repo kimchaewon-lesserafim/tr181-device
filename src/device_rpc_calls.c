@@ -83,11 +83,7 @@
 /**********************************************************
 * Macro definitions
 **********************************************************/
-#ifndef UNIT_TEST
-    #define RBCOMMAND "/sbin/reboot"
-#else
-    #define RBCOMMAND "mock_reboot"
-#endif
+#define RBCOMMAND "/sbin/reboot"
 #define STR_EMPTY(_str) ((_str == NULL) || (_str[0] == '\0'))
 
 #define IS_REBOOT_CAUSE_VALID(cause) is_valid_args(reboot_causes, sizeof(reboot_causes) / sizeof(reboot_causes[0]), cause)

@@ -90,6 +90,18 @@ static amxd_dm_t dm;
 static amxo_parser_t parser;
 static amxb_bus_ctx_t* bus_ctx = NULL;
 
+int __real_system(const char* cmd);
+int __wrap_system(const char* cmd);
+
+int __wrap_system(const char* cmd) {
+    if(strcmp(cmd, "/sbin/reboot") == 0) {
+        __real_system("mock_reboot");
+        return 0;
+    } else {
+        return __real_system(cmd);
+    }
+}
+
 amxp_subproc_t* __wrap_amxp_subproc_find(UNUSED const int pid);
 
 amxp_subproc_t* __wrap_amxp_subproc_find(UNUSED const int pid) {

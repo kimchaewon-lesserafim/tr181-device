@@ -11,7 +11,7 @@ run: $(OBJDIR)/
 	@rm -rf $(OBJDIR)/dummy_*
 	@rm -rf $(OBJDIR)/mock*
 
-clean: 
+clean:
 	rm -rf $(OBJDIR)
 	rm -rf $(OBJDIR)/$(COVERREPORT)
 	find .. -name "run_test" -delete

@@ -23,9 +23,9 @@ case $1 in
         $0 start
         ;;
     debuginfo)
-        process_debug_info ${datamodel_root}
+        process_debug_info ${datamodel_root} true 1
         ;;
     *)
-        echo "Usage : $0 [start|boot|stop|shutdown|debuginfo|restart]"
+        echo "Usage : $0 [start|boot|stop|shutdown|restart|debuginfo]"
         ;;
 esac

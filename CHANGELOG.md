@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.29.8 - 2024-12-04(08:12:43 +0000)
+
+### Other
+
+- - [device] remove the debug information for the whole DM
+
 ## Release v0.29.7 - 2024-09-26(11:45:31 +0000)
 
 ### Other

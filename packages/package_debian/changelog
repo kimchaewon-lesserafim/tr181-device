@@ -1,3 +1,9 @@
+tr181-device (0.29.8) unstable; urgency=medium
+
+  * - [device] remove the debug information for the whole DM
+
+ -- SAH bot <sahbot@softathome.com>  Wed, 04 Dec 2024 08:12:43 +0000
+
 tr181-device (0.29.7) unstable; urgency=medium
 
   * - ScheduleTimer not registered with USP

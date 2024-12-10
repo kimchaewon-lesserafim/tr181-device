@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.30.0 - 2024-12-10(11:54:52 +0000)
+
+### Changes
+
+- Reboot: Update module for compatibility with reboot service that implement TR-181 2.18
+
+### Other
+
+- [prpl][reboot-service] Implement TR-181 2.18 refactor Device.DeviceInfo.Reboots.{i}.Reason / add Device.DeviceInfo.Reboots.{i}.FirmwareUpdated (break compatibility)
+
 ## Release v0.29.8 - 2024-12-04(08:12:43 +0000)
 
 ### Other

@@ -31,10 +31,6 @@ else
 	CFLAGS += -Wstrict-prototypes -Wold-style-definition -Wnested-externs -std=c11
 endif
 
-ifeq ($(CONFIG_SAH_AMX_TR181_DEVICE_RESET_HARD_ENABLE),y)
-    CFLAGS += -DCONFIG_SAH_AMX_TR181_DEVICE_RESET_HARD_ENABLE
-endif
-
 LDFLAGS += $(STAGING_LIBDIR) \
            -shared -fPIC \
            -lamxc -lamxp -lamxd -lamxo -lamxm -lsahtrace

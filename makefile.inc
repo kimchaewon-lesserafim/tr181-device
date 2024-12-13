@@ -45,7 +45,3 @@ PROCMONDIR ?= $(PREFIX)lib/processmonitor/scripts
 
 # default config options
 CONFIG_SAH_AMX_TR181_DEVICE_ORDER ?= 41
-ifeq ($(DEFINE_ALL_BOOLEANS),y)
-CONFIG_SAH_AMX_TR181_DEVICE_RESET_HARD_ENABLE ?= y
-endif
-

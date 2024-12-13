@@ -1,0 +1,10 @@
+%config {
+    // reboot timeout in seconds: If a graceful shutdown does not finish after "reboot_timeout" seconds, a hard reboot is triggered
+    %global reboot_timeout = 300;
+
+    %global mod-dir = "/usr/lib/amx/${name}/modules";
+    %global reset_hard_path = "/usr/bin/reset_hard";
+
+    // Name convention of the getDebugInformation output - FIXED: default one by the script, SERIAL_TIMESTAMP: <serialNumber of device>_<timestamp>.tgz
+    %global debugname = "SERIAL_TIMESTAMP";
+}

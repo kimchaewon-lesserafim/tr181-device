@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.30.1 - 2025-01-13(13:07:15 +0000)
+
+### Other
+
+- - Device.FactoryReset() returns success but device is not factory resetting
+- adapt synt to prpl-foundation
+- - Device.FactoryReset() returns success but device is not factory resetting
+
 ## Release v0.30.0 - 2024-12-10(11:54:52 +0000)
 
 ### Changes

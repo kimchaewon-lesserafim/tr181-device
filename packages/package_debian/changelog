@@ -1,3 +1,11 @@
+tr181-device (0.30.1) unstable; urgency=medium
+
+  * - Device.FactoryReset() returns success but device is not factory resetting
+  * adapt synt to prpl-foundation
+  * - Device.FactoryReset() returns success but device is not factory resetting
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 13 Jan 2025 13:07:16 +0000
+
 tr181-device (0.30.0) unstable; urgency=medium
 
   * Reboot: Update module for compatibility with reboot service that implement TR-181 2.18

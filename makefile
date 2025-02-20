@@ -35,7 +35,6 @@ install: all
 	$(INSTALL) -D -p -m 0644 odl/extensions/00_device-device_mapping.odl $(DEST)/etc/amx/$(COMPONENT)/extensions/00_device-device_mapping.odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_definition.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_vars.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_vars.odl
-	$(INSTALL) -D -p -m 0644 odl/extensions/$(COMPONENT)_usp.odl $(DEST)/etc/amx/$(COMPONENT)/extensions/$(COMPONENT)_usp.odl
 	$(INSTALL) -d -m 0755 $(D)//etc/amx/$(COMPONENT)/defaults.d
 	$(INSTALL) -D -p -m 0644 odl/amx-processmonitor/test-tr181-device.odl $(DEST)/etc/amx/amx-processmonitor/defaults.d/00-test-tr181-device.odl
 	$(INSTALL) -D -p -m 0660 acl/admin/$(COMPONENT).json $(DEST)$(ACLDIR)/admin/$(COMPONENT).json
@@ -51,7 +50,6 @@ package: all
 	$(INSTALL) -D -p -m 0644 odl/extensions/00_device-device_mapping.odl $(PKGDIR)/etc/amx/$(COMPONENT)/extensions/00_device-device_mapping.odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_definition.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_vars.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_vars.odl
-	$(INSTALL) -D -p -m 0644 odl/extensions/$(COMPONENT)_usp.odl $(PKGDIR)/etc/amx/$(COMPONENT)/extensions/$(COMPONENT)_usp.odl
 	$(INSTALL) -d -m 0755 $(D)//etc/amx/$(COMPONENT)/defaults.d
 	$(INSTALL) -D -p -m 0644 odl/amx-processmonitor/test-tr181-device.odl $(PKGDIR)/etc/amx/amx-processmonitor/defaults.d/00-test-tr181-device.odl
 	$(INSTALL) -D -p -m 0660 acl/admin/$(COMPONENT).json $(PKGDIR)$(ACLDIR)/admin/$(COMPONENT).json
@@ -72,7 +70,6 @@ doc:
 	$(eval ODLFILES += odl/extensions/00_device-device_mapping.odl)
 	$(eval ODLFILES += odl/$(COMPONENT)_definition.odl)
 	$(eval ODLFILES += odl/$(COMPONENT)_vars.odl)
-	$(eval ODLFILES += odl/extensions/$(COMPONENT)_usp.odl)
 	$(eval ODLFILES += odl/amx-processmonitor/test-tr181-device.odl)
 
 	mkdir -p output/xml

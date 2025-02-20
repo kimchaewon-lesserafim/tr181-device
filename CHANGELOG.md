@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.30.2 - 2025-02-20(11:01:59 +0000)
+
+### Other
+
+- Unable to get objects via USP context
+
 ## Release v0.30.1 - 2025-01-13(13:07:15 +0000)
 
 ### Other

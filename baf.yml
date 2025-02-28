@@ -1,0 +1,121 @@
+name: tr181-device
+short_description: "TR-181 compatible Device plugin"
+long_description: ""
+
+type: plugin
+category: amx
+
+urls:
+  opensource: "https://gitlab.com/prpl-foundation/components/core/plugins/tr181-device"
+
+licenses:
+- name: "BSD-2-Clause-Patent"
+
+configs:
+  CONFIG_SAH_AMX_TR181_DEVICE:
+    super: True
+    default: y
+    type: bool
+    description: "Build a tr181 compatible device plugin"
+  CONFIG_SAH_AMX_TR181_DEVICE_ORDER:
+    depends: CONFIG_SAH_AMX_TR181_DEVICE
+    default: 41
+    type: int
+    description: "Start up order for the tr181 device plugin"
+  CONFIG_SAH_AMX_TR181_DEVICE_RESET_HARD_ENABLE:
+    depends: CONFIG_SAH_AMX_TR181_DEVICE
+    default: y
+    type: bool
+    description: "Custom using FactoryReset() rpc call reset_hard or firstboot -y"
+
+makefiles:
+  compile:
+    - directory: "src"
+    - directory: "mod-debug-info/src"
+  clean:
+    - directory: "src"
+    - directory: "test"
+    - directory: "mod-debug-info/src"
+  test:
+    - directory: "test"
+      target: "run"
+    - directory: "mod-debug-info/test"
+      target: "run"
+    - directory: "test"
+      target: "coverage"
+
+artifacts:
+- source: "output/$(MACHINE)/$(COMPONENT).so"
+  destination: "/usr/lib/amx/$(COMPONENT)/$(COMPONENT).so"
+  permissions: "0644"
+  version: False
+- source: "output/$(MACHINE)/mod-debug-info.so"
+  destination: "/usr/lib/amx/$(COMPONENT)/modules/mod-debug-info.so"
+  permissions: "0644"
+  version: False
+- source: "odl/$(COMPONENT).odl"
+  destination: "/etc/amx/$(COMPONENT)/$(COMPONENT).odl"
+  permissions: "0644"
+- source: "odl/extensions/00_device-device_mapping.odl"
+  destination: "/etc/amx/$(COMPONENT)/extensions/00_device-device_mapping.odl"
+  permissions: "0644"
+- source: "odl/$(COMPONENT)_definition.odl"
+  destination: "/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl"
+  permissions: "0644"
+- source: "odl/extensions/$(COMPONENT)_usp.odl"
+  destination: "/etc/amx/$(COMPONENT)/extensions/$(COMPONENT)_usp.odl"
+  permissions: "0644"
+- source: ""
+  destination: "/etc/amx/$(COMPONENT)/defaults.d/"
+
+- source: "odl/amx-processmonitor/test-tr181-device.odl"
+  destination: "/etc/amx/amx-processmonitor/defaults.d/00-test-tr181-device.odl"
+  permissions: "0644"
+
+- source: "acl/admin/$(COMPONENT).json"
+  destination: "$(ACLDIR)/admin/$(COMPONENT).json"
+  permissions: "0660"
+- source: "acl/cwmp/$(COMPONENT).json"
+  destination: "$(ACLDIR)/cwmp/$(COMPONENT).json"
+  permissions: "0660"
+- source: "$(BINDIR)/amxrt"
+  destination: "$(BINDIR)/$(COMPONENT)"
+  symbolic: "True"
+- source: "scripts/$(COMPONENT).sh"
+  destination: "$(INITDIR)/$(COMPONENT)"
+  permissions: "0755"
+  debug:
+    order: $(CONFIG_SAH_AMX_TR181_DEVICE_ORDER)
+  init:
+    start: $(CONFIG_SAH_AMX_TR181_DEVICE_ORDER)
+    stop: $(CONFIG_SAH_AMX_TR181_DEVICE_ORDER)
+
+dependencies:
+  compile:
+  - name: "libamxc"
+    min: "*"
+  - name: "libamxp"
+    min: "*"
+  - name: "libamxd"
+    min: "*"
+  - name: "libamxb"
+    min: "*"
+  - name: "libamxo"
+    min: "*"
+  - name: "libamxm"
+    min: "*"
+  - name: "libsahtrace"
+    min: "*"
+  - name: "mod-dmext"
+    min: "*"
+
+  runtime:
+  - name: "libamxc"
+  - name: "libamxp"
+  - name: "libamxd"
+  - name: "libamxb"
+  - name: "libsahtrace"
+  - name: "libamxo"
+  - name: "libamxm"
+  - name: "mod-dmext"
+  - name: "mod-dmproxy"

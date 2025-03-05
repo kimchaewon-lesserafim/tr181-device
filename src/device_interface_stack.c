@@ -134,6 +134,31 @@ exit:
     return ret;
 }
 
+static int is_dot(int c) {
+    return (c == '.') ? 1 : 0;
+}
+
+/**
+ * @brief Function to trim the trailing dot from a char string if there is one
+ * @param path char string containing the path that should have the dot removed
+ * @return returns pointer to a string buffer containing the path string without a trailing dot
+ * @note This function allocates memory to store the trimmed path. The memory needs to be freed using "free" if not needed anymore
+ */
+
+static char* trim_trailing_dot(const char* path) {
+    amxc_string_t trimmed_path;
+    char* rv = NULL;
+
+    amxc_string_init(&trimmed_path, 0);
+    when_str_empty_trace(path, exit, ERROR, "No path given to trim");
+    amxc_string_setf(&trimmed_path, "%s", path);
+    amxc_string_trimr(&trimmed_path, is_dot);
+exit:
+    rv = amxc_string_take_buffer(&trimmed_path);
+    amxc_string_clean(&trimmed_path);
+    return rv;
+}
+
 static void device_handle_interface_stack_event_link_cb(UNUSED const char* const sig_name,
                                                         const amxc_var_t* const data,
                                                         UNUSED void* const priv) {
@@ -141,6 +166,8 @@ static void device_handle_interface_stack_event_link_cb(UNUSED const char* const
     amxd_trans_t trans;
     const cstring_t higher_layer = NULL;
     const cstring_t lower_layer = NULL;
+    cstring_t new_higher_layer = NULL;
+    cstring_t new_lower_layer = NULL;
     const cstring_t higher_alias = NULL;
     const cstring_t lower_alias = NULL;
     amxd_object_t* inst = NULL;
@@ -157,7 +184,10 @@ static void device_handle_interface_stack_event_link_cb(UNUSED const char* const
     when_str_empty_trace(higher_alias, exit, ERROR, "Failed to find the higher alias param");
     when_str_empty_trace(lower_alias, exit, ERROR, "Failed to find the lower alias param");
 
-    inst = amxd_dm_findf(device_get_dm(), "%s[HigherLayer == '%s' && LowerLayer == '%s' && HigherAlias == '%s' && LowerAlias == '%s'].", INTERFACE_STACK_OBJECT, higher_layer, lower_layer, higher_alias, lower_alias);
+    new_higher_layer = trim_trailing_dot(higher_layer);
+    new_lower_layer = trim_trailing_dot(lower_layer);
+
+    inst = amxd_dm_findf(device_get_dm(), "%s[HigherLayer == '%s' && LowerLayer == '%s' && HigherAlias == '%s' && LowerAlias == '%s'].", INTERFACE_STACK_OBJECT, new_higher_layer, new_lower_layer, higher_alias, lower_alias);
     when_not_null(inst, exit); // an instance with the same parameters already exists, ignore it
 
     amxd_trans_init(&trans);
@@ -165,8 +195,8 @@ static void device_handle_interface_stack_event_link_cb(UNUSED const char* const
     amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
     amxd_trans_add_inst(&trans, 0, NULL);
 
-    amxd_trans_set_value(cstring_t, &trans, "HigherLayer", higher_layer);
-    amxd_trans_set_value(cstring_t, &trans, "LowerLayer", lower_layer);
+    amxd_trans_set_value(cstring_t, &trans, "HigherLayer", new_higher_layer);
+    amxd_trans_set_value(cstring_t, &trans, "LowerLayer", new_lower_layer);
     amxd_trans_set_value(cstring_t, &trans, "HigherAlias", higher_alias);
     amxd_trans_set_value(cstring_t, &trans, "LowerAlias", lower_alias);
 
@@ -174,6 +204,8 @@ static void device_handle_interface_stack_event_link_cb(UNUSED const char* const
     amxd_trans_clean(&trans);
     when_failed_trace(status, exit, ERROR, "Failed to create an interface stack instance");
 exit:
+    free(new_higher_layer);
+    free(new_lower_layer);
     return;
 }
 
@@ -185,6 +217,8 @@ static void device_handle_interface_stack_event_unlink_cb(UNUSED const char* con
     amxd_object_t* inst = NULL;
     const cstring_t higher_layer = NULL;
     const cstring_t lower_layer = NULL;
+    cstring_t new_higher_layer = NULL;
+    cstring_t new_lower_layer = NULL;
     const cstring_t higher_alias = NULL;
     const cstring_t lower_alias = NULL;
 
@@ -200,7 +234,10 @@ static void device_handle_interface_stack_event_unlink_cb(UNUSED const char* con
     when_str_empty_trace(higher_alias, exit, ERROR, "Failed to find the higher alias param");
     when_str_empty_trace(lower_alias, exit, ERROR, "Failed to find the lower alias param");
 
-    inst = amxd_dm_findf(device_get_dm(), "%s[HigherLayer == '%s' && LowerLayer == '%s' && HigherAlias == '%s' && LowerAlias == '%s'].", INTERFACE_STACK_OBJECT, higher_layer, lower_layer, higher_alias, lower_alias);
+    new_higher_layer = trim_trailing_dot(higher_layer);
+    new_lower_layer = trim_trailing_dot(lower_layer);
+
+    inst = amxd_dm_findf(device_get_dm(), "%s[HigherLayer == '%s' && LowerLayer == '%s' && HigherAlias == '%s' && LowerAlias == '%s'].", INTERFACE_STACK_OBJECT, new_higher_layer, new_lower_layer, higher_alias, lower_alias);
     when_null_trace(inst, exit, ERROR, "Received an unlink event, but the instance that needs to be linked cannot be found");
 
     amxd_trans_init(&trans);
@@ -212,6 +249,8 @@ static void device_handle_interface_stack_event_unlink_cb(UNUSED const char* con
     amxd_trans_clean(&trans);
     when_failed_trace(status, exit, ERROR, "Failed to remove an interface stack instance");
 exit:
+    free(new_higher_layer);
+    free(new_lower_layer);
     return;
 }
 

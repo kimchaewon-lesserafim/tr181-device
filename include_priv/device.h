@@ -100,7 +100,7 @@ amxb_bus_ctx_t* device_get_ctx(void);
 amxo_parser_t* device_get_parser(void);
 int device_get_timeout(void);
 amxd_dm_t* device_get_dm(void);
-const char* device_get_reset_hard_path(void);
+const char* device_get_factory_reset_cmd(void);
 
 int _device_main(int reason,
                  amxd_dm_t* dm,

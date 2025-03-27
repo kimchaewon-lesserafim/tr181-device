@@ -3,7 +3,9 @@
     %global reboot_timeout = 300;
 
     %global mod-dir = "/usr/lib/amx/${name}/modules";
-    %global reset_hard_path = "/usr/bin/reset_hard";
+
+    // For each board it's needed to fill the correct reset hard/factory reset command (maximum of 10 arguments is allowed)
+    %global factory_reset_cmd = "";
 
     // Name convention of the getDebugInformation output - FIXED: default one by the script, SERIAL_TIMESTAMP: <serialNumber of device>_<timestamp>.tgz
     %global debugname = "SERIAL_TIMESTAMP";

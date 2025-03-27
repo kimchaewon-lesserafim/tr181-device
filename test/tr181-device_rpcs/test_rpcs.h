@@ -64,10 +64,13 @@
 #define __TEST_RPCS_H__
 
 int test_setup(void** state);
+int test_setup_custom_reset(void** state);
 int test_teardown(void** state);
 
 void test_can_send_boot_event(void** state);
 void test_factory_reset_immediate_reboot(void** state);
 void test_factory_reset_reboot_via_callback(void** state);
+void test_factory_reset_with_reset_hard(void** state);
+void test_factory_reset_with_config(void** state);
 void test_get_reboot_entries(void** state);
 #endif

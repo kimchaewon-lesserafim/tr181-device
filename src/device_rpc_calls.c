@@ -89,8 +89,11 @@
 #define IS_REBOOT_CAUSE_VALID(cause) is_valid_args(reboot_causes, sizeof(reboot_causes) / sizeof(reboot_causes[0]), cause)
 #define IS_FACTORY_RESET_CAUSE_VALID(cause) is_valid_args(facreset_causes, sizeof(facreset_causes) / sizeof(facreset_causes[0]), cause)
 
-#define CMD_RESET_HARD "reset_hard"
-#define CMD_FIRSTBOOT "firstboot"
+#define DEFAULT_RESET_HARD_PATH "/usr/bin/reset_hard" // for backward compatibility, not used if factory_reset_cmd is defined in the odl config
+#define DEFAULT_CMD_RESET_HARD "reset_hard"           // for backward compatibility, not used if factory_reset_cmd is defined in the odl config
+#define DEFAULT_CMD_FIRSTBOOT "firstboot -y"          // for backward compatibility, not used if factory_reset_cmd is defined in the odl config
+#define MAX_CMD_ARGS 10                               // Define a reasonable limit for command line arguments
+#define ARGS_ARRAY_SIZE MAX_CMD_ARGS + 2              // +1 (command) + 1 NULL termination = +2
 
 /**********************************************************
 * Type definitions
@@ -246,33 +249,62 @@ amxd_status_t _SendBootEvent(UNUSED amxd_object_t* object, UNUSED amxd_function_
     return ret_status;
 }
 
-static const cstring_t reset_hard_command(bool use_reset_hard) {
+static const cstring_t default_factory_reset_cmd(bool use_reset_hard) {
     if(use_reset_hard) {
-        return CMD_RESET_HARD;
+        return DEFAULT_CMD_RESET_HARD;
     } else {
-        return CMD_FIRSTBOOT;
+        return DEFAULT_CMD_FIRSTBOOT;
     }
 }
 
-static int reset_hard(void) {
+static int factory_reset(void) {
     int status = -1;
     amxp_subproc_t* proc = NULL;
-    const cstring_t cmd = NULL;
+    amxc_string_t debug_str;
+    bool use_commmand_config = false;
     bool use_reset_hard = false;
-    const cstring_t filename = device_get_reset_hard_path();
+    const cstring_t cmd_config = device_get_factory_reset_cmd();
+    const cstring_t cmd = NULL;
+    char* args[ARGS_ARRAY_SIZE];
+    char buffer[256];            // Buffer to store a mutable copy of cmd
+    char* token = NULL;
+    int argc = 0;
 
-    if((STRING_EMPTY(filename) == false) && (access(filename, F_OK) == 0)) {
+    amxc_string_init(&debug_str, 0);
+
+    if(!STRING_EMPTY(cmd_config)) {
+        use_commmand_config = true;
+    }
+
+    if(access(DEFAULT_RESET_HARD_PATH, F_OK) == 0) {
         use_reset_hard = true;
     }
 
-    cmd = reset_hard_command(use_reset_hard);
-    amxp_subproc_new(&proc);
-    SAH_TRACEZ_INFO(ME, "Factory_Reset execute %s", cmd);
-    if(use_reset_hard) {
-        amxp_subproc_start_wait(proc, 2000, (char*) cmd, NULL);
-    } else {
-        amxp_subproc_start_wait(proc, 2000, (char*) cmd, "-y", NULL);
+    cmd = use_commmand_config ? cmd_config : default_factory_reset_cmd(use_reset_hard);
+
+    for(size_t i = 0; i < ARGS_ARRAY_SIZE; i++) {
+        args[i] = NULL;
     }
+
+    strncpy(buffer, cmd, sizeof(buffer) - 1);
+    buffer[sizeof(buffer) - 1] = '\0';
+    token = strtok(buffer, " ");
+    argc = 0;
+    while(token != NULL && argc < ARGS_ARRAY_SIZE - 1) {
+        args[argc++] = token;
+        token = strtok(NULL, " ");
+    }
+
+    amxc_string_setf(&debug_str, "Factory_Reset execute args = '%s'", args[0]);
+    for(size_t i = 1; i < ARGS_ARRAY_SIZE; i++) {
+        if(!STRING_EMPTY(args[i])) {
+            amxc_string_appendf(&debug_str, " , '%s'", args[i]);
+        }
+    }
+
+    amxp_subproc_new(&proc);
+    SAH_TRACEZ_INFO(ME, "%s", amxc_string_get(&debug_str, 0));
+    amxp_subproc_vstart_wait(proc, 2000, args);
 
     status = amxp_subproc_get_exitstatus(proc);
     when_failed_trace(status, exit, ERROR, "Failed to execute factory reset command '%s', with error code: (%i)", cmd, status);
@@ -280,6 +312,7 @@ static int reset_hard(void) {
 
 exit:
     amxp_subproc_delete(&proc);
+    amxc_string_clean(&debug_str);
     return status;
 }
 
@@ -291,7 +324,7 @@ amxd_status_t _FactoryReset(UNUSED amxd_object_t* object, UNUSED amxd_function_t
 
     // Only handle this error, as the reboot service isn't always available.
     when_true(add_reboot_entry(FACTORY_RESET, cause, reason) == amxd_status_invalid_arg, exit);
-    when_failed(reset_hard(), exit);
+    when_failed(factory_reset(), exit);
     SAH_TRACEZ_INFO(ME, "Successfully executed factory reset");
     when_failed_trace(reboot_device(), exit, ERROR, "Failed to reboot after successful factory reset. Try rebooting manually");
     ret_status = amxd_status_ok;

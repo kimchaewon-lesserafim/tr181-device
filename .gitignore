@@ -3,3 +3,7 @@
 **/yocto/*
 **/run_test
 .*.swp
+fb
+rb
+frb
+reset_hard

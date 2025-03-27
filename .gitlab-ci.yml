@@ -1,7 +1,7 @@
 variables:
   BUILD_DEPS: libamxc libamxd libamxp libamxb libamxo libamxm libmnl-dev sah-lib-sahtrace-dev mod-dmext
-  TEST_DEPS: libamxj libyajl-dev
   BUILD_TARGET: tr181-device
+  TEST_DEPS: "$COMPONENT_DEPS_DIR/libamxut $COMPONENT_DEPS_DIR/amxb-dummy"
 
 include:
   - remote: 'https://gitlab.com/soft.at.home/ci/gitlab-ci/raw/main/ambiorix-default-pipeline.yml'

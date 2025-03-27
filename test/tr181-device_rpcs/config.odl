@@ -1,0 +1,10 @@
+%config {
+    import-dirs = [
+        ".",
+        "/usr/lib/amx/modules"
+    ];
+    reboot_timeout = 3;
+    mod-dir = "/usr/lib/amx/${name}/modules";
+    factory_reset_cmd = "";
+    debugname = "SERIAL_TIMESTAMP";
+}

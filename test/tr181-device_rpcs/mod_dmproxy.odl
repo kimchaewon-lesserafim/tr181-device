@@ -60,18 +60,8 @@
 **
 ****************************************************************************/
 
-%config {
-    import-dirs = [
-        ".",
-        "/usr/lib/amx/modules"
-    ];
-    reboot_timeout = 3;
-}
-
-
 import "mod-dmproxy.so" as "proxy";
 
-include "../../odl/tr181-device_vars.odl";
 include "../../odl/tr181-device_definition.odl";
 
 %define {

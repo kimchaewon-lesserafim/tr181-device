@@ -1,3 +1,0 @@
-#!/bin/sh
-# Mock script for firstboot command
-touch fb

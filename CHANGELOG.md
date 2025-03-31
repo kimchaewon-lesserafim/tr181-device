@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.1 - 2025-03-31(15:45:54 +0000)
+
+### Other
+
+- - Device.FactoryReset() returns success but device is not factory resetting
+
 ## Release v1.0.0 - 2025-03-31(09:47:14 +0000)
 
 ### Other

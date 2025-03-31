@@ -1,3 +1,9 @@
+tr181-device (1.0.0) unstable; urgency=medium
+
+  * [Plugin][tr181-device] Jenkins tests are failing with prefix changes done
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 31 Mar 2025 09:47:14 +0000
+
 tr181-device (0.31.0) unstable; urgency=medium
 
   * [Terminating dot][tr181] fix InterfaceStack

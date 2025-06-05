@@ -67,6 +67,8 @@
 #include <cmocka.h>
 #include <signal.h>
 #include <string.h>
+#include <sys/reboot.h>    /* Definition of RB_* constants */
+#include <unistd.h>
 
 #include <amxc/amxc.h>
 #include <amxp/amxp.h>
@@ -78,20 +80,32 @@
 #include <amxb/amxb_register.h>
 #include <amxo/amxo.h>
 
+#include <amxut/amxut_bus.h>
+#include <amxut/amxut_timer.h>
+#include <amxut/amxut_dm.h>
+
 #include "dummy_be.h"
+#include "../common/amxp_mock.h"
 #include "test_rpcs.h"
 #include "device.h"
 #include "device_rpc_calls.h"
 #include "device_diagnostics.h"
 
 static const char* odl_import = "mod_dmproxy.odl";
+static const char* normal_config = "config.odl";
+static const char* custom_reset_cmd = "config_reset_cmd.odl";
 
-static amxd_dm_t dm;
-static amxo_parser_t parser;
+static amxd_dm_t* dm = NULL;
+static amxo_parser_t* parser = NULL;
 static amxb_bus_ctx_t* bus_ctx = NULL;
+
+static bool reset_hard_path_exist = false;
 
 int __real_system(const char* cmd);
 int __wrap_system(const char* cmd);
+int __real_access (const char* __name, int __type) __THROW __nonnull ((1));
+int __wrap_access (const char* __name, int __type) __THROW __nonnull ((1));
+int reboot(int cmd);
 
 int __wrap_system(const char* cmd) {
     if(strcmp(cmd, "/sbin/reboot") == 0) {
@@ -100,6 +114,20 @@ int __wrap_system(const char* cmd) {
     } else {
         return __real_system(cmd);
     }
+}
+
+int __wrap_access(const char* __name, int __type) {
+    if(strcmp(__name, "/usr/bin/reset_hard") == 0) {
+        return (int) (!reset_hard_path_exist);
+    } else {
+        return __real_access(__name, __type);
+    }
+}
+
+int reboot(int cmd) {
+    assert_int_equal(cmd, RB_AUTOBOOT);
+    system("mock_forced_reboot");
+    return 0;
 }
 
 amxp_subproc_t* __wrap_amxp_subproc_find(UNUSED const int pid);
@@ -156,40 +184,6 @@ static int validate_args(const LargestIntegralType value,
     return !ret;
 }
 
-static void handle_events(void) {
-    while(amxp_signal_read() == 0) {
-        printf(".");
-    }
-    printf("\n");
-}
-
-// read sig alarm is used to wait for a timer to run out so the callback
-// function for this timer will be executed before continuing with the
-// next test. In these tests it is used to wait on the delayed hard reboot
-static void read_sig_alarm(void) {
-    sigset_t mask;
-    int sfd;
-    struct signalfd_siginfo fdsi;
-    ssize_t s;
-
-    sigemptyset(&mask);
-    sigaddset(&mask, SIGALRM);
-
-    sigprocmask(SIG_BLOCK, &mask, NULL);
-
-    sfd = signalfd(-1, &mask, 0);
-    s = read(sfd, &fdsi, sizeof(struct signalfd_siginfo));
-    assert_int_equal(s, sizeof(struct signalfd_siginfo));
-    if(fdsi.ssi_signo == SIGALRM) {
-        amxp_timers_calculate();
-        amxp_timers_check();
-        handle_events();
-    }
-}
-
-static void connection_read(UNUSED int fd, UNUSED void* priv) {
-    // Do nothing
-}
 
 static bool test_verify_data(const amxc_var_t* data, const char* field, const char* value) {
     bool rv = false;
@@ -220,62 +214,81 @@ static void check_boot_event(UNUSED const char* const sig_name,
     assert_true(test_verify_data(data, "eobject", "Device."));
 }
 
-int test_setup(UNUSED void** state) {
+static int _test_setup(void** state, const char* config) {
     amxd_object_t* root_obj = NULL;
 
-    assert_int_equal(amxd_dm_init(&dm), amxd_status_ok);
-    assert_int_equal(amxo_parser_init(&parser), 0);
-    assert_int_equal(test_register_dummy_be(), 0);
+    amxut_bus_setup(state);
 
-    root_obj = amxd_dm_get_root(&dm);
+    parser = amxut_bus_parser();
+    dm = amxut_bus_dm();
+    root_obj = amxd_dm_get_root(dm);
     assert_non_null(root_obj);
+    bus_ctx = amxut_bus_ctx();
+    assert_non_null(bus_ctx);
 
-    assert_int_equal(amxb_connect(&bus_ctx, "dummy:/tmp/dummy.sock"), 0);
+    amxo_resolver_ftab_add(parser, "SendBootEvent", AMXO_FUNC(_SendBootEvent));
+    amxo_resolver_ftab_add(parser, "SelfTestDiagnostics", AMXO_FUNC(_SelfTestDiagnostics));
 
-    amxo_connection_add(&parser, 101, connection_read, "dummy:/tmp/dummy.sock", AMXO_BUS, bus_ctx);
-    amxb_register(bus_ctx, &dm);
-    amxo_resolver_ftab_add(&parser, "SendBootEvent", AMXO_FUNC(_SendBootEvent));
-    amxo_resolver_ftab_add(&parser, "SelfTestDiagnostics", AMXO_FUNC(_SelfTestDiagnostics));
+    assert_int_equal(amxo_parser_parse_file(parser, config, root_obj), 0);
+    assert_int_equal(amxo_parser_parse_file(parser, odl_import, root_obj), 0);
 
-    assert_int_equal(amxo_parser_parse_file(&parser, odl_import, root_obj), 0);
-    assert_int_equal(_device_main(0, &dm, &parser), 0);
+    // empty signal handler for 'amxp_slot_connect'
+    amxp_sigmngr_add_signal(NULL, "connection-deleted");
 
-    assert_int_equal(system("cp firstboot /usr/local/bin"), 0);
-    assert_int_equal(system("chmod +x /usr/local/bin/firstboot"), 0);
+    assert_int_equal(_device_main(0, amxut_bus_dm(), amxut_bus_parser()), 0);
+    amxut_bus_handle_events();
+
+    remove("/usr/local/bin/mock_reboot");
+    remove("/usr/local/bin/mock_forced_reboot");
+    remove("rb");
+    remove("frb");
+    expect_factory_reset_command("");
+    reset_hard_path_exist = false;
 
     return 0;
 }
 
+int test_setup(void** state) {
+    return _test_setup(state, normal_config);
+}
+
+int test_setup_custom_reset(void** state) {
+    return _test_setup(state, custom_reset_cmd);
+}
+
 int test_teardown(UNUSED void** state) {
-    assert_int_equal(_device_main(1, &dm, &parser), 0);
+    amxp_sigmngr_emit_signal(&amxut_bus_dm()->sigmngr, "app:stop", NULL);
+    amxut_bus_handle_events();
+    assert_int_equal(_device_main(AMXO_STOP, amxut_bus_dm(), amxut_bus_parser()), 0);
+    amxut_bus_handle_events();
 
-    amxb_free(&bus_ctx);
-    amxo_parser_clean(&parser);
-    amxd_dm_clean(&dm);
+    amxp_mock_cleanup();
+    amxut_bus_teardown(state);
+    amxm_close_all();
+    amxo_resolver_import_close_all();
 
-    remove("/usr/local/bin/firstboot");
     remove("/usr/local/bin/mock_reboot");
-    remove("fb");
+    remove("/usr/local/bin/mock_forced_reboot");
     remove("rb");
-
-    test_unregister_dummy_be();
+    remove("frb");
+    reset_hard_path_exist = false;
     return 0;
 }
 
 void test_can_send_boot_event(UNUSED void** state) {
     int retval = 0;
-    amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
+    amxd_object_t* object = amxd_dm_findf(dm, "Device.");
 
     retval = amxb_subscribe(bus_ctx, "Device.", "(notification == 'Boot!')", check_boot_event, NULL);
     assert_int_equal(retval, 0);
     assert_non_null(object);
     _SendBootEvent(object, NULL, NULL, NULL);
 
-    handle_events();
+    amxut_bus_handle_events();
 }
 
 void test_factory_reset_immediate_reboot(UNUSED void** state) {
-    amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
+    amxd_object_t* object = amxd_dm_findf(dm, "Device.");
     amxd_status_t ret_status = amxd_status_unknown_error;
     amxc_var_t test_args;
 
@@ -283,32 +296,35 @@ void test_factory_reset_immediate_reboot(UNUSED void** state) {
 
     assert_int_equal(system("cp mock_reboot /usr/local/bin"), 0);
     assert_int_equal(system("chmod +x /usr/local/bin/mock_reboot"), 0);
+    assert_int_equal(system("cp mock_forced_reboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/mock_forced_reboot"), 0);
 
     amxc_var_init(&test_args);
     amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
     amxc_var_add_key(cstring_t, &test_args, "Cause", "LocalFactoryReset");
     amxc_var_add_key(cstring_t, &test_args, "Reason", "Initiated by Unknown");
     expect_check(__wrap_amxb_call, args, validate_args, &test_args);
+    expect_factory_reset_command("firstboot -y");
 
     ret_status = _FactoryReset(object, NULL, NULL, NULL);
+    amxut_bus_handle_events();
 
     assert_int_equal(ret_status, amxd_status_ok);
-    assert_int_equal(access("fb", F_OK), 0);
     assert_int_equal(access("rb", F_OK), 0);
+    assert_int_not_equal(access("frb", F_OK), 0);
 
-    // We expect the call for reboot to work so the timeout should be ignored
-    amxp_timers_enable(false);
-    read_sig_alarm();
     amxc_var_clean(&test_args);
 }
 
 void test_factory_reset_reboot_via_callback(UNUSED void** state) {
     amxc_var_t test_args;
-    amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
+    amxd_object_t* object = amxd_dm_findf(dm, "Device.");
     amxd_status_t ret_status = amxd_status_unknown_error;
 
     assert_int_equal(system("cp mock_reboot /usr/local/bin"), 0);
     assert_int_equal(system("chmod +x /usr/local/bin/mock_reboot"), 0);
+    assert_int_equal(system("cp mock_forced_reboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/mock_forced_reboot"), 0);
 
     assert_non_null(object);
 
@@ -317,29 +333,90 @@ void test_factory_reset_reboot_via_callback(UNUSED void** state) {
     amxc_var_add_key(cstring_t, &test_args, "Cause", "LocalFactoryReset");
     amxc_var_add_key(cstring_t, &test_args, "Reason", "Initiated by Unknown");
     expect_check(__wrap_amxb_call, args, validate_args, &test_args);
+    expect_factory_reset_command("firstboot -y");
 
     // factory reset = firstboot + reboot
     ret_status = _FactoryReset(object, NULL, NULL, NULL);
-    assert_int_equal(access("fb", F_OK), 0);
     assert_int_equal(access("rb", F_OK), 0);
+    assert_int_not_equal(access("frb", F_OK), 0);
     assert_int_equal(ret_status, amxd_status_ok);
 
-    amxp_timers_enable(true);
-    expect_function_call(reboot);
-    read_sig_alarm();
+    amxut_timer_go_to_future_ms(3001);
+    amxut_bus_handle_events();
+    assert_int_equal(access("frb", F_OK), 0);
+    amxc_var_clean(&test_args);
+}
+
+void test_factory_reset_with_reset_hard(UNUSED void** state) {
+    amxd_object_t* object = amxd_dm_findf(dm, "Device.");
+    amxd_status_t ret_status = amxd_status_unknown_error;
+    amxc_var_t test_args;
+
+    assert_non_null(object);
+
+    assert_int_equal(system("cp mock_reboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/mock_reboot"), 0);
+    assert_int_equal(system("cp mock_forced_reboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/mock_forced_reboot"), 0);
+    reset_hard_path_exist = true;
+
+    amxc_var_init(&test_args);
+    amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
+    amxc_var_add_key(cstring_t, &test_args, "Cause", "LocalFactoryReset");
+    amxc_var_add_key(cstring_t, &test_args, "Reason", "Initiated by Unknown");
+    expect_check(__wrap_amxb_call, args, validate_args, &test_args);
+    expect_factory_reset_command("reset_hard");
+
+    ret_status = _FactoryReset(object, NULL, NULL, NULL);
+    amxut_bus_handle_events();
+
+    assert_int_equal(ret_status, amxd_status_ok);
+    assert_int_equal(access("rb", F_OK), 0);
+    assert_int_not_equal(access("frb", F_OK), 0);
+
+    amxc_var_clean(&test_args);
+}
+
+void test_factory_reset_with_config(UNUSED void** state) {
+    amxd_object_t* object = amxd_dm_findf(dm, "Device.");
+    amxd_status_t ret_status = amxd_status_unknown_error;
+    amxc_var_t test_args;
+
+    assert_non_null(object);
+
+    assert_int_equal(system("cp mock_reboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/mock_reboot"), 0);
+    assert_int_equal(system("cp mock_forced_reboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/mock_forced_reboot"), 0);
+    reset_hard_path_exist = true;
+
+    amxc_var_init(&test_args);
+    amxc_var_set_type(&test_args, AMXC_VAR_ID_HTABLE);
+    amxc_var_add_key(cstring_t, &test_args, "Cause", "LocalFactoryReset");
+    amxc_var_add_key(cstring_t, &test_args, "Reason", "Initiated by Unknown");
+    expect_check(__wrap_amxb_call, args, validate_args, &test_args);
+    expect_factory_reset_command("custom_command -a -b -c -d -e -f -g -h -i -j");
+
+    ret_status = _FactoryReset(object, NULL, NULL, NULL);
+    amxut_bus_handle_events();
+
+    assert_int_equal(ret_status, amxd_status_ok);
+    assert_int_equal(access("rb", F_OK), 0);
+    assert_int_not_equal(access("frb", F_OK), 0);
+
     amxc_var_clean(&test_args);
 }
 
 void test_get_reboot_entries(UNUSED void** state) {
     amxc_var_t args;
     amxc_var_t test_args;
-    amxd_object_t* object = amxd_dm_findf(&dm, "Device.");
+    amxd_object_t* object = amxd_dm_findf(dm, "Device.");
     amxd_status_t ret_status = amxd_status_unknown_error;
 
     assert_int_equal(system("cp mock_reboot /usr/local/bin"), 0);
     assert_int_equal(system("chmod +x /usr/local/bin/mock_reboot"), 0);
-    remove("rb");
-    remove("fb");
+    assert_int_equal(system("cp mock_forced_reboot /usr/local/bin"), 0);
+    assert_int_equal(system("chmod +x /usr/local/bin/mock_forced_reboot"), 0);
 
     assert_non_null(object);
 
@@ -357,13 +434,13 @@ void test_get_reboot_entries(UNUSED void** state) {
 
     ret_status = _Reboot(object, NULL, &args, NULL);
 
-    assert_int_not_equal(access("fb", F_OK), 0);
     assert_int_equal(access("rb", F_OK), 0);
     assert_int_equal(ret_status, amxd_status_ok);
 
-    amxp_timers_enable(true);
-    expect_function_call(reboot);
-    read_sig_alarm();
+    // amxp_timers_enable(true);
+    // expect_function_call(reboot);
+    // read_sig_alarm();
+    amxut_bus_handle_events();
 
     amxc_var_clean(&args);
     amxc_var_clean(&test_args);

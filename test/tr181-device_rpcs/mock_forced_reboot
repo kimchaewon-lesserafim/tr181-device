@@ -1,0 +1,3 @@
+#!/bin/sh
+# Mock script for reboot(RB_AUTOBOOT)
+touch frb

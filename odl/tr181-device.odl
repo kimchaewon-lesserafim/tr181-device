@@ -31,20 +31,13 @@
         register-on-start-event = true,
         use-async-handlers = true
     };
-
-    // reboot timeout in seconds: If a graceful shutdown does not finish after "reboot_timeout" seconds, a hard reboot is triggered
-    reboot_timeout = 300;
-
-    mod-dir = "/usr/lib/amx/${name}/modules";
-
-    // Name convention of the getDebugInformation output - FIXED: default one by the script, SERIAL_TIMESTAMP: <serialNumber of device>_<timestamp>.tgz
-    debugname = "SERIAL_TIMESTAMP";
 }
 
 import "mod-dmext.so";
 import "mod-dmproxy.so" as "proxy";
 import "${name}.so" as "tr181-device";
 
+include "${name}_vars.odl";
 include "${definition_file}";
 include "${defaults_dir}";
 

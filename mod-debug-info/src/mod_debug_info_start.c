@@ -75,7 +75,6 @@
 #include "device_diagnostics.h"
 #include "mod_debug_info.h"
 
-#define STRING_IS_NULL(x)   ((x) == NULL) || (strcmp(x, "(null)") == 0)
 // module trace zone
 #define ME "mod-debug"
 

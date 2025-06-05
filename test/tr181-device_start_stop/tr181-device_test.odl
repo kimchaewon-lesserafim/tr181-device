@@ -74,6 +74,7 @@
 
 import "mod-dmproxy.so" as "proxy";
 
+include "../../odl/tr181-device_vars.odl";
 include "../../odl/tr181-device_definition.odl";
 
 %define {

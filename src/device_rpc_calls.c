@@ -89,6 +89,9 @@
 #define IS_REBOOT_CAUSE_VALID(cause) is_valid_args(reboot_causes, sizeof(reboot_causes) / sizeof(reboot_causes[0]), cause)
 #define IS_FACTORY_RESET_CAUSE_VALID(cause) is_valid_args(facreset_causes, sizeof(facreset_causes) / sizeof(facreset_causes[0]), cause)
 
+#define CMD_RESET_HARD "reset_hard"
+#define CMD_FIRSTBOOT "firstboot"
+
 /**********************************************************
 * Type definitions
 **********************************************************/
@@ -243,21 +246,36 @@ amxd_status_t _SendBootEvent(UNUSED amxd_object_t* object, UNUSED amxd_function_
     return ret_status;
 }
 
+static const cstring_t reset_hard_command(bool use_reset_hard) {
+    if(use_reset_hard) {
+        return CMD_RESET_HARD;
+    } else {
+        return CMD_FIRSTBOOT;
+    }
+}
+
 static int reset_hard(void) {
     int status = -1;
     amxp_subproc_t* proc = NULL;
+    const cstring_t cmd = NULL;
+    bool use_reset_hard = false;
+    const cstring_t filename = device_get_reset_hard_path();
 
+    if((STRING_EMPTY(filename) == false) && (access(filename, F_OK) == 0)) {
+        use_reset_hard = true;
+    }
+
+    cmd = reset_hard_command(use_reset_hard);
     amxp_subproc_new(&proc);
-#if CONFIG_SAH_AMX_TR181_DEVICE_RESET_HARD_ENABLE
-    amxp_subproc_start_wait(proc, 2000, (char*) "reset_hard", NULL);
-    SAH_TRACEZ_INFO(ME, "Factory_Reset execute reset_hard");
-#else
-    amxp_subproc_start_wait(proc, 2000, (char*) "firstboot", "-y", NULL);
-    SAH_TRACEZ_INFO(ME, "Factory_Reset execute firstboot");
-#endif
+    SAH_TRACEZ_INFO(ME, "Factory_Reset execute %s", cmd);
+    if(use_reset_hard) {
+        amxp_subproc_start_wait(proc, 2000, (char*) cmd, NULL);
+    } else {
+        amxp_subproc_start_wait(proc, 2000, (char*) cmd, "-y", NULL);
+    }
 
     status = amxp_subproc_get_exitstatus(proc);
-    when_failed_trace(status, exit, ERROR, "Failed to execute factory reset command, with error code: (%i)", status);
+    when_failed_trace(status, exit, ERROR, "Failed to execute factory reset command '%s', with error code: (%i)", cmd, status);
     status = 0;
 
 exit:

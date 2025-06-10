@@ -304,7 +304,7 @@ static int factory_reset(void) {
 
     amxp_subproc_new(&proc);
     SAH_TRACEZ_INFO(ME, "%s", amxc_string_get(&debug_str, 0));
-    amxp_subproc_vstart_wait(proc, 2000, args);
+    amxp_subproc_vstart_wait(proc, 5000, args);
 
     status = amxp_subproc_get_exitstatus(proc);
     when_failed_trace(status, exit, ERROR, "Failed to execute factory reset command '%s', with error code: (%i)", cmd, status);

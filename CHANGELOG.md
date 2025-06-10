@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.2 - 2025-06-10(12:28:11 +0000)
+
+### Other
+
+- [Factory reset][25%] Hard factory reset on the router via PIN is not working.
+- [Plugin shutdown] Plugins Accessing Already-Stopped Dependencies
+
 ## Release v1.0.1 - 2025-03-31(15:45:54 +0000)
 
 ### Other

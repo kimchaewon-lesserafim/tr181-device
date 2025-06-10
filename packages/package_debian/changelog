@@ -1,3 +1,10 @@
+tr181-device (1.0.2) unstable; urgency=medium
+
+  * [Factory reset][25%] Hard factory reset on the router via PIN is not working.
+  * [Plugin shutdown] Plugins Accessing Already-Stopped Dependencies
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 10 Jun 2025 12:28:11 +0000
+
 tr181-device (1.0.1) unstable; urgency=medium
 
   * - Device.FactoryReset() returns success but device is not factory resetting

@@ -1,5 +1,5 @@
 variables:
-  PC_DOC_CHECK: "off"
+  PC_DOC_CHECK: "on"
   PC_XC_WRT_DEFAULT: "on"
   PC_UNIT_TESTS: "on"
   PC_EXTRA_UNIT_TEST_DEPS: "mod-dmproxy"

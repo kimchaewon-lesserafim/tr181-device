@@ -91,6 +91,11 @@ artifacts:
     start: $(CONFIG_SAH_AMX_TR181_DEVICE_ORDER)
     stop: $(CONFIG_SAH_AMX_TR181_DEVICE_ORDER)
 
+doc:
+  parser: "amx"
+  odl:
+    - odl/$(COMPONENT)_definition.odl
+
 dependencies:
   compile:
   - name: "libamxc"

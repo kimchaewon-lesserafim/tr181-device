@@ -66,11 +66,7 @@ changelog:
 	$(call create_changelog)
 
 doc:
-	$(eval ODLFILES += odl/$(COMPONENT).odl)
-	$(eval ODLFILES += odl/extensions/00_device-device_mapping.odl)
 	$(eval ODLFILES += odl/$(COMPONENT)_definition.odl)
-	$(eval ODLFILES += odl/extensions/$(COMPONENT)_usp.odl)
-	$(eval ODLFILES += odl/amx-processmonitor/test-tr181-device.odl)
 
 	mkdir -p output/xml
 	mkdir -p output/html

@@ -2,7 +2,7 @@
 **
 ** SPDX-License-Identifier: BSD-2-Clause-Patent
 **
-** SPDX-FileCopyrightText: Copyright (c) 2021 SoftAtHome
+** SPDX-FileCopyrightText: Copyright (c) 2025 SoftAtHome
 **
 ** Redistribution and use in source and binary forms, with or
 ** without modification, are permitted provided that the following
@@ -59,16 +59,11 @@
 ** POSSIBILITY OF SUCH DAMAGE.
 **
 ****************************************************************************/
-#include <stdio.h>
-#include <setjmp.h>
-#include <sys/reboot.h>
-#include <cmocka.h>
-#include <amxc/amxc_macros.h>
 
-int reboot(int cmd);
+#ifndef __AMXP_MOCK_H__
+#define __AMXP_MOCK_H__
 
-int reboot(int cmd) {
-    assert_int_equal(cmd, RB_AUTOBOOT);
-    function_called();
-    return 0;
-}
+void expect_factory_reset_command(const char* expected_string);
+void amxp_mock_cleanup(void);
+
+#endif

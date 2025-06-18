@@ -7,7 +7,7 @@ TARGET = run_test
 SOURCES += $(wildcard ./*.c) $(DUMMY_BE_SOURCES)
 OBJECTS = $(addprefix $(OBJDIR)/,$(notdir $(SOURCES:.c=.o)))
 
-WRAP_FUNC=-Wl,--wrap=amxp_subproc_find,--wrap=amxp_slot_connect,--wrap=amxb_call,--wrap=system
+WRAP_FUNC=-Wl,--wrap=amxp_subproc_find,--wrap=amxp_slot_connect,--wrap=amxb_call,--wrap=system,--wrap=access
 MOCK_WRAP=amxb_call
 
 LDFLAGS += -g $(WRAP_FUNC)

@@ -153,6 +153,12 @@ amxd_dm_t* device_get_dm(void) {
     return app.dm;
 }
 
+const char* device_get_factory_reset_cmd(void) {
+    amxc_var_t* setting = amxo_parser_get_config(app.parser, "factory_reset_cmd");
+    const char* prefix = amxc_var_constcast(cstring_t, setting);
+    return (prefix != NULL) ? prefix : "";
+}
+
 int _device_main(int reason,
                  amxd_dm_t* dm,
                  amxo_parser_t* parser) {

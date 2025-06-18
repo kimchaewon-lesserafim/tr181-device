@@ -68,11 +68,12 @@
 #include "test_rpcs.h"
 
 int main(void) {
-    const struct CMUnitTest tests[] = {
-        cmocka_unit_test(test_can_send_boot_event),
-        cmocka_unit_test(test_factory_reset_immediate_reboot),
-        cmocka_unit_test(test_factory_reset_reboot_via_callback),
-        cmocka_unit_test(test_get_reboot_entries)
+    const struct CMUnitTest test[] = {
+        cmocka_unit_test_setup_teardown(test_can_send_boot_event, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_factory_reset_immediate_reboot, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_factory_reset_reboot_via_callback, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_factory_reset_with_config, test_setup_custom_reset, test_teardown),
+        cmocka_unit_test_setup_teardown(test_get_reboot_entries, test_setup, test_teardown)
     };
-    return cmocka_run_group_tests(tests, test_setup, test_teardown);
+    return cmocka_run_group_tests(test, NULL, NULL);
 }

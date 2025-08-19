@@ -1,31 +1,43 @@
-#!/bin/sh
+#!/bin/sh /etc/rc.common
 
-. /usr/lib/amx/scripts/amx_init_functions.sh
+. /usr/lib/amx/scripts/amx_procd_init_functions.sh
+
+START=START_ORDER
+STOP=STOP_ORDER
+USE_PROCD=1
 
 name="tr181-device"
+PROG="/usr/bin/tr181-device"
 datamodel_root="Device"
+PROG_OPTIONS=""
 
-case $1 in
-    boot)
-        process_boot ${name} -D
-        ;;
-    start)
-        process_start ${name} -D
-        ;;
-    stop)
-        process_stop ${name} 20
-        ;;
-    shutdown)
-        process_shutdown ${name}
-        ;;
-    restart)
-        $0 stop
-        $0 start
-        ;;
-    debuginfo)
-        process_debug_info ${datamodel_root} true 1
-        ;;
-    *)
-        echo "Usage : $0 [start|boot|stop|shutdown|restart|debuginfo]"
-        ;;
-esac
+#Guideline- uncomment this function and place the instructions
+#for functionality to execute before starting this service
+#End
+
+#preservice_hook() {
+#    logger -s "pre-service hook ${name}"
+#}
+
+#Guideline- uncomment this function and place the instructions
+#for functionality to execute after stopping this service
+#End
+
+#postservice_hook() {
+#    logger -s "post-service hook ${name}"
+#}
+
+start_service() {
+    #preservice_hook
+    register_service ${name} ${PROG} ${PROG_OPTIONS}
+}
+
+stop_service() {
+    deregister_service ${name}
+    #postservice_hook
+}
+
+debuginfo() {
+    process_debug_info ${datamodel_root}
+    true 1
+}
